@@ -2,7 +2,13 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
-## [0.13.2] - 2026-11-28
+## [0.13.3] - 2026-11-28
+
+### Changed
+- Unsaved changes are easier to spot: the Save button turns green and a short note
+  "Changes have not been saved yet" appears next to Discard/Save.
+
+ - 2026-11-28
 
 ### Fixed
 - Naga V2 Pro / V3 Pro: wheel tilt left/right did nothing while RazerTux was running.
