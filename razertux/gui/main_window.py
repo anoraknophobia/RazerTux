@@ -6,7 +6,7 @@ import copy
 from PySide6.QtCore import QTimer, Signal
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
-    QHBoxLayout, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QTabWidget, QVBoxLayout,
+    QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QTabWidget, QVBoxLayout,
     QWidget,
 )
 
@@ -136,11 +136,16 @@ class MainWindow(QMainWindow, ProfileActions, DeviceActions):
         self.save_btn.clicked.connect(lambda _=False: self.save())
         self.revert_btn = QPushButton(self.tr("Discard"))
         self.revert_btn.clicked.connect(lambda _=False: self.revert())
+        self.unsaved_label = QLabel(self.tr("Changes have not been saved yet"))
+        self.unsaved_label.setObjectName("unsavedHint")
+        self.unsaved_label.hide()
         self.language_combo = make_language_combo(self.settings.language, self.languageRequested.emit)
         footer = QHBoxLayout()
         footer.setContentsMargins(16, 8, 16, 12)
         footer.addWidget(self.language_combo)
         footer.addStretch(1)
+        footer.addWidget(self.unsaved_label)
+        footer.addSpacing(8)
         footer.addWidget(self.revert_btn)
         footer.addWidget(self.save_btn)
 
@@ -226,6 +231,10 @@ class MainWindow(QMainWindow, ProfileActions, DeviceActions):
         self.setWindowTitle(f"{APP_NAME} – {self.profile.name}{' *' if dirty else ''}")
         self.save_btn.setEnabled(dirty)
         self.revert_btn.setEnabled(dirty)
+        self.unsaved_label.setVisible(dirty and not self.save_btn.isHidden())
+        self.save_btn.setObjectName("accentButton" if dirty else "")  # green only when dirty
+        self.save_btn.style().unpolish(self.save_btn)
+        self.save_btn.style().polish(self.save_btn)
         self.activate_btn.setEnabled(self.profile.id != self._active_id and self.client.is_available)
 
     def _resolve_unsaved(self) -> bool:

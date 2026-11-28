@@ -147,7 +147,7 @@ class DeviceActions:
         self.stack.setCurrentWidget(self.keyboard_page)
         self.header.set_device_name(keyboard_name(dev))
         self.header.set_mouse_controls(False)
-        for w in (self.save_btn, self.revert_btn):
+        for w in (self.save_btn, self.revert_btn, self.unsaved_label):
             w.setVisible(False)
 
     def choose_mouse(self, model: str) -> None:
@@ -156,6 +156,7 @@ class DeviceActions:
             self.stack.setCurrentWidget(self.tabs)
             for w in (self.save_btn, self.revert_btn):
                 w.setVisible(True)
+            self._update_dirty()
             self.header.set_mouse_controls(True)
             self.header.set_device_name(self.info.name)
         if model != self.model:

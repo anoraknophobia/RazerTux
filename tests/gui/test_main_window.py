@@ -45,6 +45,16 @@ def test_dirty_tracking_and_title(env):
     assert not w.is_dirty and "*" not in w.windowTitle()
 
 
+def test_unsaved_hint_and_green_save_button(env):
+    w, *_ = env
+    assert w.unsaved_label.text() == "Changes have not been saved yet"
+    assert w.unsaved_label.isHidden() and w.save_btn.objectName() != "accentButton"
+    w.set_action(ButtonId.SIDE_1, KeyAction(E.KEY_A))
+    assert not w.unsaved_label.isHidden() and w.save_btn.objectName() == "accentButton"
+    w.save()
+    assert w.unsaved_label.isHidden() and w.save_btn.objectName() != "accentButton"
+
+
 def test_hypershift_layer_edits_other_dict(env):
     w, *_ = env
     w.set_layer("hypershift")
