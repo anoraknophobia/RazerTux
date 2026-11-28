@@ -2,7 +2,15 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
-## [0.13.1] - 2026-11-28
+## [0.13.2] - 2026-11-28
+
+### Fixed
+- Naga V2 Pro / V3 Pro: wheel tilt left/right did nothing while RazerTux was running.
+  In driver mode the mouse reports tilt only in its raw HID report, which the kernel
+  drops; RazerTux now reads it there. Default scrolls sideways while held, any other
+  binding is held like a button (#7, thanks @nstuh for tracking it down).
+
+ - 2026-11-28
 
 ### Fixed
 - Razer Naga Pro and Naga Trinity: wheel tilt left/right ("Scroll Left"/"Scroll Right")
