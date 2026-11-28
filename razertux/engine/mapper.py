@@ -44,7 +44,7 @@ DEFAULT_OUTPUT: dict[ButtonId, int | tuple[int, int, int]] = {
     ButtonId.WHEEL_LEFT: (E.REL_HWHEEL, E.REL_HWHEEL_HI_RES, -1),
     ButtonId.WHEEL_RIGHT: (E.REL_HWHEEL, E.REL_HWHEEL_HI_RES, 1),
 }
-_WHEEL = {ButtonId.WHEEL_UP, ButtonId.WHEEL_DOWN, ButtonId.WHEEL_LEFT, ButtonId.WHEEL_RIGHT}
+_WHEEL = {ButtonId.WHEEL_UP, ButtonId.WHEEL_DOWN}
 # Naga V2 Pro only: what its top buttons do when left at DefaultAction (front = next
 # scroll wheel stage, back = next DPI stage). Other mice pass default_actions={}.
 NAGA_DEFAULT_ACTIONS: Mapping[ButtonId, Action] = TOP_BUTTON_DEFAULTS
@@ -142,6 +142,9 @@ class Mapper:
     def _press(self, button: ButtonId, action: Action) -> None:
         if isinstance(action, DefaultAction) and button in self._default_actions:
             action = self._default_actions[button]
+        if isinstance(action, DefaultAction) and button in (ButtonId.WHEEL_LEFT, ButtonId.WHEEL_RIGHT):
+            self._press_wheel(button, 1)
+            return
         if isinstance(action, HypershiftAction):
             self._hs_buttons.add(button)
         elif isinstance(action, DpiStageAction):

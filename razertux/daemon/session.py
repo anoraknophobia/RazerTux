@@ -31,7 +31,7 @@ from razertux.config.store import ModelStore
 from razertux.devices.db import DeviceInfo
 from razertux.engine.mapper import NAGA_DEFAULT_ACTIONS, Mapper
 from razertux.hw.button_maps import NAGA_V2_PRO_IGNORED, InputSignal, map_for
-from razertux.hw.buttons import DRIVER_MODE, NORMAL_MODE, parse_notification
+from razertux.hw.buttons import DRIVER_MODE, NORMAL_MODE, ButtonId, parse_notification
 from razertux.i18n import tr
 from razertux.openrazer.client import OpenRazerClient, OpenRazerError
 from razertux.openrazer.device import OpenRazerDevice
@@ -233,6 +233,8 @@ class DeviceSession:
         self._notify = notify or (lambda title, body: None)
         self._warn_openrazer = warn_openrazer or (lambda: None)
         self._tasks: set[asyncio.Task] = set()
+        self._tilt_reader = None
+        self._tilt_down: set[ButtonId] = set()
 
         self.device_settings = store.load_device_settings()
         self.profile: Profile | None = None
@@ -627,6 +629,20 @@ class DeviceSession:
         self._mode = mode
         logger.info("Device mode: %s", "driver (top buttons freely assignable)"
                     if mode == DRIVER_MODE else "normal (top buttons as shipped)")
+
+    async def _control_hidraw_report(self, report: bytes) -> None:
+        """Naga if00 hidraw: scroll wheel tilt left (0x20) and tilt right (0x40)."""
+        if not report:
+            return
+        btns = report[0]
+        for bit, btn in ((0x20, ButtonId.WHEEL_LEFT), (0x40, ButtonId.WHEEL_RIGHT)):
+            pressed = bool(btns & bit)
+            if pressed and btn not in self._tilt_down:
+                self._tilt_down.add(btn)
+                await self.mapper.handle(btn, 1)
+            elif not pressed and btn in self._tilt_down:
+                self._tilt_down.discard(btn)
+                await self.mapper.handle(btn, 0)
 
     async def _vendor_report(self, report: bytes) -> None:
         """Naga if01 hidraw: firmware notifications in both modes; top-button reports
@@ -1061,6 +1077,13 @@ class DeviceSession:
                     self._vendor = reader
                 except OSError as e:
                     logger.warning("Cannot read %s: %s", vendor_path, e)
+            if path:
+                t_reader = self._hidraw_reader(path, self._control_hidraw_report)
+                try:
+                    t_reader.start()
+                    self._tilt_reader = t_reader
+                except OSError as e:
+                    logger.warning("Cannot read tilt reports from %s: %s", path, e)
             self._absent_zones = {z for z, led in ZONE_LED.items()
                                   if _safe(lambda led=led: naga.brightness(led), None) is None}
             stage = _safe(naga.scroll_stage, None)
@@ -1143,6 +1166,10 @@ class DeviceSession:
         if self._battery is not None:
             await self._battery.stop()
             self._battery = None
+        if getattr(self, "_tilt_reader", None) is not None:
+            await self._tilt_reader.close()
+            self._tilt_reader = None
+        self._tilt_down.clear()
         if self._vendor is not None:
             await self._vendor.close()
             self._vendor = None
