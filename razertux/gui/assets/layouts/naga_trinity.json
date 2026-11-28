@@ -339,7 +339,7 @@
    "side": "right",
    "anchor": [
     0.5,
-    0.5
+    0.3534
    ],
    "primary": true,
    "through": [
@@ -347,6 +347,30 @@
    ]
   },
   "wheel_down": {
+   "view": "top",
+   "element": "wheel",
+   "side": "right",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "through": [
+    "right"
+   ]
+  },
+  "wheel_left": {
+   "view": "top",
+   "element": "wheel",
+   "side": "right",
+   "anchor": [
+    0.5,
+    0.6466
+   ],
+   "through": [
+    "right"
+   ]
+  },
+  "wheel_right": {
    "view": "top",
    "element": "wheel",
    "side": "right",

@@ -354,6 +354,30 @@
    "through": [
     "right"
    ]
+  },
+  "wheel_left": {
+   "view": "top",
+   "element": "wheel",
+   "side": "right",
+   "anchor": [
+    0.5,
+    0.7714
+   ],
+   "through": [
+    "right"
+   ]
+  },
+  "wheel_right": {
+   "view": "top",
+   "element": "wheel",
+   "side": "right",
+   "anchor": [
+    0.5,
+    0.9143
+   ],
+   "through": [
+    "right"
+   ]
   }
  }
 }

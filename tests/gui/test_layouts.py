@@ -305,3 +305,10 @@ def test_all_laser_assets_follow_the_line_art_format():
             tag = el.tag.rpartition("}")[2]
             if tag in SHAPES:
                 assert el.get("stroke") and "fill" not in el.attrib, (path.name, tag)
+
+
+@pytest.mark.parametrize("slug", ["naga_pro", "naga_trinity", "naga_v2_pro", "naga_v2_hyper_speed"])
+def test_tilt_wheel_mice_offer_wheel_left_and_right(slug):
+    lay = layout_for(load_devices()[slug], None)
+    names = {b.value for b in lay.buttons_on("right")}
+    assert TILT <= names
