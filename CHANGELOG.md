@@ -2,6 +2,12 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.13.1] - 2026-11-28
+
+### Fixed
+- Razer Naga Pro and Naga Trinity: wheel tilt left/right ("Scroll Left"/"Scroll Right")
+  can now be assigned. Both layouts were missing the two tilt buttons (#7).
+
 ## [0.13.0] - 2026-11-12
 
 ### Added
