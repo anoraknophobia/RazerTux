@@ -202,6 +202,9 @@ class DeviceWatcher:
                 logger.warning("Giving up on %s: cannot be used exclusively", path)
 
 
+_TILT_BITS = ((0x20, ButtonId.WHEEL_LEFT), (0x40, ButtonId.WHEEL_RIGHT))
+
+
 class InputRouter:
     """Feeds one mouse's button events into its mapper and forwards the rest.
 
@@ -220,6 +223,7 @@ class InputRouter:
         self._sources: dict[str, str] = {}
         self._grabbed: set[str] = set()  # paths currently grabbed
         self._top_down: list[ButtonId] = []
+        self._tilt_down: set[ButtonId] = set()
         self._bg: set[asyncio.Task] = set()
         self._learn: Callable[[InputSignal], Any] | None = None
         self._swallow: set[tuple[str, int]] = set()  # (source, code) of a learned key
@@ -345,6 +349,17 @@ class InputRouter:
             while self._top_down:
                 await self._mapper.handle(self._top_down.pop(), 0)
 
+    async def tilt_report(self, report: bytes) -> None:
+        """Naga if00 hidraw mouse report: wheel tilt left/right are bits 0x20/0x40 of
+        byte 0, which the HID descriptor declares as padding, so evdev never sees them."""
+        if not report:
+            return
+        for bit, button in _TILT_BITS:
+            pressed = bool(report[0] & bit)
+            if pressed != (button in self._tilt_down):
+                (self._tilt_down.add if pressed else self._tilt_down.discard)(button)
+                await self._mapper.handle_held(button, int(pressed))
+
     def _background(self, coro: Any) -> None:
         bg = asyncio.get_running_loop().create_task(coro)
         self._bg.add(bg)
@@ -352,6 +367,7 @@ class InputRouter:
 
     async def _release(self) -> None:
         self._top_down.clear()
+        self._tilt_down.clear()
         try:
             await self._mapper.release_all()
         except Exception:

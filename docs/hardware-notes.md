@@ -153,6 +153,19 @@ the last slot in `~/.config/razertux/state.json`.
 - `getDPIStages` returns all five stages and the active id (`3 5 800 800 1600 1600 …`),
   unlike the 0x86 read noted above.
 
+## Wheel tilt (2026-11-28, Naga V2 Pro wired 1532:00A7, issue #7)
+
+- Normal mode: the firmware sends tilt as `REL_HWHEEL` ±1 (+ hi-res ±120) on the if00
+  mouse node, repeated every 20 ms while held.
+- Driver mode: no evdev event at all. The if00 hidraw report carries tilt left/right as
+  bits `0x20`/`0x40` of byte 0 (`20 00 ..` press, `00 00 ..` release). The if00 report
+  descriptor declares only 5 buttons (bits 0x01-0x10) followed by 3 padding bits, so the
+  kernel drops them.
+- RazerTux reads the if00 hidraw node next to if01 (`InputRouter.tilt_report`) and
+  feeds `Mapper.handle_held`: bindings are held like buttons; Default scrolls one notch
+  every 20 ms while held, like the firmware.
+- Reported by a user with the dongle (00A8); V3 Pro shares the driver, untested.
+
 ## Naga V3 Pro (2026-11-12, firmware v1.1, wired 1532:00E7)
 
 - Not in OpenRazer (3.12.4). Same report protocol as the V2 Pro: serial, firmware, device

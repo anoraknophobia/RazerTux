@@ -562,10 +562,39 @@ async def test_overlapping_connects_leave_exactly_one_transport_reader_monitor(t
 
     assert [t.closed for t in transports].count(False) == 1
     assert s._transport is not None and not s._transport.closed
-    assert [r.closed for r in readers if r.started].count(False) == 1
+    open_readers = [r.path for r in readers if r.started and not r.closed]
+    assert sorted(open_readers) == ["/dev/hidraw2", "/dev/hidraw3"]  # tilt + vendor
     assert [m.running for m in monitors].count(True) == 1
     assert s.status()["connected"] and s._pid == 0xA8  # the newest node wins
     await s.close()
+
+
+async def test_naga_tilt_from_control_hidraw_reaches_the_mapper(tmp_path):
+    from test_daemon_devices import FakeReader
+
+    readers = {}
+
+    def reader(path, cb):
+        readers[path] = FakeReader(path, cb)
+        return readers[path]
+
+    out = RecOut()
+    store = ConfigStore(tmp_path)
+    s = DeviceSession(info(NAGA), store.for_model(NAGA), out,
+                      transport_factory=lambda p: naga_transport(),
+                      find_control=lambda pids: "/dev/hidraw2",
+                      find_vendor=lambda pids: "/dev/hidraw4", hidraw_reader=reader,
+                      retry_delay=0)
+    assert s.add_input(0xA7, "mouse", FakeDev("/dev/input/event18", product=0xA7))
+    await s.settle()
+    tilt = readers["/dev/hidraw2"]
+    assert tilt.started
+    await tilt.report([0x20, 0, 0, 0, 0, 0, 0, 0])
+    await asyncio.sleep(0)  # the held tilt scrolls in a task
+    await tilt.report([0] * 8)
+    assert (E.REL_HWHEEL, -1) in out.rels
+    await s.close()
+    assert tilt.closed
 
 
 async def test_node_removed_while_connect_waits_opens_nothing(tmp_path):

@@ -45,6 +45,8 @@ DEFAULT_OUTPUT: dict[ButtonId, int | tuple[int, int, int]] = {
     ButtonId.WHEEL_RIGHT: (E.REL_HWHEEL, E.REL_HWHEEL_HI_RES, 1),
 }
 _WHEEL = {ButtonId.WHEEL_UP, ButtonId.WHEEL_DOWN, ButtonId.WHEEL_LEFT, ButtonId.WHEEL_RIGHT}
+# A held tilt scrolls one notch every 20 ms, like the Naga firmware in normal mode.
+TILT_REPEAT = 0.02
 # Naga V2 Pro only: what its top buttons do when left at DefaultAction (front = next
 # scroll wheel stage, back = next DPI stage). Other mice pass default_actions={}.
 NAGA_DEFAULT_ACTIONS: Mapping[ButtonId, Action] = TOP_BUTTON_DEFAULTS
@@ -69,6 +71,8 @@ class Mapper:
         self._active: dict[ButtonId, Action] = {}  # action chosen at press time
         self._held: list[int] = []                 # output codes currently down, press order
         self._hs_buttons: set[ButtonId] = set()
+        self._sleep = sleep
+        self._scrolling: dict[ButtonId, asyncio.Task] = {}  # held tilts (default scroll)
 
     def set_macros(self, macros: dict[str, Macro]) -> None:
         self._macros = macros
@@ -102,7 +106,11 @@ class Mapper:
         self._held.clear()
         self._active.clear()
         self._hs_buttons.clear()
-        return self._player.stop_all_nowait()
+        scrolling = list(self._scrolling.values())
+        for task in scrolling:
+            task.cancel()
+        self._scrolling.clear()
+        return [*self._player.stop_all_nowait(), *scrolling]
 
     async def handle(self, button: ButtonId, value: int) -> None:
         """value: 1=down, 0=up, 2=repeat. Wheel buttons: the raw REL value, whose
@@ -111,6 +119,9 @@ class Mapper:
             if value:
                 self._press_wheel(button, abs(value))
             return
+        await self._handle_button(button, value)
+
+    async def _handle_button(self, button: ButtonId, value: int) -> None:
         if value == 1:
             if button in self._active:
                 return
@@ -126,6 +137,25 @@ class Mapper:
             action = self._active.get(button)
             if action is not None:
                 self._repeat(button, action)
+
+    async def handle_held(self, button: ButtonId, value: int) -> None:
+        """A wheel button that reports press and release (the Naga's tilt, read from
+        hidraw): bindings are held like any button; the default scrolls while held."""
+        if button in _WHEEL and value == 1 and button not in self._scrolling:
+            layer = self._profile.hypershift if self._hs_buttons else self._profile.standard
+            if isinstance(layer.get(button, DefaultAction()), DefaultAction):
+                self._scrolling[button] = asyncio.get_running_loop().create_task(
+                    self._scroll_held(button))
+                return
+        if button in _WHEEL and value == 0 and button in self._scrolling:
+            self._scrolling.pop(button).cancel()
+            return
+        await self._handle_button(button, value)
+
+    async def _scroll_held(self, button: ButtonId) -> None:
+        while True:
+            self._press_wheel(button)
+            await self._sleep(TILT_REPEAT)
 
     # -- press / release / repeat -----------------------------------------
 

@@ -72,6 +72,7 @@ class FakeDev:
 class FakeMapper:
     def __init__(self, fail_on=()):
         self.calls = []
+        self.held = []
         self.released = 0
         self.fail_on = set(fail_on)
 
@@ -79,6 +80,9 @@ class FakeMapper:
         self.calls.append((button, value))
         if button in self.fail_on:
             raise RuntimeError("boom")
+
+    async def handle_held(self, button, value):
+        self.held.append((button, value))
 
     async def release_all(self):
         self.released += 1
@@ -1663,3 +1667,18 @@ async def test_dpi_button_rewritten_by_openrazer_driver_steps_dpi(tmp_path):
     after = [(r.cmd_class, r.cmd_id) for r in t.requests].count((0x04, 0x05))
     assert after == before + 1
     await d.shutdown()
+
+
+async def test_router_tilt_reports_press_and_release_wheel_left_right():
+    mapper, out = FakeMapper(), RecordingOutput()
+    r = InputRouter(mapper, out)
+    await r.tilt_report(bytes([0x20, 0, 0, 0, 0, 0, 0, 0]))
+    await r.tilt_report(bytes([0x20, 0, 0, 0, 1, 0, 0, 0]))  # motion while held
+    await r.tilt_report(bytes(8))
+    await r.tilt_report(bytes([0x41, 0, 0, 0, 0, 0, 0, 0]))  # left click + tilt right
+    await r.tilt_report(bytes([0x01, 0, 0, 0, 0, 0, 0, 0]))
+    await r.tilt_report(bytes(8))
+    await r.tilt_report(b"")
+    assert mapper.held == [(ButtonId.WHEEL_LEFT, 1), (ButtonId.WHEEL_LEFT, 0),
+                           (ButtonId.WHEEL_RIGHT, 1), (ButtonId.WHEEL_RIGHT, 0)]
+    assert mapper.calls == []

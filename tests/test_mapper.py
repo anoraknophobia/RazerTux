@@ -348,3 +348,44 @@ async def test_wheel_dpi_binding_steps_once_per_notch():
     m, out, dpi = mk({B.WHEEL_UP: DpiStageAction("up")})
     await m.handle(B.WHEEL_UP, 2)
     assert dpi == ["up", "up"]
+
+
+# -- Naga tilt from hidraw: real press/release buttons -----------------------------
+
+@pytest.mark.parametrize("b,v,hi", [(B.WHEEL_LEFT, -1, -120), (B.WHEEL_RIGHT, 1, 120)])
+async def test_held_tilt_default_scrolls_every_20_ms_until_release(b, v, hi):
+    sleep = FakeSleep()
+    m, out, _ = mk(sleep=sleep)
+    await m.handle_held(b, 1)
+    await settle(5)
+    await m.handle_held(b, 0)
+    notches = len(out.rels) // 2
+    assert notches >= 3 and out.rels == [(E.REL_HWHEEL, v), (E.REL_HWHEEL_HI_RES, hi)] * notches
+    assert set(sleep.calls) == {0.02}
+    await settle(5)
+    assert len(out.rels) // 2 == notches  # stopped
+
+
+async def test_release_all_stops_a_held_tilt():
+    m, out, _ = mk()
+    await m.handle_held(B.WHEEL_LEFT, 1)
+    await settle(3)
+    await m.release_all()
+    n = len(out.rels)
+    await settle(5)
+    assert len(out.rels) == n
+
+
+async def test_held_tilt_key_is_held_until_release():
+    m, out, _ = mk({B.WHEEL_LEFT: KeyAction(E.KEY_LEFTCTRL)})
+    await m.handle_held(B.WHEEL_LEFT, 1)
+    assert out.log == [(E.KEY_LEFTCTRL, 1)]
+    await m.handle_held(B.WHEEL_LEFT, 0)
+    assert out.log == [(E.KEY_LEFTCTRL, 1), (E.KEY_LEFTCTRL, 0)]
+
+
+async def test_held_tilt_disabled_does_nothing():
+    m, out, _ = mk({B.WHEEL_RIGHT: DisabledAction()})
+    await m.handle_held(B.WHEEL_RIGHT, 1)
+    await m.handle_held(B.WHEEL_RIGHT, 0)
+    assert out.events == []

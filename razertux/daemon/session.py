@@ -17,7 +17,7 @@ import asyncio
 import json
 import logging
 import os
-from collections.abc import Callable, Coroutine
+from collections.abc import Awaitable, Callable, Coroutine
 from pathlib import Path
 from typing import Any
 
@@ -264,6 +264,7 @@ class DeviceSession:
         self.probe_result: ProbeResult | None = None
         self._write_ok = True  # False: experimental mouse failed the probe (read-only)
         self._vendor: Any = None
+        self._tilt: Any = None  # Naga if00 hidraw: wheel tilt (not in the evdev reports)
         self._hw = dict(_DISCONNECTED)
         self._mode: int | None = None  # device mode we last set (None: unknown)
         self._state_path = store.root / "state.json" if self._is_naga_model else None
@@ -627,6 +628,15 @@ class DeviceSession:
         self._mode = mode
         logger.info("Device mode: %s", "driver (top buttons freely assignable)"
                     if mode == DRIVER_MODE else "normal (top buttons as shipped)")
+
+    def _start_reader(self, path: str, on_report: Callable[[bytes], Awaitable[None]]) -> Any:
+        reader = self._hidraw_reader(path, on_report)
+        try:
+            reader.start()
+        except OSError as e:
+            logger.warning("Cannot read %s: %s", path, e)
+            return None
+        return reader
 
     async def _vendor_report(self, report: bytes) -> None:
         """Naga if01 hidraw: firmware notifications in both modes; top-button reports
@@ -1053,14 +1063,10 @@ class DeviceSession:
         naga = self._naga
         if naga is not None:
             self._sync_mode(self.profile)
+            self._tilt = self._start_reader(path, self.router.tilt_report)
             vendor_path = self._find_vendor((pid,))
             if vendor_path:
-                reader = self._hidraw_reader(vendor_path, self._vendor_report)
-                try:
-                    reader.start()
-                    self._vendor = reader
-                except OSError as e:
-                    logger.warning("Cannot read %s: %s", vendor_path, e)
+                self._vendor = self._start_reader(vendor_path, self._vendor_report)
             self._absent_zones = {z for z, led in ZONE_LED.items()
                                   if _safe(lambda led=led: naga.brightness(led), None) is None}
             stage = _safe(naga.scroll_stage, None)
@@ -1143,9 +1149,10 @@ class DeviceSession:
         if self._battery is not None:
             await self._battery.stop()
             self._battery = None
-        if self._vendor is not None:
-            await self._vendor.close()
-            self._vendor = None
+        for reader in (self._vendor, self._tilt):
+            if reader is not None:
+                await reader.close()
+        self._vendor = self._tilt = None
         naga = self._naga
         if naga is not None and reset_mode:
             try:
