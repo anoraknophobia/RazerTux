@@ -2,13 +2,24 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.14.0] - 2026-12-06
+
+### Added
+- Russian translation (#9, thanks @VoiceInMyHead).
+- "Special keys" list next to the record button: media keys (play/pause, next/previous
+  track, stop, volume, mute, microphone mute), browser back/forward/reload/home page,
+  Print and Calculator. They work without a multimedia keyboard (#10).
+- Key combinations have Ctrl/Shift/Alt/Meta check boxes. Ticked modifiers stay for the
+  recorded key, so shortcuts the desktop grabs first, like Meta+1, can be assigned:
+  tick Meta, press 1 (#10).
+
 ## [0.13.3] - 2026-11-28
 
 ### Changed
 - Unsaved changes are easier to spot: the Save button turns green and a short note
   "Changes have not been saved yet" appears next to Discard/Save.
 
- - 2026-11-28
+## [0.13.2] - 2026-11-28
 
 ### Fixed
 - Naga V2 Pro / V3 Pro: wheel tilt left/right did nothing while RazerTux was running.
@@ -16,7 +27,7 @@ All notable changes to RazerTux. Each version below becomes a GitHub release wit
   drops; RazerTux now reads it there. Default scrolls sideways while held, any other
   binding is held like a button (#7, thanks @nstuh for tracking it down).
 
- - 2026-11-28
+## [0.13.1] - 2026-11-28
 
 ### Fixed
 - Razer Naga Pro and Naga Trinity: wheel tilt left/right ("Scroll Left"/"Scroll Right")
