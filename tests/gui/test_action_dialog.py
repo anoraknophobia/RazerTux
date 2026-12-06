@@ -133,3 +133,67 @@ def test_cycle_action_loads(qapp):
     d = dlg(qapp, current=DpiStageAction("cycle"))
     assert d.type_combo.currentData() == "dpi_cycle"
     assert d.result_action() == DpiStageAction("cycle")
+
+
+META = E.KEY_LEFTMETA
+
+
+def box(d, code):
+    return next(b for b, c, _ in d.mod_boxes if c == code)
+
+
+def test_special_key_list_sets_a_key(qapp):
+    d = dlg(qapp)
+    d.select_type("key")
+    d.capture.pick_key(E.KEY_PLAYPAUSE)
+    assert d.result_action() == KeyAction(E.KEY_PLAYPAUSE)
+
+
+def test_special_key_menu_offers_media_and_browser_keys(qapp):
+    d = dlg(qapp)
+    texts = [a.text() for sub in d.special_btn.menu().actions() for a in sub.menu().actions()]
+    for name in ("Play/Pause", "Next track", "Volume up", "Mute", "Back", "Forward", "Print"):
+        assert name in texts
+
+
+def test_special_key_keeps_modifiers_in_combo(qapp):
+    d = dlg(qapp)
+    d.select_type("combo")
+    d.capture.press(CTRL)
+    d.capture.release(CTRL)
+    d.capture.pick_key(E.KEY_VOLUMEUP)
+    assert d.result_action() == ComboAction([CTRL, E.KEY_VOLUMEUP])
+
+
+def test_ticked_modifier_stays_for_the_recorded_key(qapp):
+    """Meta+1: the desktop grabs it, so tick Meta and press only 1."""
+    d = dlg(qapp)
+    d.select_type("combo")
+    box(d, META).setChecked(True)
+    d.capture.press(E.KEY_1)
+    d.capture.release(E.KEY_1)
+    assert d.result_action() == ComboAction([META, E.KEY_1])
+    d.capture.press(E.KEY_2)  # re-record keeps the ticked modifier
+    assert d.result_action() == ComboAction([META, E.KEY_2])
+    box(d, META).setChecked(False)
+    assert d.result_action() == KeyAction(E.KEY_2)
+
+
+def test_modifier_boxes_follow_recording_and_loaded_combo(qapp):
+    d = dlg(qapp, ComboAction([CTRL, SHIFT, M]))
+    assert box(d, CTRL).isChecked() and box(d, SHIFT).isChecked()
+    assert not box(d, META).isChecked()
+    box(d, SHIFT).setChecked(False)
+    assert d.result_action() == ComboAction([CTRL, M])
+    box(d, META).setChecked(True)
+    assert d.result_action() == ComboAction([CTRL, META, M])
+
+
+def test_modifier_boxes_only_in_combo_mode(qapp):
+    d = dlg(qapp)
+    d.show()
+    d.select_type("key")
+    assert not box(d, CTRL).isVisibleTo(d)
+    d.select_type("combo")
+    assert box(d, CTRL).isVisibleTo(d)
+    d.hide()

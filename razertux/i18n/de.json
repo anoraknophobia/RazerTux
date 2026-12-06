@@ -36,7 +36,10 @@
     "Learn button …": "Taste anlernen …",
     "Scroll wheel stage up": "Mausrad-Stufe hoch",
     "Scroll wheel stage down": "Mausrad-Stufe runter",
-    "Scroll wheel stage cycle": "Mausrad-Stufe durchschalten"
+    "Scroll wheel stage cycle": "Mausrad-Stufe durchschalten",
+    "Media, browser and other keys you cannot record": "Medien-, Browser- und andere Tasten, die sich nicht aufnehmen lassen",
+    "Modifiers:": "Zusatztasten:",
+    "Special keys": "Sondertasten"
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Belegung ungeprüft – falls eine Taste nicht stimmt: Taste anlernen",
@@ -344,7 +347,23 @@
     "Key %1": "Taste %1",
     "Tilde": "Tilde",
     "Diaeresis": "Trema",
-    "Circumflex": "Zirkumflex"
+    "Circumflex": "Zirkumflex",
+    "Back": "Zurück",
+    "Browser": "Browser",
+    "Calculator": "Rechner",
+    "Forward": "Vorwärts",
+    "Home page": "Startseite",
+    "Media": "Medien",
+    "Microphone mute": "Mikrofon stumm",
+    "Mute": "Stumm",
+    "Next track": "Nächster Titel",
+    "Play/Pause": "Wiedergabe/Pause",
+    "Previous track": "Vorheriger Titel",
+    "Reload": "Neu laden",
+    "Stop": "Stopp",
+    "System": "System",
+    "Volume down": "Leiser",
+    "Volume up": "Lauter"
   },
   "labels": {
     "Battery: %1 %": "Akku: %1 %",

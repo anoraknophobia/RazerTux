@@ -3,18 +3,22 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, Signal
+from evdev import ecodes as E
+
+from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication, Qt, Signal
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
-    QPushButton, QSpinBox, QVBoxLayout, QWidget,
+    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
+    QMenu, QPushButton, QSpinBox, QToolButton, QVBoxLayout, QWidget,
 )
 
 from razertux.config.model import (
     Action, ComboAction, DefaultAction, DisabledAction, DpiStageAction, ScrollStageAction,
     HypershiftAction, KeyAction, Macro, MacroAction,
 )
-from razertux.gui.keynames import MODIFIER_CODES, combo_label, key_label, keycode_from_qt
+from razertux.gui.keynames import (
+    MODIFIER_CODES, SPECIAL_KEYS, combo_label, key_label, keycode_from_qt,
+)
 from razertux.gui.labels import WHEEL_BUTTONS, button_name
 from razertux.hw.buttons import ButtonId
 
@@ -32,6 +36,13 @@ _TYPES = [
     ("scroll_down", QT_TRANSLATE_NOOP("ActionDialog", "Scroll wheel stage down")),
     ("scroll_cycle", QT_TRANSLATE_NOOP("ActionDialog", "Scroll wheel stage cycle")),
 ]
+# modifier check boxes of "Key combination": (code added when ticked, codes it stands for)
+MODIFIER_BOXES = (
+    (E.KEY_LEFTCTRL, frozenset({E.KEY_LEFTCTRL, E.KEY_RIGHTCTRL})),
+    (E.KEY_LEFTSHIFT, frozenset({E.KEY_LEFTSHIFT, E.KEY_RIGHTSHIFT})),
+    (E.KEY_LEFTALT, frozenset({E.KEY_LEFTALT, E.KEY_RIGHTALT})),
+    (E.KEY_LEFTMETA, frozenset({E.KEY_LEFTMETA, E.KEY_RIGHTMETA})),
+)
 _MODES = [
     ("once", QT_TRANSLATE_NOOP("ActionDialog", "Play once")),
     ("repeat_n", QT_TRANSLATE_NOOP("ActionDialog", "Repeat n times")),
@@ -52,6 +63,9 @@ class KeyCapture(QPushButton):
         super().__init__(parent)
         self.combo_mode = False
         self.codes: list[int] = []
+        # modifiers ticked by hand (combo mode): they stay in every new recording, so
+        # Meta+1 works although the desktop grabs Meta+1 before the dialog sees it
+        self.sticky_mods: list[int] = []
         self._held: set[int] = set()
         self._pressed: list[int] = []
         self._done = True
@@ -65,6 +79,16 @@ class KeyCapture(QPushButton):
 
     def clear_codes(self) -> None:
         self.codes, self._held, self._pressed, self._done = [], set(), [], True
+        self.sticky_mods = []
+        self._refresh()
+
+    def _with_sticky(self, mods: list[int]) -> list[int]:
+        return [m for m in self.sticky_mods if m not in mods] + mods if self.combo_mode else mods
+
+    def pick_key(self, code: int) -> None:
+        """A key from the list: replaces the key, keeps the modifiers (combo mode)."""
+        mods = [c for c in self.codes if c in MODIFIER_CODES] if self.combo_mode else []
+        self.codes, self._held, self._pressed, self._done = mods + [code], set(), [], True
         self._refresh()
 
     def _refresh(self) -> None:
@@ -83,10 +107,10 @@ class KeyCapture(QPushButton):
         self._pressed.append(code)
         if code not in MODIFIER_CODES:
             mods = [c for c in self._pressed if c in MODIFIER_CODES]
-            self.codes = (mods if self.combo_mode else []) + [code]
+            self.codes = (self._with_sticky(mods) if self.combo_mode else []) + [code]
             self._done = True
         else:
-            self.codes = list(self._pressed)
+            self.codes = self._with_sticky(list(self._pressed))
         self._refresh()
 
     def release(self, code: int) -> None:
@@ -142,6 +166,32 @@ class ActionDialog(QDialog):
             self.type_combo.addItem(self.tr(text), key)
         self.capture = KeyCapture()
         self.capture.changed.connect(self._update)
+        self.special_btn = QToolButton()
+        self.special_btn.setText(self.tr("Special keys"))
+        self.special_btn.setToolTip(self.tr("Media, browser and other keys you cannot record"))
+        self.special_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        menu = QMenu(self.special_btn)
+        for group, keys in SPECIAL_KEYS:
+            sub = menu.addMenu(QCoreApplication.translate("keynames", group))
+            for code, _name in keys:
+                sub.addAction(key_label(code)).triggered.connect(
+                    lambda _=False, c=code: self.capture.pick_key(c))
+        self.special_btn.setMenu(menu)
+        input_row = QWidget()
+        row = QHBoxLayout(input_row)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addWidget(self.capture, 1)
+        row.addWidget(self.special_btn)
+        self.mod_boxes: list[tuple[QCheckBox, int, frozenset[int]]] = []
+        mods_row = QWidget()
+        row = QHBoxLayout(mods_row)
+        row.setContentsMargins(0, 0, 0, 0)
+        for code, group in MODIFIER_BOXES:
+            box = QCheckBox(key_label(code))
+            box.toggled.connect(lambda on, c=code, g=group: self._modifier_toggled(c, g, on))
+            self.mod_boxes.append((box, code, group))
+            row.addWidget(box)
+        row.addStretch(1)
         self.macro_combo = QComboBox()
         for mid, m in macros.items():
             self.macro_combo.addItem(m.name, mid)
@@ -156,7 +206,8 @@ class ActionDialog(QDialog):
         form = QFormLayout()
         form.addRow(self.tr("Action:"), self.type_combo)
         self._rows = {
-            "capture": (QLabel(self.tr("Input:")), self.capture),
+            "mods": (QLabel(self.tr("Modifiers:")), mods_row),
+            "capture": (QLabel(self.tr("Input:")), input_row),
             "macro": (QLabel(self.tr("Macro:")), self.macro_combo),
             "mode": (QLabel(self.tr("Mode:")), self.mode_combo),
             "count": (QLabel(self.tr("Count:")), self.count_spin),
@@ -230,7 +281,8 @@ class ActionDialog(QDialog):
         self.capture.combo_mode = t == "combo"
         if was_combo != self.capture.combo_mode:
             self.capture.clear_codes()
-        show = {"capture": t in ("key", "combo"), "macro": t == "macro",
+        self._sync_modifier_boxes()
+        show = {"capture": t in ("key", "combo"), "mods": t == "combo", "macro": t == "macro",
                 "mode": t == "macro", "count": t == "macro" and self.mode_combo.currentData() == "repeat_n"}
         for name, (label, field) in self._rows.items():
             label.setVisible(show[name])
@@ -238,6 +290,19 @@ class ActionDialog(QDialog):
         self.hint.setText(self.tr("No macros yet (see the “Macros” tab).")
                           if t == "macro" and not self._macros else "")
         self.ok_button.setEnabled(self.result_action() is not None)
+
+    def _sync_modifier_boxes(self) -> None:
+        for box, _code, group in self.mod_boxes:
+            box.blockSignals(True)
+            box.setChecked(any(c in group for c in self.capture.codes))
+            box.blockSignals(False)
+
+    def _modifier_toggled(self, code: int, group: frozenset[int], on: bool) -> None:
+        cap = self.capture
+        cap.sticky_mods = [m for m in cap.sticky_mods if m not in group] + ([code] if on else [])
+        codes = [c for c in cap.codes if c not in group]
+        mods = [c for c in codes if c in MODIFIER_CODES] + ([code] if on else [])
+        cap.set_codes(mods + [c for c in codes if c not in MODIFIER_CODES])
 
     def result_action(self) -> Action | None:
         """The chosen action, or None while the input is incomplete."""

@@ -36,7 +36,10 @@
     "Learn button …": "Aprender botón …",
     "Scroll wheel stage up": "Nivel de rueda arriba",
     "Scroll wheel stage down": "Nivel de rueda abajo",
-    "Scroll wheel stage cycle": "Recorrer niveles de rueda"
+    "Scroll wheel stage cycle": "Recorrer niveles de rueda",
+    "Media, browser and other keys you cannot record": "Teclas multimedia, del navegador y otras que no se pueden grabar",
+    "Modifiers:": "Modificadores:",
+    "Special keys": "Teclas especiales"
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Asignación sin verificar: si un botón no coincide, aprende el botón",
@@ -344,7 +347,23 @@
     "Key %1": "Tecla %1",
     "Tilde": "Tilde",
     "Diaeresis": "Diéresis",
-    "Circumflex": "Circunflejo"
+    "Circumflex": "Circunflejo",
+    "Back": "Atrás",
+    "Browser": "Navegador",
+    "Calculator": "Calculadora",
+    "Forward": "Adelante",
+    "Home page": "Página de inicio",
+    "Media": "Multimedia",
+    "Microphone mute": "Silenciar micrófono",
+    "Mute": "Silenciar",
+    "Next track": "Pista siguiente",
+    "Play/Pause": "Reproducir/Pausa",
+    "Previous track": "Pista anterior",
+    "Reload": "Recargar",
+    "Stop": "Detener",
+    "System": "Sistema",
+    "Volume down": "Bajar volumen",
+    "Volume up": "Subir volumen"
   },
   "labels": {
     "Battery: %1 %": "Batería: %1 %",

@@ -37,6 +37,31 @@ _SPECIAL_NAMES = {
     E.KEY_CAPSLOCK: QT_TRANSLATE_NOOP("keynames", "Caps Lock"), E.KEY_SYSRQ: QT_TRANSLATE_NOOP("keynames", "Print"), E.KEY_SCROLLLOCK: QT_TRANSLATE_NOOP("keynames", "Scroll Lock"),
     E.KEY_PAUSE: QT_TRANSLATE_NOOP("keynames", "Pause"), E.KEY_NUMLOCK: QT_TRANSLATE_NOOP("keynames", "Num"), E.KEY_COMPOSE: QT_TRANSLATE_NOOP("keynames", "Menu"),
 }
+# keys most mice users cannot press on their keyboard (or that the desktop grabs
+# before the record button sees them, like media keys and Fn combinations)
+SPECIAL_KEYS = (
+    (QT_TRANSLATE_NOOP("keynames", "Media"), (
+        (E.KEY_PLAYPAUSE, QT_TRANSLATE_NOOP("keynames", "Play/Pause")),
+        (E.KEY_NEXTSONG, QT_TRANSLATE_NOOP("keynames", "Next track")),
+        (E.KEY_PREVIOUSSONG, QT_TRANSLATE_NOOP("keynames", "Previous track")),
+        (E.KEY_STOPCD, QT_TRANSLATE_NOOP("keynames", "Stop")),
+        (E.KEY_VOLUMEUP, QT_TRANSLATE_NOOP("keynames", "Volume up")),
+        (E.KEY_VOLUMEDOWN, QT_TRANSLATE_NOOP("keynames", "Volume down")),
+        (E.KEY_MUTE, QT_TRANSLATE_NOOP("keynames", "Mute")),
+        (E.KEY_MICMUTE, QT_TRANSLATE_NOOP("keynames", "Microphone mute")),
+    )),
+    (QT_TRANSLATE_NOOP("keynames", "Browser"), (
+        (E.KEY_BACK, QT_TRANSLATE_NOOP("keynames", "Back")),
+        (E.KEY_FORWARD, QT_TRANSLATE_NOOP("keynames", "Forward")),
+        (E.KEY_REFRESH, QT_TRANSLATE_NOOP("keynames", "Reload")),
+        (E.KEY_HOMEPAGE, QT_TRANSLATE_NOOP("keynames", "Home page")),
+    )),
+    (QT_TRANSLATE_NOOP("keynames", "System"), (
+        (E.KEY_SYSRQ, QT_TRANSLATE_NOOP("keynames", "Print")),
+        (E.KEY_CALC, QT_TRANSLATE_NOOP("keynames", "Calculator")),
+    )),
+)
+_SPECIAL_NAMES.update((code, name) for _, keys in SPECIAL_KEYS for code, name in keys)
 _BUTTON_NAMES = {
     E.BTN_LEFT: QT_TRANSLATE_NOOP("keynames", "Left Click"), E.BTN_RIGHT: QT_TRANSLATE_NOOP("keynames", "Right Click"),
     E.BTN_MIDDLE: QT_TRANSLATE_NOOP("keynames", "Middle Click"), E.BTN_SIDE: QT_TRANSLATE_NOOP("keynames", "Mouse Button 4"),
