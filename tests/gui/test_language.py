@@ -13,8 +13,8 @@ from razertux.gui.tray import TrayIcon
 from razertux.gui.widgets import Card
 from razertux.i18n.qt_translator import JsonTranslator
 
-NAMES = ["System language", "Deutsch", "English", "Español", "Français"]
-NAMES_DE = ["Systemsprache", "Deutsch", "English", "Español", "Français"]
+NAMES = ["System language", "Deutsch", "English", "Español", "Français", "Русский"]
+NAMES_DE = ["Systemsprache", "Deutsch", "English", "Español", "Français", "Русский"]
 
 
 @pytest.fixture
@@ -76,7 +76,7 @@ def test_language_submenu_in_window(store):
         assert w.language_menu.title() == "Language"
         assert [a.text() for a in w.language_menu.actions()] == NAMES
         w.set_language_checked("en")
-        assert [a.isChecked() for a in w.language_menu.actions()] == [False, False, True, False, False]
+        assert [a.isChecked() for a in w.language_menu.actions()] == [False, False, True, False, False, False]
         got = []
         w.languageRequested.connect(got.append)
         w.language_menu.actions()[4].trigger()
@@ -91,7 +91,7 @@ def test_language_submenu_in_tray(qapp):
     sub = next(a.menu() for a in tray.menu.actions() if a.menu() is not None)
     assert sub.title() == "Language"
     assert [a.text() for a in sub.actions()] == NAMES
-    assert [a.isChecked() for a in sub.actions()] == [False, False, False, True, False]
+    assert [a.isChecked() for a in sub.actions()] == [False, False, False, True, False, False]
     got = []
     tray.languageRequested.connect(got.append)
     sub.actions()[0].trigger()

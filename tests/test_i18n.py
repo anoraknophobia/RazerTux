@@ -14,7 +14,7 @@ from razertux.hw.buttons import ButtonId
 
 ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "razertux"
-LANGS = ("de", "es", "fr")
+LANGS = ("de", "es", "fr", "ru")
 # self.tr() in a mixin runs with the context of the class it is mixed into
 MIXIN_CONTEXT = {"ProfileActions": "MainWindow"}
 
@@ -165,7 +165,8 @@ def test_resolve_language_explicit_and_system():
     assert i18n.resolve_language("system", "") == "en"
     assert i18n.resolve_language("system", "de_AT") == "de"   # German locale -> German catalog
     assert i18n.resolve_language("system", "en_GB") == "en"
-    for lang in ("de", "en", "es", "fr"):
+    assert i18n.resolve_language("system", "ru_RU") == "ru"
+    for lang in ("de", "en", "es", "fr", "ru"):
         assert i18n.resolve_language(lang, "it_IT") == lang
 
 

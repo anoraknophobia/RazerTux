@@ -20,7 +20,7 @@ from razertux.i18n.qt_translator import JsonTranslator
 # language names always in their own language; only "System language" is translated
 LANGUAGES = (
     ("system", QT_TRANSLATE_NOOP("LanguageMenu", "System language")),
-    ("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"),
+    ("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("ru", "Русский"),
 )
 
 

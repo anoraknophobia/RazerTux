@@ -266,7 +266,7 @@ class Settings:
     idle_time: int | None
     low_battery_threshold: int | None
     scroll_stage_names: dict[int, str]
-    language: str  # "system" | "de" | "en" | "es" | "fr" (GUI restart needed)
+    language: str  # "system" | "de" | "en" | "es" | "fr" | "ru" (GUI restart needed)
     dpi_limit: int  # GUI slider maximum, one of DPI_LIMIT_CHOICES
     last_model: str  # device model the window showed last ("" = none yet)
     osd: bool  # on-screen display on profile / DPI changes

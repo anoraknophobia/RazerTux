@@ -1,7 +1,7 @@
 # RazerTux
 
 **An unofficial Linux replacement for Razer Synapse**: buttons, macros, profiles, DPI,
-lighting and battery for Razer mice, with a tray icon. English, German, Spanish and French.
+lighting and battery for Razer mice, with a tray icon. English, German, Spanish, French and Russian.
 
 > **Not an official Razer product; not affiliated with Razer Inc.** "Razer" and "Naga" are
 > trademarks of Razer Inc.; RazerTux uses no Razer logos.

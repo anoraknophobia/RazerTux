@@ -13,7 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-SUPPORTED = ("de", "en", "es", "fr")
+SUPPORTED = ("de", "en", "es", "fr", "ru")
 CHOICES = ("system", *SUPPORTED)
 SOURCE_LANGUAGE = "en"
 FALLBACK = SOURCE_LANGUAGE  # system language not supported

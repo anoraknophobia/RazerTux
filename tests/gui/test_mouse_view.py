@@ -225,7 +225,7 @@ def test_profile_actions_in_the_dots_menu(window):
 def test_footer_language_combo_syncs_with_menu_and_offers_restart(window, store):
     combo = window.language_combo
     assert [combo.itemText(i) for i in range(combo.count())] == [
-        "System language", "Deutsch", "English", "Español", "Français"]
+        "System language", "Deutsch", "English", "Español", "Français", "Русский"]
     assert combo.currentData() == "system"
     # wired like app.py
     controller = language.LanguageController(store)
