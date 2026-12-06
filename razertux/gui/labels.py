@@ -5,7 +5,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
 from razertux.config.model import (
     Action, ComboAction, DefaultAction, DisabledAction, DpiStageAction, ScrollStageAction,
-    HypershiftAction, KeyAction, Macro, MacroAction,
+    HypershiftAction, KeyAction, Macro, MacroAction, WheelAction,
 )
 from razertux.gui.keynames import combo_label, key_label
 from razertux.hw.buttons import ButtonId
@@ -59,6 +59,17 @@ def battery_text(status: dict) -> str:
 WHEEL_BUTTONS = (ButtonId.WHEEL_UP, ButtonId.WHEEL_DOWN, ButtonId.WHEEL_LEFT, ButtonId.WHEEL_RIGHT)
 
 
+_WHEEL_NAMES = {
+    "up": QT_TRANSLATE_NOOP("labels", "Scroll Up"), "down": QT_TRANSLATE_NOOP("labels", "Scroll Down"),
+    "left": QT_TRANSLATE_NOOP("labels", "Scroll Left"), "right": QT_TRANSLATE_NOOP("labels", "Scroll Right"),
+}
+
+
+def wheel_label(direction: str) -> str:
+    """"Scroll Up" … for a wheel direction (WheelAction, WheelStep)."""
+    return _tr(_WHEEL_NAMES[direction]) if direction in _WHEEL_NAMES else "?"
+
+
 def action_label(action: Action, button: ButtonId, macros: dict[str, Macro],
                  layout: str | None = None) -> str:
     match action:
@@ -85,6 +96,8 @@ def action_label(action: Action, button: ButtonId, macros: dict[str, Macro],
             if direction == "cycle":
                 return _tr("Sensitivity stage cycle")
             return _tr("DPI up") if direction == "up" else _tr("DPI down")
+        case WheelAction(direction):
+            return wheel_label(direction)
         case ScrollStageAction(direction):
             if direction == "cycle":
                 return _tr("Scroll wheel stage cycle")

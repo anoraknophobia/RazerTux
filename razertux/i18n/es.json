@@ -39,7 +39,9 @@
     "Scroll wheel stage cycle": "Recorrer niveles de rueda",
     "Media, browser and other keys you cannot record": "Teclas multimedia, del navegador y otras que no se pueden grabar",
     "Modifiers:": "Modificadores:",
-    "Special keys": "Teclas especiales"
+    "Special keys": "Teclas especiales",
+    "Mouse wheel": "Rueda del ratón",
+    "Direction:": "Dirección:"
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Asignación sin verificar: si un botón no coincide, aprende el botón",

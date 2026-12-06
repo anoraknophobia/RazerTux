@@ -14,12 +14,12 @@ from PySide6.QtWidgets import (
 
 from razertux.config.model import (
     Action, ComboAction, DefaultAction, DisabledAction, DpiStageAction, ScrollStageAction,
-    HypershiftAction, KeyAction, Macro, MacroAction,
+    WHEEL_DIRECTIONS, HypershiftAction, KeyAction, Macro, MacroAction, WheelAction,
 )
 from razertux.gui.keynames import (
     MODIFIER_CODES, SPECIAL_KEYS, combo_label, key_label, keycode_from_qt,
 )
-from razertux.gui.labels import WHEEL_BUTTONS, button_name
+from razertux.gui.labels import WHEEL_BUTTONS, button_name, wheel_label
 from razertux.hw.buttons import ButtonId
 
 _TYPES = [
@@ -28,6 +28,7 @@ _TYPES = [
     ("key", QT_TRANSLATE_NOOP("ActionDialog", "Key")),
     ("combo", QT_TRANSLATE_NOOP("ActionDialog", "Key combination")),
     ("macro", QT_TRANSLATE_NOOP("ActionDialog", "Macro")),
+    ("wheel", QT_TRANSLATE_NOOP("ActionDialog", "Mouse wheel")),
     ("hypershift", QT_TRANSLATE_NOOP("ActionDialog", "Hypershift key")),
     ("dpi_up", QT_TRANSLATE_NOOP("ActionDialog", "Sensitivity stage up")),
     ("dpi_down", QT_TRANSLATE_NOOP("ActionDialog", "Sensitivity stage down")),
@@ -198,6 +199,9 @@ class ActionDialog(QDialog):
         self.mode_combo = QComboBox()
         for key, text in _MODES:
             self.mode_combo.addItem(self.tr(text), key)
+        self.wheel_combo = QComboBox()
+        for d in WHEEL_DIRECTIONS:
+            self.wheel_combo.addItem(wheel_label(d), d)
         self.count_spin = QSpinBox()
         self.count_spin.setRange(1, 999)
         self.hint = QLabel()
@@ -211,6 +215,7 @@ class ActionDialog(QDialog):
             "macro": (QLabel(self.tr("Macro:")), self.macro_combo),
             "mode": (QLabel(self.tr("Mode:")), self.mode_combo),
             "count": (QLabel(self.tr("Count:")), self.count_spin),
+            "wheel": (QLabel(self.tr("Direction:")), self.wheel_combo),
         }
         for label, field in self._rows.values():
             form.addRow(label, field)
@@ -245,6 +250,9 @@ class ActionDialog(QDialog):
     def select_macro(self, macro_id: str) -> None:
         self.macro_combo.setCurrentIndex(self.macro_combo.findData(macro_id))
 
+    def select_wheel(self, direction: str) -> None:
+        self.wheel_combo.setCurrentIndex(self.wheel_combo.findData(direction))
+
     def select_mode(self, mode: str) -> None:
         self.mode_combo.setCurrentIndex(self.mode_combo.findData(mode))
 
@@ -268,6 +276,9 @@ class ActionDialog(QDialog):
                 self.count_spin.setValue(max(count, 1))
             case HypershiftAction():
                 self.select_type("hypershift")
+            case WheelAction(direction):
+                self.select_type("wheel")
+                self.select_wheel(direction)
             case DpiStageAction(direction):
                 self.select_type(f"dpi_{direction}")
             case ScrollStageAction(direction):
@@ -283,6 +294,7 @@ class ActionDialog(QDialog):
             self.capture.clear_codes()
         self._sync_modifier_boxes()
         show = {"capture": t in ("key", "combo"), "mods": t == "combo", "macro": t == "macro",
+                "wheel": t == "wheel",
                 "mode": t == "macro", "count": t == "macro" and self.mode_combo.currentData() == "repeat_n"}
         for name, (label, field) in self._rows.items():
             label.setVisible(show[name])
@@ -313,6 +325,8 @@ class ActionDialog(QDialog):
                 return DisabledAction()
             case "hypershift":
                 return HypershiftAction()
+            case "wheel":
+                return WheelAction(self.wheel_combo.currentData())
             case "dpi_up":
                 return DpiStageAction("up")
             case "dpi_down":

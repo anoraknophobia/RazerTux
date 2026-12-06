@@ -21,9 +21,10 @@ from razertux.config.model import (
     Profile,
     ScrollStageAction,
     TOP_BUTTON_DEFAULTS,
+    WheelAction,
 )
 from razertux.engine.macro import MacroPlayer
-from razertux.engine.output import Output
+from razertux.engine.output import Output, scroll
 from razertux.hw.buttons import ButtonId
 
 logger = logging.getLogger(__name__)
@@ -180,6 +181,8 @@ class Mapper:
             self._on_scroll(action.direction)
         elif isinstance(action, MacroAction):
             self._start_macro(button, action, action.mode)
+        elif isinstance(action, WheelAction):
+            scroll(self._out, action.direction)
         else:
             self._key_batch(self._codes(button, action), 1)
 
@@ -221,6 +224,9 @@ class Mapper:
             self._out.rel(axis, sign * notches)
             self._out.rel(hi_axis, sign * 120 * notches)
             self._out.sync()
+            return
+        if isinstance(action, WheelAction):
+            scroll(self._out, action.direction, notches)
             return
         for _ in range(notches):
             if isinstance(action, (KeyAction, ComboAction)):

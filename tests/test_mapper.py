@@ -389,3 +389,22 @@ async def test_held_tilt_disabled_does_nothing():
     await m.handle_held(B.WHEEL_RIGHT, 1)
     await m.handle_held(B.WHEEL_RIGHT, 0)
     assert out.events == []
+
+
+async def test_wheel_action_scrolls_one_notch_per_press():
+    from razertux.config.model import WheelAction
+    m, out, _ = mk({B.SIDE_1: WheelAction("down"), B.SIDE_2: WheelAction("right")})
+    await m.handle(B.SIDE_1, 1)
+    await m.handle(B.SIDE_1, 0)
+    await m.handle(B.SIDE_2, 1)
+    await m.handle(B.SIDE_2, 0)
+    assert out.rels == [(E.REL_WHEEL, -1), (E.REL_WHEEL_HI_RES, -120),
+                        (E.REL_HWHEEL, 1), (E.REL_HWHEEL_HI_RES, 120)]
+    assert out.log == []
+
+
+async def test_wheel_action_on_the_wheel_keeps_notches():
+    from razertux.config.model import WheelAction
+    m, out, _ = mk({B.WHEEL_UP: WheelAction("down")})  # inverted wheel
+    await m.handle(B.WHEEL_UP, 3)
+    assert out.rels == [(E.REL_WHEEL, -3), (E.REL_WHEEL_HI_RES, -360)]

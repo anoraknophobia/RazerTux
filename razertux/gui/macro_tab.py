@@ -11,11 +11,13 @@ from PySide6.QtWidgets import (
 )
 
 from razertux.config.model import (
-    ButtonStep, DefaultAction, DelayStep, KeyStep, Macro, MacroAction, MacroStep, Profile,
+    WHEEL_DIRECTIONS, ButtonStep, DefaultAction, DelayStep, KeyStep, Macro, MacroAction,
+    MacroStep, Profile, WheelStep,
 )
 from razertux.config.store import new_macro_id
 from razertux.gui.action_dialog import KeyCapture
 from razertux.gui.keynames import key_label
+from razertux.gui.labels import wheel_label
 from razertux.gui.macro_recorder import (
     MAX_DELAY_MS, MAX_STEPS, MacroRecorder, RecordField, apply_fixed_delay,
 )
@@ -68,10 +70,13 @@ class MacroTab(QWidget):
         return self._dialog(self.tr("Insert key"), KeyCapture(),
                             lambda w: w.codes[0] if w.codes else None)
 
-    def _ask_button(self) -> int | None:
+    def _ask_button(self) -> int | str | None:
+        """A button code, or a wheel direction ("up", …) for one wheel notch."""
         combo = QComboBox()
         for c in _BUTTONS:
             combo.addItem(key_label(c), c)
+        for d in WHEEL_DIRECTIONS:
+            combo.addItem(wheel_label(d), d)
         return self._dialog(self.tr("Insert mouse button"), combo, lambda w: w.currentData())
 
     def _ask_delay(self, current: int = 50) -> int | None:
@@ -189,6 +194,8 @@ class MacroTab(QWidget):
         arrow = "↓" if getattr(s, "down", True) else "↑"
         if isinstance(s, DelayStep):
             return self.tr("Delay %1 ms").replace("%1", str(s.ms))
+        if isinstance(s, WheelStep):
+            return wheel_label(s.direction)
         kind = self.tr("Key") if isinstance(s, KeyStep) else self.tr("Mouse button")
         return f"{kind} {key_label(s.code)} {arrow}"
 
@@ -267,6 +274,9 @@ class MacroTab(QWidget):
     def insert_button(self, code: int) -> None:
         self._insert([ButtonStep(code, True), ButtonStep(code, False)])
 
+    def insert_wheel(self, direction: str) -> None:
+        self._insert([WheelStep(direction)])
+
     def insert_delay(self, ms: int) -> None:
         self._insert([DelayStep(ms)])
 
@@ -275,8 +285,11 @@ class MacroTab(QWidget):
             self.insert_key(code)
 
     def add_button(self) -> None:
-        if (code := self._ask_button()) is not None:
-            self.insert_button(code)
+        choice = self._ask_button()
+        if isinstance(choice, str):
+            self.insert_wheel(choice)
+        elif choice is not None:
+            self.insert_button(choice)
 
     def add_delay(self) -> None:
         if (ms := self._ask_delay()) is not None:

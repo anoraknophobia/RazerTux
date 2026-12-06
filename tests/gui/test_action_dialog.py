@@ -197,3 +197,20 @@ def test_modifier_boxes_only_in_combo_mode(qapp):
     d.select_type("combo")
     assert box(d, CTRL).isVisibleTo(d)
     d.hide()
+
+
+def test_mouse_wheel_action(qapp):
+    from razertux.config.model import WheelAction
+    d = dlg(qapp)
+    d.select_type("wheel")
+    assert d.result_action() == WheelAction("up")
+    d.select_wheel("down")
+    assert d.result_action() == WheelAction("down")
+    d = dlg(qapp, WheelAction("right"))
+    assert d.result_action() == WheelAction("right")
+
+
+def test_wheel_action_label(qapp):
+    from razertux.config.model import WheelAction
+    from razertux.gui.labels import action_label
+    assert action_label(WheelAction("down"), ButtonId.SIDE_1, {}) == "Scroll Down"

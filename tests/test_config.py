@@ -417,3 +417,14 @@ def test_unknown_device_access_falls_back():
     d["device_access"] = "polychromatic"
     assert Settings.from_dict(d).device_access == "razertux"
     assert Settings(device_access="nonsense").device_access == "razertux"
+
+
+def test_wheel_action_and_step_roundtrip(tmp_path):
+    from razertux.config import WheelAction, WheelStep
+    from razertux.config.model import action_from_dict, action_to_dict
+    assert action_to_dict(WheelAction("up")) == {"type": "wheel", "direction": "up"}
+    assert action_from_dict({"type": "wheel", "direction": "left"}) == WheelAction("left")
+    s = ConfigStore(tmp_path)
+    m = {"m1": Macro("m1", "Scroll", [WheelStep("down"), DelayStep(5), WheelStep("right")])}
+    s.save_macros(m)
+    assert s.load_macros() == m

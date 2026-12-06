@@ -5,8 +5,8 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 
-from razertux.config.model import ButtonStep, DelayStep, KeyStep, Macro, MacroMode
-from razertux.engine.output import Output
+from razertux.config.model import ButtonStep, DelayStep, KeyStep, Macro, MacroMode, WheelStep
+from razertux.engine.output import Output, scroll
 from razertux.hw.buttons import ButtonId
 
 logger = logging.getLogger(__name__)
@@ -120,5 +120,7 @@ class MacroPlayer:
                     run.pressed.remove(step.code)
                 self._out.key(step.code, 1 if step.down else 0)
                 self._out.sync()
+            elif isinstance(step, WheelStep):
+                scroll(self._out, step.direction)
             await asyncio.sleep(0)  # always yield: keeps loops cancellable
         await asyncio.sleep(0)

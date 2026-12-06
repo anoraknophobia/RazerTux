@@ -274,3 +274,37 @@ def test_delete_keeps_other_unsaved_macro_edits(env):
     assert w.is_dirty and DelayStep(33) in w.macros["gruss"].steps
     w.revert()
     assert DelayStep(33) not in w.macros["gruss"].steps and not w.is_dirty
+
+
+def test_recorder_wheel_notches(qapp):
+    from razertux.config.model import WheelStep
+    r = MacroRecorder()
+    r.start(record_delays=False)
+    r.wheel_event(0, 120)
+    r.wheel_event(0, -60)   # touchpad: half a notch, not yet a step
+    r.wheel_event(0, -60)
+    r.wheel_event(-240, 0)  # Qt: negative x = right
+    assert r.stop() == [WheelStep("up"), WheelStep("down"), WheelStep("right"), WheelStep("right")]
+
+
+def test_field_records_wheel_and_inserts_scroll_steps(env):
+    from PySide6.QtCore import QPoint, QPointF, Qt
+    from PySide6.QtGui import QWheelEvent
+    from PySide6.QtWidgets import QApplication
+    from razertux.config.model import WheelStep
+    w, *_ = env
+    tab = w.macro_tab
+    tab.macro_list.setCurrentRow(0)
+    tab.delays_check.setChecked(False)
+    tab.start_recording()
+    ev = QWheelEvent(QPointF(5, 5), QPointF(5, 5), QPoint(), QPoint(0, -120),
+                     Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier,
+                     Qt.ScrollPhase.NoScrollPhase, False)
+    QApplication.sendEvent(tab.record_field, ev)
+    tab.stop_recording()
+    assert tab.current.steps[-1] == WheelStep("down")
+    assert tab.step_text(WheelStep("down")) == "Scroll Down"
+    tab._ask_button = lambda: "up"
+    tab.step_list.setCurrentRow(-1)
+    tab.add_button()
+    assert tab.current.steps[-1] == WheelStep("up")

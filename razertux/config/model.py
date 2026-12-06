@@ -69,13 +69,23 @@ class ScrollStageAction:
     direction: Literal["up", "down", "cycle"]
 
 
+WheelDirection = Literal["up", "down", "left", "right"]
+WHEEL_DIRECTIONS: tuple[WheelDirection, ...] = ("up", "down", "left", "right")
+
+
+@dataclass(frozen=True)
+class WheelAction:
+    """Scroll the mouse wheel one notch per press (left/right: horizontal)."""
+    direction: WheelDirection
+
+
 Action = (DefaultAction | DisabledAction | KeyAction | ComboAction
-          | MacroAction | HypershiftAction | DpiStageAction | ScrollStageAction)
+          | MacroAction | HypershiftAction | DpiStageAction | ScrollStageAction | WheelAction)
 
 _ACTION_TYPES: dict[str, type] = {
     "default": DefaultAction, "disabled": DisabledAction, "key": KeyAction,
     "combo": ComboAction, "macro": MacroAction, "hypershift": HypershiftAction,
-    "dpi_stage": DpiStageAction, "scroll_stage": ScrollStageAction,
+    "dpi_stage": DpiStageAction, "scroll_stage": ScrollStageAction, "wheel": WheelAction,
 }
 _ACTION_NAMES = {cls: name for name, cls in _ACTION_TYPES.items()}
 
@@ -112,8 +122,15 @@ class DelayStep:
     ms: int
 
 
-MacroStep = KeyStep | ButtonStep | DelayStep
-_STEP_TYPES: dict[str, type] = {"key": KeyStep, "button": ButtonStep, "delay": DelayStep}
+@dataclass(frozen=True)
+class WheelStep:
+    """One notch of the mouse wheel."""
+    direction: WheelDirection
+
+
+MacroStep = KeyStep | ButtonStep | DelayStep | WheelStep
+_STEP_TYPES: dict[str, type] = {"key": KeyStep, "button": ButtonStep, "delay": DelayStep,
+                                "wheel": WheelStep}
 _STEP_NAMES = {cls: name for name, cls in _STEP_TYPES.items()}
 
 

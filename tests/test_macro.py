@@ -153,3 +153,13 @@ async def test_while_held_quick_tap_plays_one_full_iteration():
     p.button_up(K)  # released before the task ever ran
     await settle(30)
     assert out.log == [(A, 1), (A, 0)]
+
+
+async def test_wheel_steps_scroll():
+    from razertux.config.model import WheelStep
+    out = RecordingOutput()
+    p = MacroPlayer(out, sleep=FakeSleep())
+    p.start(Macro("w", "w", [WheelStep("up"), WheelStep("left"), WheelStep("sideways")]), "once", 1, K)
+    await settle()
+    assert out.rels == [(E.REL_WHEEL, 1), (E.REL_WHEEL_HI_RES, 120),
+                        (E.REL_HWHEEL, -1), (E.REL_HWHEEL_HI_RES, -120)]

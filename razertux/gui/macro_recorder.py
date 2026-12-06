@@ -5,7 +5,7 @@ from evdev import ecodes as E
 from PySide6.QtCore import QElapsedTimer, QEvent, QObject, Qt, Signal
 from PySide6.QtWidgets import QPushButton, QWidget
 
-from razertux.config.model import ButtonStep, DelayStep, KeyStep, MacroStep
+from razertux.config.model import ButtonStep, DelayStep, KeyStep, MacroStep, WheelStep
 from razertux.gui.keynames import keycode_from_qt
 
 MAX_STEPS = 500
@@ -52,6 +52,7 @@ class MacroRecorder(QObject):
         self._fixed_ms: int | None = None
         self._limit = MAX_STEPS
         self._finalized = True
+        self._wheel = [0, 0]  # unrecorded angle delta (x, y), 120 = one notch
 
     # -- control --------------------------------------------------------------
     def start(self, record_delays: bool = True, fixed_ms: int | None = None,
@@ -81,25 +82,43 @@ class MacroRecorder(QObject):
     def button_event(self, code: int, down: bool) -> None:
         self._event(ButtonStep, code, down)
 
+    def wheel_event(self, dx: int, dy: int) -> None:
+        """Qt angle delta (120 per notch; touchpads send fractions): one step per notch."""
+        if not self.recording:
+            return
+        self._wheel[0] += dx
+        self._wheel[1] += dy
+        # Qt: positive x = wheel tilted left (content scrolls right), positive y = up
+        for i, (pos, neg) in enumerate((("left", "right"), ("up", "down"))):
+            while abs(self._wheel[i]) >= 120 and self.recording:
+                sign = 1 if self._wheel[i] > 0 else -1
+                self._wheel[i] -= sign * 120
+                self._append(WheelStep(pos if sign > 0 else neg), held_after=len(self._down))
+
     def _event(self, kind: type, code: int, down: bool) -> None:
         if not self.recording or code <= 0:
             return
         if down == ((kind, code) in self._down):  # auto-repeat / stray release
             return
-        needed = 1 + (1 if self._steps and self._record_delays else 0)
         held_after = len(self._down) + (1 if down else -1)  # releases we must still fit
+        if self._append(kind(code, down), held_after):
+            (self._down.add if down else self._down.discard)((kind, code))
+
+    def _append(self, step: MacroStep, held_after: int) -> bool:
+        """Add `step` (after the delay since the last one) unless the limit is hit."""
+        needed = 1 + (1 if self._steps and self._record_delays else 0)
         if len(self._steps) + needed + held_after > self._limit:
             self.recording = False
             self.limitReached.emit()
-            return
+            return False
         if self._steps and self._record_delays:
             elapsed = self._timer.elapsed() if self._timer.isValid() else 1
             ms = self._fixed_ms if self._fixed_ms else elapsed
             self._steps.append(DelayStep(min(max(int(ms), 1), MAX_DELAY_MS)))
         self._timer.restart()
-        self._steps.append(kind(code, down))
-        (self._down.add if down else self._down.discard)((kind, code))
+        self._steps.append(step)
         self.stepsChanged.emit()
+        return True
 
     def eventFilter(self, obj: QObject, e: QEvent) -> bool:
         if not self.recording:
@@ -120,5 +139,9 @@ class MacroRecorder(QObject):
             code = _QT_BUTTONS.get(e.button())
             if code:
                 self.button_event(code, t != QEvent.Type.MouseButtonRelease)
+            return True
+        if t == QEvent.Type.Wheel:
+            delta = e.angleDelta()
+            self.wheel_event(delta.x(), delta.y())
             return True
         return False

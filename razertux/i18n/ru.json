@@ -39,7 +39,9 @@
     "Scroll wheel stage cycle": "Следующая ступень колеса",
     "Media, browser and other keys you cannot record": "Мультимедийные, браузерные и другие клавиши, которые нельзя записать",
     "Modifiers:": "Модификаторы:",
-    "Special keys": "Особые клавиши"
+    "Special keys": "Особые клавиши",
+    "Mouse wheel": "Колесо мыши",
+    "Direction:": "Направление:"
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Назначение не проверено – если кнопка работает неверно, обучите её",

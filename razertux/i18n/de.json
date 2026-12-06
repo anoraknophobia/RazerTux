@@ -39,7 +39,9 @@
     "Scroll wheel stage cycle": "Mausrad-Stufe durchschalten",
     "Media, browser and other keys you cannot record": "Medien-, Browser- und andere Tasten, die sich nicht aufnehmen lassen",
     "Modifiers:": "Zusatztasten:",
-    "Special keys": "Sondertasten"
+    "Special keys": "Sondertasten",
+    "Mouse wheel": "Mausrad",
+    "Direction:": "Richtung:"
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Belegung ungeprüft – falls eine Taste nicht stimmt: Taste anlernen",

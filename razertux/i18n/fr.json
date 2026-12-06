@@ -39,7 +39,9 @@
     "Scroll wheel stage cycle": "Faire défiler les niveaux de molette",
     "Media, browser and other keys you cannot record": "Touches multimédia, du navigateur et autres impossibles à enregistrer",
     "Modifiers:": "Modificateurs :",
-    "Special keys": "Touches spéciales"
+    "Special keys": "Touches spéciales",
+    "Mouse wheel": "Molette de la souris",
+    "Direction:": "Direction :"
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Attribution non vérifiée : si un bouton ne correspond pas, apprenez le bouton",
