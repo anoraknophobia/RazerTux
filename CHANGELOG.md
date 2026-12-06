@@ -2,6 +2,14 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.15.0] - 2026-12-06
+
+### Added
+- New action "Mouse wheel": a button scrolls one notch up, down, left or right per
+  press (#10, thanks @VoiceInMyHead).
+- Macros can scroll: scroll in the recording field, or insert a step via
+  "Mouse button …" (Scroll Up/Down/Left/Right) (#10).
+
 ## [0.14.0] - 2026-12-06
 
 ### Added
