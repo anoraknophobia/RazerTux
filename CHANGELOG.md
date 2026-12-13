@@ -2,6 +2,16 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.16.0] - 2026-12-13
+
+### Added
+- Keyboard lighting (experimental): the keyboard page has a color and a brightness slider
+  for most Razer keyboards. RazerTux uses OpenRazer when it runs, otherwise only the
+  keyboard's mouse interface; it never reads what you type. The keyboard keeps the
+  setting itself (#11, thanks @spaethe).
+- Razer BlackShark V3 X headset (1532:057D) is recognised by the recorder (#12, thanks
+  @spaethe).
+
 ## [0.15.0] - 2026-12-06
 
 ### Added
