@@ -26,6 +26,7 @@ from razertux.razer.transport import HidrawTransport, find_control_hidraw, find_
 
 from .battery import notify_desktop
 from .dbus_service import BUS_NAME, OBJECT_PATH, Daemon1Service, openrazer_loaded
+from .keyboards import KeyboardLights
 from .devices import DeviceWatcher, HidrawReader
 from .session import DeviceSession
 
@@ -64,7 +65,10 @@ class Daemon:
         self.sessions: dict[str, DeviceSession] = {}
         self.service = Daemon1Service(store, lambda: self.sessions,
                                       openrazer_loaded=openrazer_loaded,
-                                      openrazer_available=self.openrazer_available)
+                                      openrazer_available=self.openrazer_available,
+                                      keyboard_lights=KeyboardLights(
+                                          store.root, openrazer=openrazer,
+                                          openrazer_available=self.openrazer_available))
         self._session(load_devices()[NAGA_MODEL])
 
     @property

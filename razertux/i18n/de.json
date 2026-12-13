@@ -602,11 +602,24 @@
     "60 %": "60 %",
     "75 %": "75 %",
     "Keyboard (untested)": "Tastatur (ungetestet)",
-    "RazerTux recognises this keyboard but cannot configure keyboards yet, and it has not been tested with one. The picture shows a typical keyboard of this size, not the exact model. Recording it helps to add it: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux erkennt diese Tastatur, kann Tastaturen aber noch nicht einstellen und wurde noch mit keiner getestet. Das Bild zeigt eine typische Tastatur dieser Größe, nicht das genaue Modell. Eine Aufzeichnung hilft, sie einzubauen: Der Recorder sammelt ihre Tasten und Gerätedaten und öffnet einen vorausgefüllten Bericht auf GitHub.",
+    "RazerTux can set one color and the brightness of this keyboard; it has not been tested with keyboards yet and never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux kann eine Farbe und die Helligkeit dieser Tastatur einstellen; mit Tastaturen wurde es noch nicht getestet, und es liest nie, was du tippst. Das Bild zeigt eine typische Tastatur dieser Größe, nicht das genaue Modell. Eine Aufzeichnung hilft, die Tastatur besser zu unterstützen: Der Recorder sammelt ihre Tasten und Gerätedaten und öffnet einen vorausgefüllten Bericht auf GitHub.",
     "Record this keyboard …": "Diese Tastatur aufzeichnen …",
     "USB ID %1 · probably %2": "USB-ID %1 · vermutlich %2",
     "full size": "volle Größe",
-    "tenkeyless": "ohne Ziffernblock (TKL)"
+    "tenkeyless": "ohne Ziffernblock (TKL)",
+    "Lighting": "Beleuchtung"
+  },
+  "KeyboardLighting": {
+    "Brightness": "Helligkeit",
+    "Choose color": "Farbe wählen",
+    "Color": "Farbe",
+    "Could not set the lighting: %1": "Beleuchtung konnte nicht gesetzt werden: %1",
+    "Experimental. The keyboard keeps the setting itself.": "Experimentell. Die Tastatur speichert die Einstellung selbst.",
+    "Experimental. Via OpenRazer.": "Experimentell. Über OpenRazer.",
+    "No access to the lighting interface of this keyboard. Update RazerTux (the update brings the access rule), then unplug the keyboard and plug it in again.": "Kein Zugriff auf die Beleuchtungs-Schnittstelle dieser Tastatur. Aktualisiere RazerTux (das Update bringt die Zugriffsregel mit), dann zieh die Tastatur ab und steck sie wieder ein.",
+    "RazerTux knows no lighting commands for this keyboard.": "RazerTux kennt für diese Tastatur keine Beleuchtungsbefehle.",
+    "The RazerTux service is not running.": "Der RazerTux-Dienst läuft nicht.",
+    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "Die Beleuchtungs-Schnittstelle dieser Tastatur wurde nicht gefunden. Zieh die Tastatur ab und steck sie wieder ein."
   },
   "BatteryIcon": {
     "charging": "lädt"

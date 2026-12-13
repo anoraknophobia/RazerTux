@@ -99,11 +99,14 @@ After updating some other way, restart the service:
 | Razer Naga V2 Pro (dongle and USB) | verified, full feature set |
 | Razer Naga V3 Pro (USB; dongle untested) | buttons, DPI, lighting checked; V2 Pro driver |
 | 88 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
-| 107 Razer keyboards (OpenRazer database) | recognised only, not configurable yet |
+| 107 Razer keyboards (OpenRazer database) | experimental: color and brightness (most models) |
+| Other Razer devices (headsets, mats, docks …) | recognised by the recorder only |
 
 On experimental mice RazerTux first only reads and backs up the device state before
 anything is written; which settings are available depends on the model. Keyboards appear
-with a picture of their size; RazerTux never reads what you type.
+with a picture of their size, a color and a brightness slider. Keyboard lighting goes through
+OpenRazer when it runs, otherwise through the keyboard's mouse interface only; RazerTux never
+reads what you type. The keyboard keeps the setting itself.
 
 ## Your mouse or keyboard is missing?
 

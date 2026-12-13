@@ -77,7 +77,7 @@ def test_udev_rules():
     lines = r.splitlines()
     assert lines[0].startswith("# RazerTux:") and "generated" in lines[1].lower()
     rule = [l for l in lines if not l.startswith("#")]
-    assert len(rule) == 3
+    assert len(rule) == 5
     pids = set()
     for d in load_devices().values():
         pids |= set(d.pids) | set(d.pid_protocol)
@@ -90,12 +90,21 @@ def test_udev_rules():
         assert {int(x, 16) for x in listed} == pids
         assert {"00a7", "00a8"} <= set(listed)
     assert rule[2] == 'KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"'
+    # keyboards: usb_id first, then uaccess only for the mouse interface (no typed keys)
+    kbd = rule[3].split('ATTRS{idProduct}=="')[1].split('"')[0]
+    assert rule[3] == ('SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="'
+                       f'{kbd}", IMPORT{{builtin}}="usb_id"')
+    assert rule[4] == ('SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="1532", ENV{ID_MODEL_ID}=="'
+                       f'{kbd}", ATTRS{{bInterfaceProtocol}}=="02", TAG+="uaccess"')
+    assert "0227" in kbd.split("|") and not set(kbd.split("|")) & set(listed)  # Huntsman, no mouse
 
 
 def test_udev_rules_are_generated_from_the_database():
     tool = _import_tool()
-    assert tool.udev_rules(tool.json.loads(
-        (ROOT / "razertux" / "devices" / "openrazer_mice.json").read_text())) == _read("70-razertux.rules")
+    devices = ROOT / "razertux" / "devices"
+    assert tool.udev_rules(tool.json.loads((devices / "openrazer_mice.json").read_text()),
+                           tool.json.loads((devices / "openrazer_other.json").read_text())
+                           ) == _read("70-razertux.rules")
 
 
 def test_openrazer_notice_is_packaged():

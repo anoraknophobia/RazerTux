@@ -18,6 +18,7 @@ from razertux.config.store import ConfigStore
 from razertux.hw.button_maps import InputSignal
 from razertux.i18n import apply_settings as apply_language, tr
 
+from .keyboards import KeyboardLightError, KeyboardLights
 from .session import DeviceSession, NotConnected, ReadOnly
 
 logger = logging.getLogger(__name__)
@@ -42,8 +43,11 @@ class Daemon1Service(ServiceInterface):
 
     def __init__(self, store: ConfigStore, sessions: Callable[[], Mapping[str, DeviceSession]], *,
                  openrazer_loaded: Callable[[], bool] = openrazer_loaded,
-                 openrazer_available: Callable[[], bool] = lambda: False) -> None:
+                 openrazer_available: Callable[[], bool] = lambda: False,
+                 keyboard_lights: KeyboardLights | None = None) -> None:
         super().__init__(INTERFACE)
+        self.keyboard_lights = keyboard_lights or KeyboardLights(
+            store.root, openrazer_available=openrazer_available)
         self._store = store
         self._sessions = sessions
         self._openrazer = openrazer_loaded
@@ -279,6 +283,24 @@ class Daemon1Service(ServiceInterface):
         except ValueError as e:
             raise DBusError(_ERR + "InvalidArgs", str(e)) from None
 
+    async def keyboard_light(self, pid: int) -> dict[str, Variant]:
+        try:
+            st = await self.keyboard_lights.get(pid)
+        except KeyboardLightError as e:
+            raise DBusError(_ERR + "KeyboardLight", str(e)) from None
+        return {"access": Variant("s", st["access"]), "colour": Variant("b", st["colour"]),
+                "brightness": Variant("b", st["brightness"]), "level": Variant("i", st["level"]),
+                "rgb": Variant("ai", list(st["rgb"])), "reason": Variant("s", st["reason"])}
+
+    async def set_keyboard_light(self, pid: int, rgb: list[int], level: int) -> None:
+        """Empty ``rgb`` keeps the colour, ``level`` -1 keeps the brightness."""
+        try:
+            await self.keyboard_lights.set(pid, list(rgb) or None, None if level == -1 else level)
+        except ValueError as e:
+            raise DBusError(_ERR + "InvalidArgs", str(e)) from None
+        except KeyboardLightError as e:
+            raise DBusError(_ERR + "KeyboardLight", str(e)) from None
+
     # -- D-Bus ---------------------------------------------------------------
 
     @method()
@@ -332,6 +354,14 @@ class Daemon1Service(ServiceInterface):
     @method()
     async def StopLearning(self, model: 's'):
         await self.session(model).stop_learning()
+
+    @method()
+    async def GetKeyboardLight(self, pid: 'i') -> 'a{sv}':
+        return await self.keyboard_light(pid)
+
+    @method()
+    async def SetKeyboardLight(self, pid: 'i', rgb: 'ai', level: 'i'):
+        await self.set_keyboard_light(pid, rgb, level)
 
     @method()
     async def PauseDevice(self, model: 's'):

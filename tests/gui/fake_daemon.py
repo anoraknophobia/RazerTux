@@ -39,6 +39,9 @@ class FakeTransport:
             "Reload": lambda: [], "ActivateProfile": lambda: [],
             "StartLearning": lambda: [], "StopLearning": lambda: [],
             "PauseDevice": lambda: [], "ResumeDevice": lambda: [],
+            "GetKeyboardLight": lambda: [{"access": "direct", "colour": True, "brightness": True,
+                                          "level": 100, "rgb": [], "reason": ""}],
+            "SetKeyboardLight": lambda: [],
         }[member]()
 
     def start(self):

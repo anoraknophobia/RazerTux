@@ -132,3 +132,78 @@ def test_add_unknown_device_button_opens_the_recorder(win, monkeypatch):
     assert btn.text() == "+  Add unknown device" and btn.objectName() == "accentButton"
     btn.click()
     assert opened == [None]
+
+
+HUNTSMAN = 0x0227
+
+
+def _light_page(state, errors=""):
+    sent = []
+
+    def set_light(pid, rgb, level):
+        sent.append((pid, rgb, level))
+        return errors
+
+    page = kv.KeyboardPage(get_light=lambda pid: state, set_light=set_light)
+    return page, sent
+
+
+def test_lighting_shows_state_and_sends_colour(qapp):
+    from PySide6.QtGui import QColor
+    page, sent = _light_page({"access": "direct", "colour": True, "brightness": True,
+                              "level": 40, "rgb": [1, 2, 3], "reason": ""})
+    page.set_device(found(HUNTSMAN, "Razer Huntsman"))
+    lit = page.lighting
+    assert not lit.controls.isHidden() and not lit.colour_btn.isHidden()
+    assert lit.brightness.value() == 40 and lit.rgb == (1, 2, 3)
+    assert sent == []  # loading writes nothing
+    lit._pick_color = lambda cur: QColor(10, 20, 30)
+    lit.colour_btn.click()
+    assert sent == [(HUNTSMAN, [10, 20, 30], -1)]
+
+
+def test_lighting_brightness_is_sent_once_after_the_slider_stops(qapp):
+    page, sent = _light_page({"access": "openrazer", "colour": True, "brightness": True,
+                              "level": 100, "rgb": [], "reason": ""})
+    page.set_device(found(HUNTSMAN, "Razer Huntsman"))
+    lit = page.lighting
+    for v in (90, 80, 70):
+        lit.brightness.setValue(v)
+    assert sent == [] and lit._send_timer.isActive()
+    lit._send_timer.timeout.emit()
+    assert sent == [(HUNTSMAN, [], 70)]
+    assert "OpenRazer" in lit.status.text()
+
+
+def test_lighting_without_access_explains_why(qapp):
+    page, sent = _light_page({"access": "none", "colour": True, "brightness": True,
+                              "level": -1, "rgb": [], "reason": "no_access"})
+    page.set_device(found(HUNTSMAN, "Razer Huntsman"))
+    assert page.lighting.controls.isHidden()
+    assert "No access" in page.lighting.status.text()
+    page2, _ = _light_page(None)
+    page2.set_device(found(HUNTSMAN, "Razer Huntsman"))
+    assert "not running" in page2.lighting.status.text()
+
+
+def test_lighting_error_is_shown(qapp):
+    from PySide6.QtGui import QColor
+    page, sent = _light_page({"access": "direct", "colour": True, "brightness": False,
+                              "level": -1, "rgb": [], "reason": ""}, errors="busy")
+    page.set_device(found(HUNTSMAN, "Razer Huntsman"))
+    assert page.lighting.brightness.isHidden()
+    page.lighting._pick_color = lambda cur: QColor(1, 1, 1)
+    page.lighting.colour_btn.click()
+    assert "busy" in page.lighting.status.text()
+
+
+def test_daemon_client_keyboard_light_calls():
+    from fake_daemon import FakeTransport as FT
+    t = FT()
+    client = DaemonClient(t)
+    assert client.keyboard_light(HUNTSMAN)["access"] == "direct"
+    assert client.set_keyboard_light(HUNTSMAN, [1, 2, 3], -1) == ""
+    assert t.calls[-1] == ("SetKeyboardLight", (HUNTSMAN, [1, 2, 3], -1))
+    t.up = False
+    assert client.keyboard_light(HUNTSMAN) is None
+    assert client.set_keyboard_light(HUNTSMAN, [], 5) != ""

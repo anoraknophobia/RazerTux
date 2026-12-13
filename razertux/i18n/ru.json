@@ -602,11 +602,24 @@
     "60 %": "60 %",
     "75 %": "75 %",
     "Keyboard (untested)": "Клавиатура (не проверено)",
-    "RazerTux recognises this keyboard but cannot configure keyboards yet, and it has not been tested with one. The picture shows a typical keyboard of this size, not the exact model. Recording it helps to add it: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux распознаёт эту клавиатуру, но пока не умеет настраивать клавиатуры и не проверялся с ними. На картинке – типичная клавиатура такого размера, а не точная модель. Запись поможет добавить её: мастер соберёт клавиши и данные устройства и откроет заполненный отчёт на GitHub.",
+    "RazerTux can set one color and the brightness of this keyboard; it has not been tested with keyboards yet and never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux может задать один цвет и яркость этой клавиатуры; с клавиатурами он ещё не тестировался и никогда не читает то, что вы печатаете. На картинке показана типичная клавиатура такого размера, а не точная модель. Запись клавиатуры помогает лучше её поддержать: программа записи собирает её клавиши и данные устройства и открывает заполненный отчёт на GitHub.",
     "Record this keyboard …": "Записать эту клавиатуру …",
     "USB ID %1 · probably %2": "USB ID %1 · вероятно, %2",
     "full size": "полноразмерная",
-    "tenkeyless": "без цифрового блока"
+    "tenkeyless": "без цифрового блока",
+    "Lighting": "Подсветка"
+  },
+  "KeyboardLighting": {
+    "Brightness": "Яркость",
+    "Choose color": "Выбрать цвет",
+    "Color": "Цвет",
+    "Could not set the lighting: %1": "Не удалось настроить подсветку: %1",
+    "Experimental. The keyboard keeps the setting itself.": "Экспериментально. Клавиатура сама сохраняет настройку.",
+    "Experimental. Via OpenRazer.": "Экспериментально. Через OpenRazer.",
+    "No access to the lighting interface of this keyboard. Update RazerTux (the update brings the access rule), then unplug the keyboard and plug it in again.": "Нет доступа к интерфейсу подсветки этой клавиатуры. Обновите RazerTux (обновление добавляет правило доступа), затем отключите клавиатуру и подключите её снова.",
+    "RazerTux knows no lighting commands for this keyboard.": "RazerTux не знает команд подсветки для этой клавиатуры.",
+    "The RazerTux service is not running.": "Служба RazerTux не запущена.",
+    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "Интерфейс подсветки этой клавиатуры не найден. Отключите клавиатуру и подключите её снова."
   },
   "BatteryIcon": {
     "charging": "заряжается"

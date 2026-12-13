@@ -159,7 +159,8 @@ class MainWindow(QMainWindow, ProfileActions, DeviceActions):
             lay.addWidget(b)
         body = QVBoxLayout()
         body.setContentsMargins(16, 4, 16, 0)
-        self.keyboard_page = KeyboardPage()
+        self.keyboard_page = KeyboardPage(get_light=self.client.keyboard_light,
+                                          set_light=self.client.set_keyboard_light)
         self.keyboard_page.recordRequested.connect(
             lambda dev: open_recorder(self, self.client, device=dev))
         self.stack = QStackedWidget()

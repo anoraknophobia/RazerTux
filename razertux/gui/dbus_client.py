@@ -279,6 +279,24 @@ class DaemonClient(QObject):
     def stop_learning(self, model: str = NAGA_MODEL) -> bool:
         return self._call("StopLearning", "s", (model,)) is not None
 
+    def keyboard_light(self, pid: int) -> dict | None:
+        """Lighting state of a keyboard (see KeyboardLights.get); None when the daemon is
+        away, {"error": text} when it refused."""
+        try:
+            res = self._call("GetKeyboardLight", "i", (int(pid),))
+        except DaemonError as e:
+            return {"error": str(e)}
+        return dict(res[0]) if res else None
+
+    def set_keyboard_light(self, pid: int, rgb: list[int], level: int) -> str:
+        """Empty ``rgb`` keeps the colour, ``level`` -1 the brightness. "" on success,
+        else the error text."""
+        try:
+            res = self._call("SetKeyboardLight", "iaii", (int(pid), [int(v) for v in rgb], int(level)))
+        except DaemonError as e:
+            return str(e)
+        return "" if res is not None else self.unavailable_text()
+
     def pause_device(self, model: str = NAGA_MODEL) -> bool:
         """Release the device's grabs so a recorder can read it raw. The daemon resumes
         by itself after 300 s or when this process leaves the bus."""

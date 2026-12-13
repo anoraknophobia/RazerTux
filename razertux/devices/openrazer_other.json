@@ -54,6 +54,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
     }
    },
    "verified": false,
@@ -199,6 +212,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -270,6 +296,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -337,6 +376,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -408,6 +460,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -475,6 +540,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -545,6 +623,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -617,6 +708,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -688,6 +792,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -757,6 +874,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      4,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -830,6 +960,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      4,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -899,6 +1042,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      4,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -972,6 +1128,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      4,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1041,6 +1210,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      4,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -1114,6 +1296,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -1182,6 +1377,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
     },
     "set_effect:matrix:static": {
      "args": [
@@ -1252,6 +1460,19 @@
       "storage_index": null,
       "txn": 31
      },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1295,6 +1516,19 @@
        "razer_chroma_misc_get_charging_status"
       ],
       "storage_index": null,
+      "txn": 159
+     },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
       "txn": 159
      },
      "set_effect:matrix:static": {
@@ -1393,6 +1627,19 @@
       "storage_index": null,
       "txn": 63
      },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1436,6 +1683,19 @@
        "razer_chroma_misc_get_charging_status"
       ],
       "storage_index": null,
+      "txn": 159
+     },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
       "txn": 159
      },
      "set_effect:matrix:static": {
@@ -1535,6 +1795,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1606,6 +1879,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -1679,6 +1965,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1748,6 +2047,19 @@
       "storage_index": null,
       "txn": 31
      },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1791,6 +2103,19 @@
        "razer_chroma_misc_get_charging_status"
       ],
       "storage_index": null,
+      "txn": 159
+     },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
       "txn": 159
      },
      "set_effect:matrix:static": {
@@ -1891,6 +2216,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1961,6 +2299,19 @@
       "storage_index": null,
       "txn": 159
      },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -2004,6 +2355,19 @@
        "razer_chroma_misc_get_charging_status"
       ],
       "storage_index": null,
+      "txn": 31
+     },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
       "txn": 31
      },
      "set_effect:matrix:static": {
@@ -2103,6 +2467,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -2174,6 +2551,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2243,6 +2633,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2310,6 +2713,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -5457,6 +5873,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -5527,6 +5956,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
     },
     "set_effect:matrix:static": {
      "args": [
@@ -5599,6 +6041,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -5669,6 +6124,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -5741,6 +6209,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5808,6 +6289,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -5881,6 +6375,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -5952,6 +6459,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -6021,6 +6541,19 @@
       "storage_index": null,
       "txn": 159
      },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -6065,6 +6598,19 @@
       ],
       "storage_index": null,
       "txn": 31
+     },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 63
      },
      "set_effect:matrix:static": {
       "args": [
@@ -6161,6 +6707,19 @@
       "storage_index": null,
       "txn": 159
      },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -6205,6 +6764,19 @@
       ],
       "storage_index": null,
       "txn": 31
+     },
+     "set_brightness:matrix": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_brightness",
+      "steps": [
+       "razer_chroma_extended_matrix_brightness"
+      ],
+      "storage_index": 0,
+      "txn": 63
      },
      "set_effect:matrix:static": {
       "args": [
@@ -6611,6 +7183,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -6681,6 +7266,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
     },
     "set_effect:matrix:static": {
      "args": [
@@ -6753,6 +7351,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -6823,6 +7434,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -6895,6 +7519,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -6965,6 +7602,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
     },
     "set_effect:matrix:static": {
      "args": [
@@ -7038,6 +7688,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7108,6 +7771,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -7181,6 +7857,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7251,6 +7940,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -7323,6 +8025,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      "*",
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       "*",
@@ -7394,6 +8109,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7452,6 +8180,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -7543,6 +8284,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -8128,6 +8882,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
     }
    },
    "verified": false,
@@ -8183,6 +8950,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -8256,6 +9036,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -8324,6 +9117,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
     },
     "set_effect:matrix:static": {
      "args": [
@@ -8396,6 +9202,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -8466,6 +9285,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -8539,6 +9371,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -8609,6 +9454,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -8681,6 +9539,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -8841,6 +9712,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -8908,6 +9792,19 @@
       "razer_chroma_standard_get_serial"
      ],
      "storage_index": null,
+     "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_standard_set_led_brightness",
+     "steps": [
+      "razer_chroma_standard_set_led_brightness"
+     ],
+     "storage_index": 0,
      "txn": 255
     },
     "set_effect:matrix:static": {
@@ -8979,6 +9876,19 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      0,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -9049,6 +9959,19 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_brightness:matrix": {
+     "args": [
+      1,
+      0,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_brightness",
+     "steps": [
+      "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [

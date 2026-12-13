@@ -1,17 +1,19 @@
-"""Razer keyboards (untested): a laser-style picture and a page that offers the recorder.
+"""Razer keyboards (untested): a laser-style picture, the lighting and the recorder.
 
-RazerTux does not configure keyboards yet and never reads their input: the page only shows
-what the device data tells (name, USB ID, a picture of the probable form factor) and opens
-the device recorder for it. The form factor is guessed from the model name; the picture is a
-generic ANSI layout of that size, not the exact keyboard."""
+RazerTux never reads keyboard input: the page shows what the device data tells (name, USB
+ID, a picture of the probable form factor), sets one colour and the brightness through the
+daemon (experimental) and opens the device recorder. The form factor is guessed from the
+model name; the picture is a generic ANSI layout of that size, not the exact keyboard."""
 from __future__ import annotations
 
 from collections.abc import Callable
 
-from PySide6.QtCore import QRectF, Qt, Signal
-from PySide6.QtGui import QPainter, QPalette
+from PySide6.QtCore import QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QPainter, QPalette
 from PySide6.QtSvg import QSvgRenderer
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QColorDialog, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QSlider, QVBoxLayout, QWidget,
+)
 
 from razertux.devices.db import by_pid_any
 from razertux.gui.laser import laserize
@@ -142,12 +144,136 @@ def keyboard_name(dev: FoundDevice) -> str:
     return info.name if info is not None else (dev.product or "Razer keyboard")
 
 
+GetLight = Callable[[int], "dict | None"]
+SetLight = Callable[[int, list, int], str]
+
+
+class KeyboardLighting(QWidget):
+    """One colour and the brightness of a keyboard, written at once through the daemon."""
+
+    def __init__(self, get_light: GetLight, set_light: SetLight, parent: QWidget | None = None):
+        super().__init__(parent)
+        self._get, self._set = get_light, set_light
+        self.pid: int | None = None
+        self.rgb: tuple[int, int, int] = (0, 255, 0)
+        self._quiet = False
+        self.status = QLabel()
+        self.status.setObjectName("mutedText")
+        self.status.setWordWrap(True)
+        self.colour_label = QLabel(self.tr("Color"))
+        self.colour_btn = QPushButton()
+        self.colour_btn.setToolTip(self.tr("Choose color"))
+        self.colour_btn.setFixedSize(40, 24)
+        self.colour_btn.clicked.connect(self._on_colour)
+        self.brightness_label = QLabel(self.tr("Brightness"))
+        self.brightness = QSlider(Qt.Orientation.Horizontal)
+        self.brightness.setRange(0, 100)
+        self.brightness_value = QLabel()
+        self.brightness_value.setObjectName("sliderValue")
+        self.brightness_value.setMinimumWidth(48)
+        self.brightness.valueChanged.connect(self._on_brightness)
+        self._send_timer = QTimer(self)  # one write per slider movement, not per step
+        self._send_timer.setSingleShot(True)
+        self._send_timer.setInterval(250)
+        self._send_timer.timeout.connect(self._send_brightness)
+        row = QHBoxLayout()
+        row.addWidget(self.colour_label)
+        row.addWidget(self.colour_btn)
+        row.addSpacing(24)
+        row.addWidget(self.brightness_label)
+        row.addWidget(self.brightness_value)
+        row.addWidget(self.brightness, 1)
+        self.controls = QWidget()
+        self.controls.setLayout(row)
+        row.setContentsMargins(0, 0, 0, 0)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.addWidget(self.controls)
+        lay.addWidget(self.status)
+
+    # -- hooks (replaced in tests) ------------------------------------------------
+    def _pick_color(self, current: QColor) -> QColor | None:
+        c = QColorDialog.getColor(current, self, self.tr("Choose color"))
+        return c if c.isValid() else None
+
+    def _reason(self, st: dict | None) -> str:
+        if st is None:
+            return self.tr("The RazerTux service is not running.")
+        if st.get("error"):
+            return st["error"]
+        return {
+            "not_found": self.tr("The lighting interface of this keyboard was not found. "
+                                 "Unplug the keyboard and plug it in again."),
+            "no_access": self.tr("No access to the lighting interface of this keyboard. Update "
+                                 "RazerTux (the update brings the access rule), then unplug the "
+                                 "keyboard and plug it in again."),
+            "unsupported": self.tr("RazerTux knows no lighting commands for this keyboard."),
+        }.get(st.get("reason", ""), "")
+
+    def load(self, pid: int) -> None:
+        """Ask the daemon for the keyboard's lighting and show it."""
+        self.pid = pid
+        self._send_timer.stop()
+        st = self._get(pid)
+        usable = st is not None and st.get("access") in ("openrazer", "direct")
+        colour = usable and bool(st.get("colour"))
+        bright = usable and bool(st.get("brightness"))
+        for w in (self.colour_label, self.colour_btn):
+            w.setVisible(colour)
+        for w in (self.brightness_label, self.brightness, self.brightness_value):
+            w.setVisible(bright)
+        self.controls.setVisible(colour or bright)
+        if usable:
+            rgb = st.get("rgb") or []
+            if len(rgb) == 3:
+                self.rgb = tuple(int(v) for v in rgb)
+            level = int(st.get("level", -1))
+            self._quiet = True
+            self.brightness.setValue(level if level >= 0 else 100)
+            self._quiet = False
+            self.status.setText(self.tr("Experimental. Via OpenRazer.") if st["access"] == "openrazer"
+                                else self.tr("Experimental. The keyboard keeps the setting itself."))
+        else:
+            self.status.setText(self._reason(st))
+        self._show()
+
+    def _show(self) -> None:
+        self.colour_btn.setStyleSheet(
+            "QPushButton { background: rgb(%d, %d, %d); border: 1px solid #888; }" % self.rgb)
+        self.brightness_value.setText(f"{self.brightness.value()} %")
+
+    def _apply(self, rgb: list[int], level: int) -> None:
+        if self.pid is None:
+            return
+        err = self._set(self.pid, rgb, level)
+        if err:
+            self.status.setText(self.tr("Could not set the lighting: %1").replace("%1", err))
+
+    def _on_colour(self) -> None:
+        c = self._pick_color(QColor(*self.rgb))
+        if c is None:
+            return
+        self.rgb = (c.red(), c.green(), c.blue())
+        self._show()
+        self._apply(list(self.rgb), -1)
+
+    def _on_brightness(self, _value: int) -> None:
+        self._show()
+        if not self._quiet:
+            self._send_timer.start()
+
+    def _send_brightness(self) -> None:
+        self._apply([], self.brightness.value())
+
+
 class KeyboardPage(QWidget):
-    """What RazerTux knows about a connected Razer keyboard, and "Record this keyboard"."""
+    """What RazerTux knows about a connected Razer keyboard, its lighting and "Record this keyboard"."""
 
     recordRequested = Signal(object)  # FoundDevice
 
-    def __init__(self, parent: QWidget | None = None):
+    def __init__(self, parent: QWidget | None = None, *,
+                 get_light: GetLight = lambda pid: None,
+                 set_light: SetLight = lambda pid, rgb, level: ""):
         super().__init__(parent)
         self.device: FoundDevice | None = None
         card = Card(self.tr("Keyboard (untested)"))
@@ -162,11 +288,15 @@ class KeyboardPage(QWidget):
         card.add(self.title)
         card.add(self.details)
         card.add(description(self.tr(
-            "RazerTux recognises this keyboard but cannot configure keyboards yet, and it has "
-            "not been tested with one. The picture shows a typical keyboard of this size, not "
-            "the exact model. Recording it helps to add it: the recorder collects its keys and "
-            "device data and opens a prefilled report on GitHub.")))
+            "RazerTux can set one color and the brightness of this keyboard; it has not been "
+            "tested with keyboards yet and never reads what you type. The picture shows a "
+            "typical keyboard of this size, not the exact model. Recording the keyboard helps "
+            "to support it better: the recorder collects its keys and device data and opens a "
+            "prefilled report on GitHub.")))
         card.add(self.picture)
+        light = Card(self.tr("Lighting"))
+        self.lighting = KeyboardLighting(get_light, set_light)
+        light.add(self.lighting)
         self.record_btn = QPushButton(self.tr("Record this keyboard …"))
         self.record_btn.clicked.connect(lambda _=False: self.device is not None
                                         and self.recordRequested.emit(self.device))
@@ -176,6 +306,8 @@ class KeyboardPage(QWidget):
         card.add(row)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(16)
+        lay.addWidget(light)
         lay.addWidget(card, 1)
 
     def set_device(self, dev: FoundDevice) -> None:
@@ -188,6 +320,7 @@ class KeyboardPage(QWidget):
         self.details.setText(self.tr("USB ID %1 · probably %2").replace(
             "%1", f"{dev.vid:04x}:{dev.pid:04x}").replace("%2", sizes[form]))
         self.picture.set_form(form)
+        self.lighting.load(dev.pid)
 
 
 def connected_keyboards(list_devices: Callable[[], list[FoundDevice]]) -> list[FoundDevice]:
