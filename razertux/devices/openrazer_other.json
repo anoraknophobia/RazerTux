@@ -2333,6 +2333,23 @@
   },
   {
    "dpi_max": 0,
+   "features": [],
+   "interface": 0,
+   "kind": "headset",
+   "model": "blackshark_v3_x",
+   "name": "Razer BlackShark V3 X",
+   "pid_features": {},
+   "pid_protocol": {},
+   "pids": {
+    "0x057D": "wired"
+   },
+   "poll_rates": [],
+   "protocol": {},
+   "verified": false,
+   "zones": {}
+  },
+  {
+   "dpi_max": 0,
    "features": [
     "brightness",
     "device_mode",

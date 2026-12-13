@@ -33,6 +33,12 @@ DEFAULT_TXN = 0xFF  # OpenRazer default transaction id
 EXTRA_PIDS = {"naga_v2_pro": {0x00E7: "wired", 0x00E8: "wireless"}}
 # Their own product name; every other PID of the model keeps the model's name.
 PID_NAMES = {"naga_v2_pro": {0x00E7: "Razer Naga V3 Pro", 0x00E8: "Razer Naga V3 Pro"}}
+# Non-mouse devices OpenRazer does not know, taken from device reports: recognised only
+# (name and kind), no protocol. BlackShark V3 X: issue #12, no Razer control report.
+EXTRA_OTHER_DEVICES = (
+    {"model": "blackshark_v3_x", "name": "Razer BlackShark V3 X", "kind": "headset",
+     "pids": {0x057D: "wired"}},
+)
 
 # attribute (suffix of razer_attr_<read|write>_<attr>) -> protocol key
 ATTR_KEYS = {
@@ -734,6 +740,18 @@ def build_other_db(clone: Path, stderr=sys.stderr) -> dict:
                 "pid_protocol": pid_protocol,
                 "interface": 0, "verified": False,
             })
+
+    for extra in EXTRA_OTHER_DEVICES:
+        if extra["model"] in seen_slugs:
+            raise ValueError(f"model slug {extra['model']} is already an OpenRazer class")
+        kinds[extra["kind"]] += 1
+        devices.append({
+            "model": extra["model"], "name": extra["name"], "kind": extra["kind"],
+            "pids": {f"0x{p:04X}": c for p, c in extra["pids"].items()},
+            "dpi_max": 0, "poll_rates": [], "features": [], "pid_features": {},
+            "zones": {}, "protocol": {}, "pid_protocol": {},
+            "interface": 0, "verified": False,
+        })
 
     print("models per kind: " + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())), file=stderr)
     print("commands per kind/builder (device PIDs):", file=stderr)

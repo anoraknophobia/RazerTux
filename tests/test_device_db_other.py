@@ -3,6 +3,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ from razertux.devices.db import by_pid, by_pid_any, kind_by_pid, load_all_device
 from razertux.razer.commands import BUILDERS
 
 ROOT = Path(__file__).resolve().parent.parent
-CLONE = Path("/tmp/claude-1000/-home-anoraknophobia-REA/26c3406c-5a53-44d1-89a7-08bb13495a0c/scratchpad/ext/openrazer")
+CLONE = Path(os.environ.get("RAZERTUX_OPENRAZER_CLONE", "/nonexistent/openrazer"))
 MICE_PATH = ROOT / "razertux" / "devices" / "openrazer_mice.json"
 OTHER_PATH = ROOT / "razertux" / "devices" / "openrazer_other.json"
 MICE_SHA256 = "dd9f318e7a936c1dd9f0f7fa7a2cd8a54d645b303cde5415f666ca95ae6a8030"
@@ -68,6 +69,13 @@ def test_blackwidow_chroma_static_effect_keeps_per_model_txn():
     assert d.kind == "keyboard"
     c = d.for_pid(next(iter(d.pids))).protocol["set_effect:matrix:static"]
     assert c.fn == "razer_chroma_standard_matrix_effect_static" and c.txn == 0xFF
+
+
+def test_blackshark_v3_x_is_recognised_headset():
+    # issue #12: not in OpenRazer, recognised only (no control protocol)
+    d = by_pid_any(0x057D)
+    assert d.model == "blackshark_v3_x" and d.kind == "headset"
+    assert d.name == "Razer BlackShark V3 X" and d.protocol == {} and by_pid(0x057D) is None
 
 
 def test_firefly_is_mousemat():
@@ -135,7 +143,9 @@ def _clone_classes():
 def test_every_openrazer_class_appears_once():
     classes = _clone_classes()
     assert len(classes) > 100
-    db_pids = [pid for d in load_all_devices().values() if d.kind != "mouse" for pid in d.pids]
+    extra = {d["model"] for d in imp.EXTRA_OTHER_DEVICES}
+    db_pids = [pid for d in load_all_devices().values() if d.kind != "mouse" and d.model not in extra
+               for pid in d.pids]
     assert sorted(db_pids) == sorted(set(classes.values()))
     assert len(db_pids) == len(set(db_pids))
 
