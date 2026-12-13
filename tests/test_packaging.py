@@ -2,6 +2,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 import tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -131,12 +132,12 @@ def test_hardware_notes_list_unverified_assumptions():
 def test_pkgbuild_names_and_relations():
     p = _read("PKGBUILD")
     lines = p.splitlines()
-    for line in ("pkgname=razertux", "pkgver=0.16.0", "pkgrel=1", "replaces=(naga-config)",
+    for line in ("pkgname=razertux", "pkgver=0.17.0", "pkgrel=1", "replaces=(naga-config)",
                  "conflicts=(naga-config)",
                  "optdepends=('openrazer-daemon: RazerTux + OpenRazer mode')",
                  "provides=()", "install=razertux.install"):
         assert line in lines, line
-    assert "depends=(python python-evdev pyside6 python-pyudev python-dbus-fast polkit)" in p
+    assert "depends=(python python-evdev pyside6 qt6-svg python-pyudev python-dbus-fast polkit)" in p
     assert "license=('GPL-2.0-or-later')" in p and "arch=('any')" in p
     assert [l for l in lines if l.startswith("url=")] == ["url='https://github.com/anoraknophobia/RazerTux'"]
     rest = "\n".join(l for l in lines if not l.startswith(("replaces=", "conflicts=")))
@@ -202,7 +203,7 @@ def test_icon_is_a_scalable_svg_with_the_green_accent():
 def test_entry_points_match_packaging():
     data = tomllib.loads((ROOT / "pyproject.toml").read_text())
     assert data["project"]["name"] == "razertux"
-    assert data["project"]["version"] == "0.16.0"
+    assert data["project"]["version"] == "0.17.0"
     scripts = data["project"]["scripts"]
     assert scripts == {"razertux": "razertux.cli:main", "razertuxd": "razertux.daemon.main:main",
                        "razertux-gui": "razertux.gui.app:main",
@@ -216,7 +217,7 @@ def test_entry_points_match_packaging():
 
 def test_package_version_matches():
     import razertux
-    assert razertux.__version__ == "0.16.0"
+    assert razertux.__version__ == "0.17.0"
 
 
 def test_pyproject_license_is_spdx_expression():
@@ -353,6 +354,130 @@ def test_install_script_rejects_unknown_options():
     root = Path(__file__).resolve().parent.parent
     r = subprocess.run([str(root / "install.sh"), "--bogus"], capture_output=True, text=True)
     assert r.returncode == 2 and "--uninstall" in r.stdout
+
+
+def _installer_tty(args, tmp_path, cols=100, interrupt_at=None, **env):
+    """Run install.sh in a pseudo terminal; returns (exit status, raw output)."""
+    import fcntl, pty, struct, termios
+    script = Path(__file__).resolve().parent.parent / "install.sh"
+    master, slave = pty.openpty()
+    fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, cols, 0, 0))
+    full = {k: v for k, v in os.environ.items() if k not in ("NO_COLOR", "RAZERTUX_NO_SERVICE")}
+    full.update(TERM="xterm-256color", COLORTERM="truecolor", LC_ALL="C.UTF-8",
+                TMPDIR=str(tmp_path), **env)
+    proc = subprocess.Popen(["setsid", "--ctty", "--wait", "bash", str(script), *args], env=full,
+                            stdin=slave, stdout=slave, stderr=slave)
+    os.close(slave)
+    out = b""
+    while True:
+        try:
+            chunk = os.read(master, 65536)
+        except OSError:  # EIO: the other side is closed
+            break
+        if not chunk:
+            break
+        out += chunk
+        if interrupt_at and interrupt_at in out:
+            os.write(master, b"\x03")  # Ctrl+C
+            interrupt_at = None
+    os.close(master)
+    return proc.wait(), out.decode()
+
+
+def _plain(text):
+    return re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", text)
+
+
+@pytest.mark.parametrize("cols", [100, 80, 60, 40])
+def test_install_script_preview_fits_the_terminal(tmp_path, cols):
+    code, raw = _installer_tty(["--preview"], tmp_path, cols, RAZERTUX_PREVIEW_DELAY="0.05")
+    assert code == 0, raw
+    assert "\x1b[38;2;68;214;44m" in raw  # the accent color of the GUI (#44D62C)
+    assert raw.rstrip().endswith("\x1b[?25h") or raw.count("\x1b[?25l") == raw.count("\x1b[?25h")
+    lines = [part for line in _plain(raw).split("\n") for part in line.strip("\r").split("\r")]
+    assert max(map(len, lines)) <= cols
+    boxes = [line for line in lines if line.strip()[:1] in "┌│└╭╰" and line.strip()]
+    assert boxes and len({len(line) for line in boxes}) == 1  # straight right border
+    text = "\n".join(lines)
+    assert "not affiliated with Razer" in text and "nothing was changed" in text
+    assert list(tmp_path.iterdir()) == []  # no log or work folder left behind
+
+
+@pytest.mark.parametrize("env", [{"NO_COLOR": "1"}, {"TERM": "dumb"}, {"LC_ALL": "C"}])
+def test_install_script_plain_output(tmp_path, env):
+    script = Path(__file__).resolve().parent.parent / "install.sh"
+    r = subprocess.run([str(script), "--preview"], capture_output=True, text=True,
+                       env={**os.environ, "RAZERTUX_PREVIEW_DELAY": "0", "TMPDIR": str(tmp_path), **env})
+    assert r.returncode == 0, r.stderr
+    assert "\x1b" not in r.stdout and "\r" not in r.stdout and r.stdout.isascii()
+    assert "[1/" in r.stdout and "nothing was changed" in r.stdout
+
+
+def _fake_arch(tmp_path, makepkg):
+    """PATH with harmless stand-ins for every command that would change the system."""
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    calls = tmp_path / "calls"
+    pkg = tmp_path / "razertux-9-1-any.pkg.tar.zst"
+    fakes = {
+        "sudo": 'while [ "${1#-}" != "$1" ]; do [ "$1" = -k ] && echo "sudo -k" >> "$CALLS"; shift; done\n'
+                '[ $# -eq 0 ] || "$@"',
+        "pacman": 'echo "pacman $*" >> "$CALLS"\ncase "$1" in -Q) echo "razertux 0.1.0-1";; '
+                  '-T) echo python-wheel; exit 127;; esac',
+        "makepkg": f'echo "makepkg $*" >> "$CALLS"\n'
+                   f'if [ "$1" = --packagelist ]; then echo "{pkg}"; exit 0; fi\n' + makepkg,
+        "systemctl": 'echo "systemctl $*" >> "$CALLS"',
+        "pkill": ":", "razertux-gui": ":", "razertux": ":", "udevadm": ":",
+    }
+    for name, body in fakes.items():
+        (bin_ / name).write_text("#!/bin/bash\n" + body + "\n")
+        (bin_ / name).chmod(0o755)
+    return {"PATH": f"{bin_}:{os.environ['PATH']}", "CALLS": str(calls), "RAZERTUX_FAMILY": "arch",
+            "WAYLAND_DISPLAY": "", "DISPLAY": ""}, calls, pkg
+
+
+def test_install_script_arch_install(tmp_path):
+    logs = tmp_path / "tmp"
+    logs.mkdir()
+    env, calls, pkg = _fake_arch(tmp_path, 'echo noisy build output; touch "%s"'
+                                 % (tmp_path / "razertux-9-1-any.pkg.tar.zst"))
+    code, raw = _installer_tty([], logs, **env)
+    text, done = _plain(raw), calls.read_text()
+    assert code == 0, text
+    assert "noisy build output" not in text and "is ready" in text
+    import razertux
+    assert f"0.1.0 → {razertux.__version__}" in text
+    assert "pacman -S --needed --asdeps --noconfirm python-wheel" in done
+    assert f"pacman -U --noconfirm {pkg}" in done
+    assert "systemctl --user restart razertuxd.service" in done
+    assert "sudo -k" not in done
+    assert list(logs.iterdir()) == []  # the log is removed after success
+
+
+def test_install_script_shows_the_log_when_a_step_fails(tmp_path):
+    logs = tmp_path / "tmp"
+    logs.mkdir()
+    env, calls, _ = _fake_arch(tmp_path, "echo the real reason; exit 4")
+    code, raw = _installer_tty([], logs, **env)
+    text = _plain(raw)
+    assert code == 1
+    assert "the real reason" in text and "is ready" not in text
+    log, = logs.iterdir()
+    assert str(log) in text.replace("\r\n", "") and "the real reason" in log.read_text()
+    assert "pacman -U" not in calls.read_text()
+    assert raw.count("\x1b[?25l") == raw.count("\x1b[?25h")  # cursor visible again
+
+
+def test_install_script_ctrl_c_stops_the_hidden_command(tmp_path):
+    logs = tmp_path / "tmp"
+    logs.mkdir()
+    env, calls, _ = _fake_arch(tmp_path, f"sleep 20; touch {tmp_path / 'survived'}")
+    start = time.monotonic()
+    code, raw = _installer_tty([], logs, interrupt_at=b"Building the pacman package", **env)
+    assert code not in (0, 1) and time.monotonic() - start < 10
+    assert raw.count("\x1b[?25l") == raw.count("\x1b[?25h")
+    assert "pacman -U" not in calls.read_text()
+    assert list(logs.iterdir()) == []
 
 
 def test_install_script_piped_downloads_the_release_and_runs_it(tmp_path):

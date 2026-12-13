@@ -2,6 +2,23 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.17.0] - 2026-12-13
+
+### Added
+- `./install.sh --preview` shows what the installer looks like without changing anything.
+
+### Changed
+- New look for the installer: banner, system overview (with the old and the new version),
+  numbered steps and a spinner in RazerTux green. Long build messages go to a log file; when
+  a step fails, its last messages and the path of the log are shown. Without a color
+  terminal (or with `NO_COLOR`) the output is plain text.
+- The installer asks for the sudo password once. On Arch, pacman no longer asks for
+  confirmation when installing; removing RazerTux still asks.
+
+### Fixed
+- Arch package: `qt6-svg` is now a dependency. Without it (systems without KDE) the window
+  and the tray icon did not start.
+
 ## [0.16.0] - 2026-12-13
 
 ### Added

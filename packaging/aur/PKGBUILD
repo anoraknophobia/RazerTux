@@ -2,13 +2,13 @@
 # RazerTux – not an official Razer product; not affiliated with Razer Inc.
 # AUR package: builds the GitHub release. Published with tools/aur_publish.sh.
 pkgname=razertux
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Unofficial Linux replacement for Razer Synapse (Razer Naga V2 Pro and other Razer mice)'
 arch=('any')
 url='https://github.com/anoraknophobia/RazerTux'
 license=('GPL-2.0-or-later')
-depends=(python python-evdev pyside6 python-pyudev python-dbus-fast polkit)
+depends=(python python-evdev pyside6 qt6-svg python-pyudev python-dbus-fast polkit)
 makedepends=(python-build python-installer python-wheel python-setuptools)
 optdepends=('openrazer-daemon: RazerTux + OpenRazer mode')
 install=razertux.install
