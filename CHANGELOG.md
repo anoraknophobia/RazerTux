@@ -2,6 +2,19 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.17.1] - 2026-12-15
+
+### Fixed
+- The mouse could be lost right after the first plug-in following a boot (OpenRazer
+  reloading its driver re-creates the input devices under the same names). RazerTux then
+  showed it as disconnected, did not apply the profile and the side buttons were not
+  remapped until the mouse was plugged in again.
+- The DPI could stay at the mouse's own value (for example 1800) after a reboot, a power
+  loss or switching between cable and wireless, while the Performance tab showed the
+  profile's DPI. When the mouse reports a DPI that is none of the profile's stages, or the
+  regular check finds a DPI or polling rate other than the profile's, the profile is
+  applied again.
+
 ## [0.17.0] - 2026-12-13
 
 ### Added
