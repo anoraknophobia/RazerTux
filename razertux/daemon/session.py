@@ -323,7 +323,17 @@ class DeviceSession:
         return True
 
     def remove_input(self, path: str) -> None:
-        self._spawn(self._removed(path))
+        """Bookkeeping happens now, the clean-up later: on a driver rebind (OpenRazer
+        loading razermouse on the first plug) the new node can reuse this path before
+        the spawned clean-up runs, and must not be removed or disconnected by it."""
+        entry = self.router.detach(path)
+        self._paths.discard(path)
+        self._mice.pop(path, None)
+        was_mouse = path == self._mouse_path
+        if was_mouse:
+            self._mouse_path = None
+            self._connect_gen += 1  # a connect still waiting for this node gives up
+        self._spawn(self._removed(entry, was_mouse, self._connect_gen))
 
     async def settle(self) -> None:
         """Wait for all background work (hotplug handling, OpenRazer writes) to finish."""
@@ -652,12 +662,47 @@ class DeviceSession:
                     await self.router.release_side_buttons()
             elif not DPI_MIN <= value <= DPI_MAX:
                 self._fix_invalid_dpi(value)
-            elif self._hw["dpi"] != value:
-                self._hw["dpi"] = value
-                self._on_status()
+            else:
+                self._on_dpi_report(value)
             return
         if self._mode == DRIVER_MODE:
             await self.router.vendor_report(report)
+
+    def _foreign_dpi(self, dpi: int) -> bool:
+        """The profile sets the DPI and the mouse runs a value that is none of its
+        stages: the mouse lost the volatile settings (power loss, reconnect, another
+        system or the shutdown write-back set its own value)."""
+        profile = self.profile
+        return bool(profile is not None and profile.dpi_stages and self._stages
+                    and all(dpi != x for x, _y in self._stages))
+
+    def _on_dpi_report(self, dpi: int) -> None:
+        """Firmware DPI notification: a foreign value brings the profile back."""
+        if self._foreign_dpi(dpi) and self._writes_allowed():
+            logger.info("Mouse reports %d DPI, not a stage of the profile - re-applying", dpi)
+            self._apply_active()
+            read = _safe(self._target().dpi, None) if self._can("dpi") else None
+            if read:
+                dpi = read[0]
+        if self._hw["dpi"] != dpi:
+            self._hw["dpi"] = dpi
+            self._on_status()
+
+    def _drift(self) -> str | None:
+        """What of the profile's volatile settings the mouse no longer runs (read now),
+        or None."""
+        profile = self.profile
+        if profile is None or self._mouse is None:
+            return None
+        if profile.dpi_stages and self._can("dpi"):
+            dpi = _safe(self._target().dpi, None)
+            if dpi and self._foreign_dpi(dpi[0]):
+                return f"DPI {dpi[0]}"
+        if profile.poll_rate is not None and self._can("poll_rate"):
+            rate = _safe(self._target().poll_rate, None)
+            if isinstance(rate, int) and rate != profile.poll_rate:
+                return f"polling rate {rate} Hz"
+        return None
 
     def _fix_invalid_dpi(self, bad: int) -> None:
         """The Naga reported a DPI beyond its range (an invalid onboard stage):
@@ -961,15 +1006,12 @@ class DeviceSession:
             self.apply_power(self._settings())
             self._on_status()
 
-    async def _removed(self, path: str) -> None:
-        await self.router.remove(path)
-        self._paths.discard(path)
-        self._mice.pop(path, None)
-        if path == self._mouse_path:
-            self._mouse_path = None
-            self._connect_gen += 1  # a connect still waiting for this node gives up
+    async def _removed(self, entry: Any, was_mouse: bool, gen: int) -> None:
+        await self.router.finish_remove(entry)
+        if was_mouse and gen == self._connect_gen:  # no newer node has taken over
             await self._disconnect(reset_mode=False)  # unplug resets the mode itself
-            if self._mice:  # e.g. charge cable pulled, dongle still connected
+            # e.g. charge cable pulled, dongle still connected (and no new node took over)
+            if self._mice and self._mouse_path is None:
                 self._mouse_path, pid = list(self._mice.items())[-1]
                 logger.info("Switching to %s (%s)", self._mouse_path,
                             self.info.pids.get(pid, f"{pid:#06x}"))
@@ -1110,7 +1152,8 @@ class DeviceSession:
     def _after_poll(self, ok: bool) -> None:
         """Wireless poll: after sleep the mouse answers again but has dropped the device
         mode and the volatile (NOSTORE) settings. Detected by an answer after failed
-        polls, or (Naga) by a device mode other than the one we set; then re-apply."""
+        polls, by a DPI or polling rate other than the profile's, or (Naga) by a device
+        mode other than the one we set; then re-apply."""
         if not ok:
             self._poll_failed = True
             return
@@ -1120,14 +1163,18 @@ class DeviceSession:
         remote = self._routed.remote if self._routed is not None else None
         if remote is not None and not remote.failed:
             self._spawn(remote.refresh())  # battery/DPI cache for the next poll
-        if not woke:
+        if woke:
+            logger.info("Mouse reachable again - re-applying device mode and profile")
+        elif (drift := self._drift()) is not None:
+            logger.info("Mouse runs %s, not the profile's - re-applying", drift)
+        else:
             naga = self._naga
             if naga is None:
                 return
             mode = _safe(naga.device_mode, None)
             if mode is None or mode == device_mode_for(self.profile):
                 return
-        logger.info("Mouse reachable again - re-applying device mode and profile")
+            logger.info("Mouse dropped the device mode - re-applying device mode and profile")
         self._mode = None
         self._sync_mode(self.profile)
         self._apply_active()

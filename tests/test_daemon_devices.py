@@ -1553,6 +1553,69 @@ async def test_valid_dpi_notification_writes_nothing(tmp_path):
     await d.shutdown()
 
 
+async def _profile_daemon(tmp_path, **profile):
+    """Naga connected with a vendor reader and an active profile; the mouse first
+    runs the profile's stage DPI (1600)."""
+    from razertux.config.model import Settings
+    store = ConfigStore(tmp_path)
+    store.save_profile(full_profile(**profile))
+    store.save_settings(Settings(active_profile="p"))
+    readers, applied = [], []
+    t = naga_transport()
+    t.responses[(0x04, 0x85)] = bytes([0, 0x06, 0x40, 0x06, 0x40, 0, 0])  # 1600
+    t.responses[(0x00, 0x85)] = bytes([0x01])  # 1000 Hz
+    d, _ = make_daemon(tmp_path, transport=t, readers=readers, applied=applied)
+    await d.start()
+    d.on_added("mouse", FakeDev("/dev/input/event18"))
+    await d.settle()
+    assert len(applied) == 1
+    return d, t, readers[-1], applied
+
+
+async def test_foreign_dpi_notification_reapplies_profile(tmp_path):
+    """Mouse lost the volatile DPI (power loss, reconnect, another system) and reports
+    its own value (1800, none of the profile's stages): the profile is written again."""
+    d, t, reader, applied = await _profile_daemon(tmp_path)
+    await reader.report(bytes.fromhex("0502070807080000") + bytes(8))  # 1800
+    assert len(applied) == 2
+    assert d.hw_status()["dpi"] == 1600  # read back after re-applying
+    await d.shutdown()
+
+
+async def test_dpi_notification_of_a_profile_stage_writes_nothing(tmp_path):
+    d, t, reader, applied = await _profile_daemon(tmp_path)
+    await reader.report(bytes.fromhex("05020c800c800000") + bytes(8))  # 3200 = stage 3
+    assert len(applied) == 1 and d.hw_status()["dpi"] == 3200
+    await d.shutdown()
+
+
+async def test_poll_reapplies_when_dpi_drifted(tmp_path):
+    d, t, reader, applied = await _profile_daemon(tmp_path)
+    naga(d)._battery.poll()
+    assert len(applied) == 1  # mouse still runs the profile: nothing to do
+    t.responses[(0x04, 0x85)] = bytes([0, 0x07, 0x08, 0x07, 0x08, 0, 0])  # 1800
+    naga(d)._battery.poll()
+    assert len(applied) == 2
+    await d.shutdown()
+
+
+async def test_poll_reapplies_when_poll_rate_drifted(tmp_path):
+    d, t, reader, applied = await _profile_daemon(tmp_path)
+    t.responses[(0x00, 0x85)] = bytes([0x02])  # 500 Hz, profile wants 1000
+    naga(d)._battery.poll()
+    assert len(applied) == 2
+    await d.shutdown()
+
+
+async def test_poll_leaves_mouse_alone_when_profile_sets_no_dpi(tmp_path):
+    d, t, reader, applied = await _profile_daemon(tmp_path, dpi_stages=[], poll_rate=None)
+    t.responses[(0x04, 0x85)] = bytes([0, 0x07, 0x08, 0x07, 0x08, 0, 0])  # 1800
+    naga(d)._battery.poll()
+    await reader.report(bytes.fromhex("0502070807080000") + bytes(8))
+    assert len(applied) == 1
+    await d.shutdown()
+
+
 class BlockingDev(FakeDev):
     async def async_read_loop(self):
         await asyncio.Event().wait()

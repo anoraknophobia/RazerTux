@@ -614,6 +614,25 @@ async def test_node_removed_while_connect_waits_opens_nothing(tmp_path):
     await s.close()
 
 
+async def test_late_removal_of_reused_node_keeps_new_connection(tmp_path):
+    """Driver rebind (OpenRazer loads razermouse on the first plug): the old node's
+    removal and the new node with the same path arrive in one udev batch. The removal
+    belongs to the old device only; the new mouse stays connected and routed."""
+    s, store, _ = make_session(tmp_path)
+    old = QueueDev("/dev/input/event30", product=DA_PID)
+    s.add_input(DA_PID, "mouse", old)
+    await s.settle()
+    assert s.status()["connected"] is True
+    new = QueueDev("/dev/input/event30", product=DA_PID)
+    s.remove_input("/dev/input/event30")  # old node gone ...
+    assert s.add_input(DA_PID, "mouse", new)  # ... same path, new device, no await between
+    await s.settle()
+    assert s.status()["connected"] is True
+    assert s.owns("/dev/input/event30")
+    assert s.router._devs["/dev/input/event30"][0] is new
+    await s.close()
+
+
 async def test_shutdown_closes_every_session_even_if_one_fails(tmp_path, caplog):
     d, hw = two_mouse_daemon(tmp_path)
     await d.start()

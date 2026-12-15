@@ -311,9 +311,19 @@ class InputRouter:
 
     async def remove(self, path: str) -> None:
         """Device unplugged: stop reading, forget it, release everything held."""
+        await self.finish_remove(self.detach(path))
+
+    def detach(self, path: str) -> tuple[Any, Any] | None:
+        """Forget the node at ``path`` right away (no await), so a new node that reuses
+        the path before the clean-up runs is not touched by it. Returns what
+        finish_remove needs."""
         entry = self._devs.pop(path, None)
         self._grabbed.discard(path)
         self._sources.pop(path, None)
+        return entry
+
+    async def finish_remove(self, entry: tuple[Any, Any] | None) -> None:
+        """Second half of remove(): stop the detached reader and release what is held."""
         if entry:
             dev, task = entry
             await _cancel(task)
