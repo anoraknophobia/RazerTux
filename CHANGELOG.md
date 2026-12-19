@@ -2,6 +2,15 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.18.0] - 2026-12-19
+
+### Added
+- Razer Naga V3 Pro: scroll wheel modes (notched, free-spinning, precision), acceleration
+  and Smart Reel, per profile. The scroll wheel stage button switches between the three
+  modes. The V3 Pro does not have the V2 Pro's six stages, so these are no longer offered
+  for it (reported by @jmtesar in #13; commands from the OpenRazer pull requests by @edualb
+  and @Lv101Magikarp).
+
 ## [0.17.4] - 2026-12-19
 
 ### Fixed
