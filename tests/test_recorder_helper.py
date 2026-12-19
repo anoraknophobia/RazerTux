@@ -300,6 +300,16 @@ def test_open_uses_only_the_devices_own_nodes(tmp_path):
     assert resp["listen"] == ["if0:mouse", "if1:keyboard"]
 
 
+def test_open_naga_v3_pro_dongle_uses_interface_3(tmp_path):
+    """00E8 answers feature reports only on interface 3, its model entry says 0 (#13)."""
+    rig = Rig(tmp_path)
+    first = _counter["hidraw"]
+    add_device(Path(rig.root), "5-5", 0x00E8, [(3, []), (3, []), (3, []), (3, [])])
+    resp = rig.one({"op": "open", "pid": 0xE8})
+    assert resp["control"] is True and "battery" in resp["reads"]
+    assert rig.hidraw_opened == [(f"/dev/hidraw{first + 3}", 0xE8)]
+
+
 def test_open_interface_subset_and_second_open_rejected(tmp_path):
     rig = Rig(tmp_path)
     resp = rig.one({"op": "open", "pid": 0xA7, "interfaces": [1]})

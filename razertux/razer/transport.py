@@ -137,6 +137,11 @@ def find_control_hidraw(pid_filter=(0x00A7, 0x00A8, 0x00E7, 0x00E8)) -> str | No
     return _find_hidraw("00", rest) if rest else None
 
 
+def find_mouse_hidraw(pid_filter) -> str | None:
+    """Return the hidraw node of interface 0 (mouse input reports), or None."""
+    return _find_hidraw("00", pid_filter)
+
+
 NAGA_V3_PRO_PIDS = (0x00E7, 0x00E8)
 
 

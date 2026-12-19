@@ -40,7 +40,8 @@ from razertux.razer.mouse import RazerMouse, make_mouse
 from razertux.razer.naga_v2_pro import ZONE_LED, NagaV2Pro
 from razertux.razer.probe import ProbeResult, diagnostics, probe
 from razertux.razer.transport import (
-    HidrawTransport, RazerError, find_control_hidraw, find_vendor_hidraw,
+    CONTROL_INTERFACE, HidrawTransport, RazerError, find_control_hidraw, find_mouse_hidraw,
+    find_vendor_hidraw,
 )
 
 from .battery import BatteryMonitor, WarnState
@@ -1105,7 +1106,10 @@ class DeviceSession:
         naga = self._naga
         if naga is not None:
             self._sync_mode(self.profile)
-            self._tilt = self._start_reader(path, self.router.tilt_report)
+            # the tilt bits are in the mouse reports (if00), wherever the control node is
+            tilt_path = find_mouse_hidraw((pid,)) if pid in CONTROL_INTERFACE else path
+            if tilt_path:
+                self._tilt = self._start_reader(tilt_path, self.router.tilt_report)
             vendor_path = self._find_vendor((pid,))
             if vendor_path:
                 self._vendor = self._start_reader(vendor_path, self._vendor_report)

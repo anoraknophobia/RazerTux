@@ -597,6 +597,35 @@ async def test_naga_tilt_from_control_hidraw_reaches_the_mapper(tmp_path):
     assert tilt.closed
 
 
+async def test_naga_v3_pro_dongle_tilt_is_read_from_the_mouse_interface(tmp_path, monkeypatch):
+    """00E8: control is interface 3, the tilt bits stay in the interface 0 reports (#13)."""
+    import razertux.daemon.session as session_mod
+    from test_daemon_devices import FakeReader
+
+    readers, opened = {}, []
+
+    def reader(path, cb):
+        readers[path] = FakeReader(path, cb)
+        return readers[path]
+
+    def factory(path):
+        opened.append(path)
+        return naga_transport()
+
+    monkeypatch.setattr(session_mod, "find_mouse_hidraw",
+                        lambda pids: "/dev/hidraw2" if pids == (0xE8,) else None)
+    store = ConfigStore(tmp_path)
+    s = DeviceSession(info(NAGA), store.for_model(NAGA), RecOut(), transport_factory=factory,
+                      find_control=lambda pids: "/dev/hidraw5",
+                      find_vendor=lambda pids: "/dev/hidraw3", hidraw_reader=reader,
+                      retry_delay=0)
+    assert s.add_input(0xE8, "mouse", FakeDev("/dev/input/event18", product=0xE8))
+    await s.settle()
+    assert opened == ["/dev/hidraw5"]
+    assert sorted(readers) == ["/dev/hidraw2", "/dev/hidraw3"]  # tilt + vendor
+    await s.close()
+
+
 async def test_node_removed_while_connect_waits_opens_nothing(tmp_path):
     ready, opened = [False], []
     store = ConfigStore(tmp_path)

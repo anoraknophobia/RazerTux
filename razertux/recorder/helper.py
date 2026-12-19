@@ -48,7 +48,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from razertux.devices import db
-from razertux.razer.transport import HidrawTransport, _FcntlIo
+from razertux.razer.transport import CONTROL_INTERFACE, HidrawTransport, _FcntlIo
 from razertux.recorder.discover import RAZER_VID, Node, _event_kind, list_razer_devices
 from razertux.recorder.keyfilter import SignalFilter
 from razertux.recorder.whitelist import LIGHT_STATES, DeviceSession, has_razer_feature_report
@@ -311,6 +311,8 @@ class Helper:
             return emit({"error": "unknown interface"})
         info = db.by_pid_any(pid)
         control_if = info.interface if info is not None else 0
+        if pid in CONTROL_INTERFACE:  # this PID answers on another interface than its model
+            control_if = int(CONTROL_INTERFACE[pid], 16)
         transport = None
         if control_if in sel:
             iface = next(i for i in dev.interfaces if i.number == control_if)
