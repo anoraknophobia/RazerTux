@@ -2,6 +2,14 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.17.3] - 2026-12-19
+
+### Fixed
+- The device recorder missed the DPI buttons, the top buttons and the wheel tilt of a Naga
+  V2 Pro or V3 Pro, because RazerTux left the mouse in driver mode. The mouse is now in
+  normal mode while the recorder runs (reported by @jmtesar in #13). Ordinary typing keys
+  a button is bound to on the mouse (such as F9) are still left out on purpose.
+
 ## [0.17.2] - 2026-12-19
 
 ### Fixed
