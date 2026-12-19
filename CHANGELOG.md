@@ -2,6 +2,17 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.17.4] - 2026-12-19
+
+### Fixed
+- The DPI shown at the top did not change after saving or switching a profile on a Naga V3
+  Pro. RazerTux now reads the DPI from the mouse instead of waiting for its report (reported
+  by @jmtesar in #13).
+
+### Added
+- The service log shows the battery level, the mouse's answer to a scroll wheel stage and
+  signals of buttons RazerTux does not know yet (each once; typed keys are never logged).
+
 ## [0.17.3] - 2026-12-19
 
 ### Fixed
