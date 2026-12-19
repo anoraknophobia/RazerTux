@@ -28,6 +28,9 @@ set -euo pipefail
 # reading answers from the terminal instead of the pipe. This if-block is one command: bash
 # has read all of it before it runs, so nothing after it is read from the pipe.
 if [ ! -f "$(dirname -- "${BASH_SOURCE[0]:-/nonexistent/x}")/packaging/PKGBUILD" ]; then
+  # Take the rest of the script off the pipe, or curl complains at the end ("(23) Failure
+  # writing output") when the pipe was too small for all of it.
+  case "$-" in *s*) [ -t 0 ] || cat >/dev/null ;; esac
   RAZERTUX_REPO="${RAZERTUX_REPO:-https://github.com/anoraknophobia/RazerTux}"
   command -v curl >/dev/null && command -v tar >/dev/null \
     || { echo ":: error: curl and tar are needed to download RazerTux" >&2; exit 1; }

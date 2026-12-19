@@ -480,12 +480,8 @@ def test_install_script_ctrl_c_stops_the_hidden_command(tmp_path):
     assert list(logs.iterdir()) == []
 
 
-def test_install_script_piped_downloads_the_release_and_runs_it(tmp_path):
-    # `curl ... | bash -s -- ARGS`: no source folder, so the script fetches the release
-    # tarball (here a local file:// "repo") and runs its install.sh with the same arguments.
-    if not shutil.which("curl"):
-        pytest.skip("curl not installed")
-    root = Path(__file__).resolve().parent.parent
+def _release_repo(tmp_path) -> dict:
+    """A local file:// "repo" whose release 1.2.3 has a tiny install.sh; returns the environment."""
     tree = tmp_path / "RazerTux-1.2.3"
     (tree / "packaging").mkdir(parents=True)
     (tree / "packaging/PKGBUILD").write_text("")
@@ -494,12 +490,41 @@ def test_install_script_piped_downloads_the_release_and_runs_it(tmp_path):
     tags.mkdir(parents=True)
     subprocess.run(["tar", "-czf", str(tags / "v1.2.3.tar.gz"), "-C", str(tmp_path), tree.name],
                    check=True)
-    env = {**os.environ, "RAZERTUX_REPO": (tmp_path / "repo").as_uri(), "RAZERTUX_VERSION": "v1.2.3"}
+    return {**os.environ, "RAZERTUX_REPO": (tmp_path / "repo").as_uri(), "RAZERTUX_VERSION": "v1.2.3"}
+
+
+def test_install_script_piped_downloads_the_release_and_runs_it(tmp_path):
+    # `curl ... | bash -s -- ARGS`: no source folder, so the script fetches the release
+    # tarball (here a local file:// "repo") and runs its install.sh with the same arguments.
+    if not shutil.which("curl"):
+        pytest.skip("curl not installed")
+    root = Path(__file__).resolve().parent.parent
+    env = _release_repo(tmp_path)
     r = subprocess.run(["bash", "-s", "--", "--uninstall"], input=(root / "install.sh").read_text(),
                        capture_output=True, text=True, env=env, cwd=tmp_path,
                        start_new_session=True)  # no terminal: answers come from stdin
     assert r.returncode == 7, r.stderr
     assert "Downloading RazerTux 1.2.3" in r.stdout and "inner --uninstall" in r.stdout
+
+
+def test_install_script_piped_reads_all_of_the_download(tmp_path):
+    # With many pipes open the kernel hands out 4 KiB ones, so curl is still writing the script
+    # when the installer ends: "curl: (23) Failure writing output to destination".
+    import fcntl
+
+    if not shutil.which("curl"):
+        pytest.skip("curl not installed")
+    script = Path(__file__).resolve().parent.parent / "install.sh"
+    r, w = os.pipe()
+    fcntl.fcntl(w, fcntl.F_SETPIPE_SZ, 4096)
+    curl = subprocess.Popen(["curl", "-fsSL", script.as_uri()], stdout=w, stderr=subprocess.PIPE)
+    os.close(w)
+    bash = subprocess.run(["bash"], stdin=r, capture_output=True, text=True, timeout=60,
+                          env=_release_repo(tmp_path), cwd=tmp_path, start_new_session=True)
+    os.close(r)
+    err = curl.communicate(timeout=60)[1].decode()
+    assert bash.returncode == 7, bash.stderr
+    assert (curl.returncode, err) == (0, "")
 
 
 def test_aur_pkgbuild_matches_the_local_package():
