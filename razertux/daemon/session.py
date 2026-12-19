@@ -31,7 +31,7 @@ from razertux.config.store import ModelStore
 from razertux.devices.db import DeviceInfo
 from razertux.engine.mapper import NAGA_DEFAULT_ACTIONS, Mapper
 from razertux.hw.button_maps import NAGA_V2_PRO_IGNORED, InputSignal, map_for
-from razertux.hw.buttons import DRIVER_MODE, NORMAL_MODE, parse_notification
+from razertux.hw.buttons import DRIVER_MODE, NORMAL_MODE, identify_vendor, parse_notification
 from razertux.i18n import tr
 from razertux.openrazer.client import OpenRazerClient, OpenRazerError
 from razertux.openrazer.device import OpenRazerDevice
@@ -73,6 +73,11 @@ class ReadOnly(Exception):
 
 
 # -- helpers --------------------------------------------------------------------------
+
+# if01 hidraw report ids that carry vendor data (08/09: Naga V3 Pro), and known periodic ones
+_VENDOR_REPORT_IDS = (0x04, 0x05, 0x08, 0x09)
+_KNOWN_REPORTS = {b"\x05\x31"}
+
 
 def load_scroll_stage(path: Path) -> int:
     """Last known scroll-wheel stage from state.json; -1 if unknown/unreadable."""
@@ -265,6 +270,7 @@ class DeviceSession:
         self.probe_result: ProbeResult | None = None
         self._write_ok = True  # False: experimental mouse failed the probe (read-only)
         self._vendor: Any = None
+        self._unknown_reports: set[bytes] = set()  # logged once each
         self._tilt: Any = None  # Naga if00 hidraw: wheel tilt (not in the evdev reports)
         self._hw = dict(_DISCONNECTED)
         self._mode: int | None = None  # device mode we last set (None: unknown)
@@ -406,6 +412,12 @@ class DeviceSession:
             self._sync_mode(profile)
             self._reset_stages(profile)
             self._apply_profile(profile)
+            if (profile.dpi_stages and self._can("dpi") and self._writes_allowed()
+                    and (self._routed is None or self._routed.owner("dpi") == "razertux")):
+                # not every mouse (Naga V3 Pro) reports a DPI set by software: read it
+                dpi = _safe(self._mouse.dpi, None)
+                if dpi:
+                    self._hw["dpi"] = dpi[0]
 
     async def _use(self, profile: Profile) -> None:
         await self.mapper.set_profile(profile)
@@ -677,8 +689,20 @@ class DeviceSession:
             else:
                 self._on_dpi_report(value)
             return
+        self._log_unknown_report(report)
         if self._mode == DRIVER_MODE:
             await self.router.vendor_report(report)
+
+    def _log_unknown_report(self, report: bytes) -> None:
+        """Log each unknown vendor report once (buttons RazerTux does not know yet). Only
+        vendor report ids: 01 carries typed keys and is never logged."""
+        if len(report) < 2 or report[0] not in _VENDOR_REPORT_IDS or report[1] == 0:
+            return
+        key = bytes(report[:2])
+        if key in _KNOWN_REPORTS or key in self._unknown_reports or identify_vendor(report):
+            return
+        self._unknown_reports.add(key)
+        logger.info("Unknown report from the mouse: %s", bytes(report[:8]).hex(" "))
 
     def _foreign_dpi(self, dpi: int) -> bool:
         """The profile sets the DPI and the mouse runs a value that is none of its
@@ -760,7 +784,13 @@ class DeviceSession:
             raise ValueError(f"{self.info.name} has no scroll wheel stages")
         if self._paused or not self._write_ok:
             raise ReadOnly(self.model)
-        naga.set_scroll_stage(slot)
+        try:
+            naga.set_scroll_stage(slot)
+        except _HW_ERRORS as e:
+            logger.warning("Scroll wheel stage %d not set: %s", slot, e)
+            raise
+        logger.info("Scroll wheel stage %d set, the mouse now reads %s", slot,
+                    _safe(naga.scroll_stage, "nothing"))
         self._set_scroll_stage(slot)  # the mouse confirms with 05 3a as well
 
     def set_custom_scroll(self, tension: int, steps: int) -> None:
@@ -1201,6 +1231,7 @@ class DeviceSession:
     def _on_battery(self, level: int, charging: bool) -> None:
         if (self._hw["battery"], self._hw["charging"]) != (level, charging):
             self._hw.update(battery=level, charging=charging)
+            logger.info("Battery: %d %%%s", level, ", charging" if charging else "")
             self._on_status()
 
     def _low_battery(self, level: int) -> None:

@@ -206,4 +206,8 @@ the last slot in `~/.config/razertux/state.json`.
   threshold, brightness of all three LEDs), plus battery (`0x07/0x80` → `00 dc` = 86 %).
   Device mode 0x03 sets fine; top buttons then report on the if01 hidraw node with the
   same codes as over the cable, and lighting effects apply to all three zones.
-- Not checked: scroll-wheel stages/haptics, tilt wheel.
+- Reported by a user with the dongle (#13, 2026-12-19): buttons, DPI and lighting work; the
+  scroll-wheel stages (class 0x15, V2 Pro captures) have no effect, the button underneath does
+  nothing, and the DPI display did not follow a DPI set by software (so probably no `05 02`
+  report; RazerTux reads the DPI back after applying a profile). The service logs unknown
+  vendor reports and scroll stage answers to find out more.

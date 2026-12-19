@@ -827,6 +827,49 @@ async def test_pause_puts_the_naga_in_normal_mode_and_resume_back(tmp_path):
     await s.close()
 
 
+async def test_dpi_status_follows_a_profile_switch_without_a_mouse_report(tmp_path):
+    """The Naga V3 Pro sends no 05 02 report after a DPI set by software (#13)."""
+    t = naga_transport()
+    now = [bytes([0, 0x03, 0x20, 0x03, 0x20, 0, 0])]
+    t.responses[(0x04, 0x05)] = lambda a: now.__setitem__(0, bytes(a[:7])) or a
+    t.responses[(0x04, 0x85)] = lambda a: now[0]
+    s, store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    store.for_model(NAGA).save_profile(Profile(id="fast", name="fast", dpi_stages=[(3200, 3200)]))
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    assert s.status()["dpi"] == 800
+    await s.activate("fast")
+    assert s.status()["dpi"] == 3200
+    await s.close()
+
+
+async def test_unknown_vendor_reports_are_logged_once_and_typed_keys_never(tmp_path, caplog):
+    s, _store, _ = make_session(tmp_path, model=NAGA, transport=naga_transport())
+    with caplog.at_level("INFO", logger="razertux.daemon"):
+        for rep in ("04 5a 00", "04 5a 00", "04 00", "04 52", "05 31 01", "05 02 03 20 03 20",
+                    "08 11 22", "01 00 1e 00", "01 02 1e 00"):
+            await s._vendor_report(bytes.fromhex(rep))
+    lines = [r.getMessage() for r in caplog.records if "Unknown report" in r.getMessage()]
+    assert lines == ["Unknown report from the mouse: 04 5a 00", "Unknown report from the mouse: 08 11 22"]
+    await s.close()
+
+
+async def test_refused_scroll_stage_is_logged(tmp_path, caplog):
+    import pytest
+
+    from razertux.razer.transport import RazerError
+
+    t = naga_transport()
+    t.responses.pop((0x15, 0x00), None)  # the mouse does not know the command
+    s, _store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    with pytest.raises(RazerError):
+        s.set_scroll_stage(2)
+    assert "Scroll wheel stage 2 not set" in caplog.text
+    await s.close()
+
+
 class SleepyTransport(FakeTransport):
     """Answers every query with status 0x04 (timeout) while `asleep`."""
 

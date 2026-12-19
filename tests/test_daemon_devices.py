@@ -1673,7 +1673,7 @@ async def test_set_scroll_stage_writes_and_updates_status(tmp_path):
     d.on_added("mouse", FakeDev("/dev/input/event18"))
     await d.settle()
     naga(d).set_scroll_stage(2)
-    req = t.requests[-1]
+    req = [r for r in t.requests if r.cmd_class == 0x15 and r.cmd_id < 0x80][-1]  # a read-back follows
     assert (req.cmd_class, req.cmd_id, bytes(req.args[:2])) == (0x15, 0x00, bytes([1, 2]))
     assert d.hw_status()["scroll_stage"] == 2
     with pytest.raises(ValueError):
