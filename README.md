@@ -151,6 +151,8 @@ for the device database.
 - **Performance:** DPI, DPI stages and polling rate.
 - **Scroll wheel** (Naga V2 Pro): stage by click (Ultra-fine … Custom), tension and steps of
   the Custom stage.
+- **Scroll wheel** (Naga V3 Pro): notched, free-spinning or precision, acceleration and Smart
+  Reel, per profile; the stage button switches between the three modes.
 - **Lighting** for logo and thumb pad; idle time.
 - **Battery icon** in the tray with the level (tooltip names the device), on-screen warnings
   at 20, 15, 10 and 5 %.

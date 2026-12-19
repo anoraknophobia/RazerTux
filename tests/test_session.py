@@ -870,6 +870,59 @@ async def test_refused_scroll_stage_is_logged(tmp_path, caplog):
     await s.close()
 
 
+def _v3_scroll_transport(mode=0):
+    t = naga_transport()
+    state = {"mode": mode}
+    t.responses[(0x02, 0xB0)] = lambda a: bytes([1, state["mode"]])
+    t.responses[(0x02, 0x30)] = lambda a: state.update(mode=a[1]) or a
+    t.responses[(0x02, 0x96)] = t.responses[(0x02, 0x97)] = bytes([1, 0])
+    t.responses[(0x02, 0x16)] = t.responses[(0x02, 0x17)] = lambda a: a
+    return t, state
+
+
+async def test_naga_v3_pro_profile_sets_scroll_mode_not_stages(tmp_path):
+    """The V3 Pro accepts the V2 Pro's stage commands but ignores them (#13)."""
+    import pytest
+
+    t, state = _v3_scroll_transport()
+    s, store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    store.for_model(NAGA).save_profile(Profile(
+        id="p", name="p", scroll={"mode": 2, "acceleration": True, "smart_reel": True}))
+    s.add_input(0xE7, "mouse", QueueDev("/dev/input/event40", product=0xE7))
+    await s.settle()
+    await s.activate("p")
+    assert state["mode"] == 2
+    sizes = {(r.cmd_class, r.cmd_id): (r.size, bytes(r.args[:2])) for r in t.requests}
+    assert sizes[(0x02, 0x30)] == (2, b"\x01\x02")
+    assert sizes[(0x02, 0x16)] == (2, b"\x01\x01")
+    assert sizes[(0x02, 0x17)] == (0x50, b"\x01\x01")
+    assert {"scroll_mode", "scroll_acceleration", "scroll_smart_reel"} <= s._written
+    s._on_scroll_stage("cycle")
+    assert state["mode"] == 0  # wraps
+    s._on_scroll_stage("down")
+    assert state["mode"] == 0  # clamps
+    s._on_scroll_stage("up")
+    assert state["mode"] == 1
+    for write in (lambda: s.set_scroll_stage(2), lambda: s.set_custom_scroll(50, 90)):
+        with pytest.raises(ValueError):
+            write()
+    assert not [c for c in t.sent if c[0] == 0x15]
+    assert s.status()["scroll_stage"] == -1
+    await s.close()
+
+
+async def test_naga_v2_pro_never_gets_the_v3_scroll_commands(tmp_path):
+    t = naga_transport()
+    s, store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    store.for_model(NAGA).save_profile(Profile(
+        id="p", name="p", scroll={"mode": 2, "acceleration": True, "smart_reel": True}))
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    await s.activate("p")
+    assert not [c for c in t.sent if c[0] == 0x02]
+    await s.close()
+
+
 class SleepyTransport(FakeTransport):
     """Answers every query with status 0x04 (timeout) while `asleep`."""
 

@@ -85,11 +85,27 @@ def _info(model):
 def test_basilisk_shows_scroll_options_but_no_naga_cards(tab):
     tab.set_device(_info("basilisk_v3"))
     assert not tab.options_card.isHidden() and tab.naga_cards.isHidden()
-    assert set(tab.mode_buttons) == {None, 0, 1}
+    assert tab.mode_buttons[2].isHidden()  # precision: Naga V3 Pro only
 
 
 def test_naga_keeps_its_cards_without_options(tab):
     tab.set_device(_info("naga_v2_pro"))
+    assert tab.options_card.isHidden() and not tab.naga_cards.isHidden()
+
+
+def test_naga_v3_pro_has_three_modes_instead_of_stages(tab, monkeypatch):
+    from razertux.config.model import Profile
+    monkeypatch.setattr("razertux.gui.scroll_tab._naga_v3_pro_connected", lambda: True)
+    tab.set_device(_info("naga_v2_pro"))
+    assert tab.naga_cards.isHidden() and not tab.options_card.isHidden()
+    for w in (tab.mode_buttons[2], tab.mode_row, tab.accel_row, tab.reel_row):
+        assert not w.isHidden()
+    p = Profile(id="p", name="P")
+    tab.load_profile(p)
+    tab.mode_buttons[2].click()
+    assert p.scroll == {"mode": 2}
+    monkeypatch.setattr("razertux.gui.scroll_tab._naga_v3_pro_connected", lambda: False)
+    tab.set_status({"scroll_stage": 2})  # a V2 Pro was plugged in instead
     assert tab.options_card.isHidden() and not tab.naga_cards.isHidden()
 
 

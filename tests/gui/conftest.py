@@ -44,3 +44,4 @@ def _close_top_level_widgets():
 def _no_naga_v3_pro(monkeypatch):
     """GUI tests must not depend on a Naga V3 Pro plugged into the test machine."""
     monkeypatch.setattr("razertux.gui.lighting_tab._naga_v3_pro_connected", lambda: False)
+    monkeypatch.setattr("razertux.gui.scroll_tab._naga_v3_pro_connected", lambda: False)

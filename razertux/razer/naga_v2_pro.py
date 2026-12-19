@@ -9,7 +9,7 @@ device mode, the NOSTORE storage byte for set_dpi and per-LED lighting (0x0F/0x0
 """
 import struct
 
-from ..config.model import LightingZone
+from ..config.model import SCROLL_FEATURES, LightingZone
 from ..devices.db import DeviceInfo, load_devices
 from . import commands as C
 from . import naga_scroll_curve as CURVE
@@ -41,6 +41,9 @@ PERSISTENT_COMMANDS = {
     "set_poll_rate": True,             # class 0x00 id 0x05, 1 arg (rate byte)
     "set_idle_time": True,             # class 0x07 id 0x03, 2 args (seconds BE16)
     "set_low_battery_threshold": True,  # class 0x07 id 0x01, 1 arg (raw 0x0C..0x3F)
+    "set_scroll_mode": True,           # Naga V3 Pro only, always VARSTORE
+    "set_scroll_acceleration": True,   # Naga V3 Pro only, always VARSTORE
+    "set_scroll_smart_reel": True,     # Naga V3 Pro only, always VARSTORE
 }
 
 _EFFECTS = ("off", "static", "breath", "spectrum", "wave", "reactive")
@@ -66,7 +69,7 @@ class NagaV2Pro(RazerMouse):
         super().__init__(info if info is not None else load_devices()["naga_v2_pro"], transport)
         # The Naga V3 Pro repeats x in the last two bytes of a DPI stage entry (read from
         # the mouse); the V2 Pro has 00 00 there, as Synapse writes it.
-        self._stage_repeats_x = pid in NAGA_V3_PRO_PIDS
+        self.is_v3_pro = self._stage_repeats_x = pid in NAGA_V3_PRO_PIDS
 
     def _raw(self, cmd_class: int, cmd_id: int, args: bytes, size: int) -> bytes:
         report = build_report(cmd_class, cmd_id, args, size=size, txn=TXN)
@@ -90,6 +93,8 @@ class NagaV2Pro(RazerMouse):
             return parts[1] in ZONE_LED and parts[2] in _EFFECTS
         if feature in ("device_mode", "set_device_mode"):
             return True
+        if feature.removeprefix("set_") in SCROLL_FEATURES:
+            return self.is_v3_pro
         return super().supports(feature)
 
     def brightness_zones(self) -> list[str]:
@@ -155,6 +160,36 @@ class NagaV2Pro(RazerMouse):
             tail = (x >> 8, x & 0xFF) if self._stage_repeats_x else (0, 0)
             args += bytes([i + 1, x >> 8, x & 0xFF, y >> 8, y & 0xFF, *tail])  # 1-based ids
         self._raw(0x04, 0x06, bytes(args), 0x26)
+
+    # -- Naga V3 Pro scroll wheel: three modes instead of the V2 Pro's stages ------------
+    # From OpenRazer pull requests #2904/#2945, where owners checked it on the mouse (wired
+    # and dongle). Always VARSTORE, like OpenRazer.
+
+    def _v3_scroll(self, cmd_id: int, value: int = 0, size: int = 2) -> int:
+        if not self.is_v3_pro:
+            raise ValueError("only the Naga V3 Pro has scroll wheel modes")
+        return self._raw(0x02, cmd_id, bytes([VARSTORE, value]), size)[1]
+
+    def scroll_mode(self) -> int:
+        """0 tactile, 1 free spinning, 2 precision tactile."""
+        return self._v3_scroll(0xB0)
+
+    def set_scroll_mode(self, mode: int) -> None:
+        if type(mode) is not int or mode not in (0, 1, 2):
+            raise ValueError(f"scroll wheel mode {mode!r} outside 0-2")
+        self._v3_scroll(0x30, mode)
+
+    def scroll_acceleration(self) -> bool:
+        return bool(self._v3_scroll(0x96))
+
+    def set_scroll_acceleration(self, enabled: bool) -> None:
+        self._v3_scroll(0x16, int(bool(enabled)))
+
+    def scroll_smart_reel(self) -> bool:
+        return bool(self._v3_scroll(0x97))
+
+    def set_scroll_smart_reel(self, enabled: bool) -> None:
+        self._v3_scroll(0x17, int(bool(enabled)), 0x50)  # this model wants the full block
 
     # -- scroll wheel stages (class 0x15, from a Synapse capture, 2026-10-27) --
 

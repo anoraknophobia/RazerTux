@@ -164,6 +164,13 @@ def apply_generic_settings(dev: RazerMouse, profile: Profile) -> set[str]:
                          dev.info.model)
         if dev.supports(f"set_brightness:{zone}"):
             _guarded(f"Brightness {zone}", dev.set_brightness, zone, cfg.brightness)
+    return written | apply_scroll_options(dev, profile)
+
+
+def apply_scroll_options(dev: RazerMouse, profile: Profile) -> set[str]:
+    """Scroll wheel mode, acceleration and Smart Reel of mice that have them (also the Naga
+    V3 Pro). Returns the persistent backup fields written."""
+    written: set[str] = set()
     for key, setter, convert in (("mode", "scroll_mode", int), ("acceleration", "scroll_acceleration", bool),
                                  ("smart_reel", "scroll_smart_reel", bool)):
         if key in profile.scroll and dev.supports(f"set_{setter}"):
@@ -597,6 +604,7 @@ class DeviceSession:
             if profile.dpi_stages:
                 self._written |= {"dpi_stages", "dpi"}
             apply_device_settings(self._target(), profile, self._absent_zones)
+            self._written |= apply_scroll_options(self._target(), profile)
         elif self._mouse is not None:
             self._written |= apply_generic_settings(self._target(), profile)
         self._drop_owned()
@@ -780,8 +788,8 @@ class DeviceSession:
         if self._mouse is None:
             raise NotConnected(self.model)
         naga = self._naga
-        if naga is None:
-            raise ValueError(f"{self.info.name} has no scroll wheel stages")
+        if naga is None or naga.is_v3_pro:
+            raise ValueError(f"{self.name} has no scroll wheel stages")
         if self._paused or not self._write_ok:
             raise ReadOnly(self.model)
         try:
@@ -799,8 +807,8 @@ class DeviceSession:
         if self._mouse is None:
             raise NotConnected(self.model)
         naga = self._naga
-        if naga is None:
-            raise ValueError(f"{self.info.name} has no scroll wheel stages")
+        if naga is None or naga.is_v3_pro:
+            raise ValueError(f"{self.name} has no scroll wheel stages")
         if self._paused or not self._write_ok:
             raise ReadOnly(self.model)
         naga.set_custom_scroll(tension, steps)
@@ -865,6 +873,9 @@ class DeviceSession:
         naga = self._naga
         if naga is None or not self._writes_allowed():
             return
+        if naga.is_v3_pro:
+            self._step_scroll_mode(naga, direction)
+            return
         current = _safe(naga.scroll_stage, None)
         if not isinstance(current, int) or not 1 <= current <= 6:
             current = self._scroll_stage if 1 <= self._scroll_stage <= 6 else 1
@@ -881,6 +892,25 @@ class DeviceSession:
             return
         self._set_scroll_stage(slot)
         logger.info("Scroll wheel stage %d", slot)
+
+    def _step_scroll_mode(self, naga: NagaV2Pro, direction: str) -> None:
+        """Naga V3 Pro: the stage button steps its three scroll wheel modes."""
+        current = _safe(naga.scroll_mode, None)
+        if current not in (0, 1, 2):
+            current = 0
+        if direction == "cycle":
+            mode = (current + 1) % 3
+        else:
+            mode = min(max(current + (1 if direction == "up" else -1), 0), 2)
+        if mode == current:
+            return
+        self._written.add("scroll_mode")
+        try:
+            naga.set_scroll_mode(mode)
+        except _HW_ERRORS as e:
+            logger.warning("Scroll wheel mode %d not set: %s", mode, e)
+            return
+        logger.info("Scroll wheel mode %d", mode)
 
     def restore_backup(self, backup: dict) -> list[str]:
         if self._mouse is None:
@@ -1156,9 +1186,14 @@ class DeviceSession:
                 self._vendor = self._start_reader(vendor_path, self._vendor_report)
             self._absent_zones = {z for z, led in ZONE_LED.items()
                                   if _safe(lambda led=led: naga.brightness(led), None) is None}
-            stage = _safe(naga.scroll_stage, None)
-            if isinstance(stage, int) and 1 <= stage <= 6:
-                self._set_scroll_stage(stage)
+            if naga.is_v3_pro:  # scroll modes instead of stages
+                self._scroll_stage = -1
+                logger.info("Scroll wheel mode read from the mouse: %s",
+                            _safe(naga.scroll_mode, "no answer"))
+            else:
+                stage = _safe(naga.scroll_stage, None)
+                if isinstance(stage, int) and 1 <= stage <= 6:
+                    self._set_scroll_stage(stage)
         self._hw = {"connected": True, "connection": self.info.pids.get(pid, ""),
                     "battery": _safe(self._routed.battery, -1) if self._can("battery") else -1,
                     "charging": bool(_safe(self._routed.charging, False)) if self._can("charging")

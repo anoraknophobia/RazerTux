@@ -206,6 +206,14 @@ the last slot in `~/.config/razertux/state.json`.
   threshold, brightness of all three LEDs), plus battery (`0x07/0x80` → `00 dc` = 86 %).
   Device mode 0x03 sets fine; top buttons then report on the if01 hidraw node with the
   same codes as over the cable, and lighting effects apply to all three zones.
+- **Scroll wheel:** not the V2 Pro's six stages. The mouse answers the stage commands (class
+  0x15) with OK but keeps reading slot 0 (#13). It has three modes instead, as found in
+  OpenRazer pull requests #2904 and #2945 and checked there by owners over cable and dongle:
+  set `0x02/0x30` `01 <mode>`, read `0x02/0xB0` (0 tactile, 1 free spinning, 2 precision
+  tactile; a change can take about two seconds). Acceleration `0x02/0x16` / `0x96` as on other
+  mice, Smart Reel `0x02/0x17` with size 0x50 / `0x97`. Not checked by us on a real V3 Pro.
+- Battery: the dongle reads its own value (86 % seen by one user, 100 % by another after four
+  hours; Razer rates the mouse at up to 155 h).
 - Reported by a user with the dongle (#13, 2026-12-19): buttons, DPI and lighting work; the
   scroll-wheel stages (class 0x15, V2 Pro captures) have no effect, the button underneath does
   nothing, and the DPI display did not follow a DPI set by software (so probably no `05 02`

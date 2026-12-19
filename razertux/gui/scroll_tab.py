@@ -28,6 +28,11 @@ STAGE_NAMES = default_stage_names()  # slot -> fixed name (Synapse order)
 CUSTOM_SLOT = 6  # "Custom": tension/steps set in the card below
 
 
+def _naga_v3_pro_connected() -> bool:
+    from razertux.razer.transport import naga_v3_pro_connected
+    return naga_v3_pro_connected()
+
+
 def _restyle(w: QWidget) -> None:
     """Re-apply the stylesheet after a dynamic property changed."""
     w.style().unpolish(w)
@@ -99,6 +104,7 @@ class ScrollTab(QWidget):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
         self.settings: Settings | None = None
+        self.info: DeviceInfo | None = None
         self._active = -1
         self._loading = False
 
@@ -161,7 +167,9 @@ class ScrollTab(QWidget):
         self.options_card.add(description(self.tr(
             "Applies to the profile. “Don't change” leaves the mouse's setting as it is.")))
         self.mode_row, self.mode_buttons = self._option_row(
-            self.tr("Mode"), "mode", ((0, self.tr("Notched")), (1, self.tr("Free-spinning"))))
+            self.tr("Mode"), "mode", ((0, self.tr("Notched")), (1, self.tr("Free-spinning")),
+                                         (2, self.tr("Precision"))))
+        self.mode_buttons[2].hide()  # Naga V3 Pro only
         self.accel_row, self.accel_buttons = self._option_row(
             self.tr("Acceleration"), "acceleration", ((True, self.tr("On")), (False, self.tr("Off"))))
         self.reel_row, self.reel_buttons = self._option_row(
@@ -247,12 +255,17 @@ class ScrollTab(QWidget):
         return row, buttons
 
     def set_device(self, info: DeviceInfo) -> None:
-        """Naga: stages and reference; other mice: the scroll options they have."""
-        self.naga_cards.setVisible(info.model == NAGA_MODEL)
+        """Naga V2 Pro: stages and reference; Naga V3 Pro (same database entry) and other
+        mice: the scroll options they have."""
+        self.info = info
+        v3_pro = info.model == NAGA_MODEL and _naga_v3_pro_connected()
+        features = SCROLL_FEATURES if v3_pro else info.features
+        self.naga_cards.setVisible(info.model == NAGA_MODEL and not v3_pro)
+        self.mode_buttons[2].setVisible(v3_pro)
         for feature, row in (("scroll_mode", self.mode_row), ("scroll_acceleration", self.accel_row),
                              ("scroll_smart_reel", self.reel_row)):
-            row.setVisible(feature in info.features)
-        self.options_card.setVisible(bool(info.features & SCROLL_FEATURES))
+            row.setVisible(feature in features)
+        self.options_card.setVisible(bool(features & SCROLL_FEATURES))
 
     def load_profile(self, profile: Profile) -> None:
         self.profile = profile
@@ -279,6 +292,8 @@ class ScrollTab(QWidget):
         self._show_active()
 
     def set_status(self, status: dict) -> None:
+        if self.info is not None and self.info.model == NAGA_MODEL:
+            self.set_device(self.info)  # a V2 Pro or a V3 Pro may have been plugged in
         stage = int(status.get("scroll_stage", -1)) if status else -1
         self._active = stage if 1 <= stage <= SCROLL_STAGES else -1
         for row in self.rows:

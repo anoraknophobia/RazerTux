@@ -386,7 +386,8 @@ def test_profile_scroll_roundtrip_and_old_files():
     assert Profile.from_dict(d).scroll == {}  # older files: leave the mouse as is
     assert "scroll" not in Profile(id="p", name="P").to_dict()
     assert validate(p) == []
-    assert validate(Profile(id="p", name="P", scroll={"mode": 2})) != []
+    assert validate(Profile(id="p", name="P", scroll={"mode": 3})) != []
+    assert validate(Profile(id="p", name="P", scroll={"mode": 2}), {}) == []  # Naga V3 Pro
 
 
 def test_settings_custom_scroll_roundtrip_and_fallback(tmp_path):

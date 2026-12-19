@@ -196,8 +196,8 @@ class Profile:
     poll_rate: int | None = None
     lighting: dict[Zone, LightingZone] = field(default_factory=dict)
     remap_top_buttons: bool = True
-    # scroll wheel options of mice that have them: "mode" (0 tactile, 1 free spinning),
-    # "acceleration", "smart_reel" (bool); a missing key = leave the mouse as is
+    # scroll wheel options of mice that have them: "mode" (0 tactile, 1 free spinning,
+    # 2 precision: Naga V3 Pro only), "acceleration", "smart_reel" (bool); a missing key = leave the mouse as is
     scroll: dict[str, int | bool] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -474,7 +474,7 @@ def validate(profile: Profile, macros: dict[str, Macro] | None = None) -> list[s
     if profile.poll_rate is not None and profile.poll_rate not in POLL_RATES:
         errors.append(tr("validate", "Polling rate must be 125, 500 or 1000 Hz"))
     mode = profile.scroll.get("mode")
-    if "mode" in profile.scroll and (isinstance(mode, bool) or mode not in (0, 1)):
+    if "mode" in profile.scroll and (isinstance(mode, bool) or mode not in (0, 1, 2)):
         errors.append(tr("validate", "Invalid scroll wheel mode"))
     for key in ("acceleration", "smart_reel"):
         if key in profile.scroll and not isinstance(profile.scroll[key], bool):
