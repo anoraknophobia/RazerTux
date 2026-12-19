@@ -2,6 +2,14 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.17.2] - 2026-12-19
+
+### Fixed
+- Razer Naga V3 Pro over the wireless dongle (1532:00E8): battery, DPI, lighting and all
+  other settings failed, because the dongle answers on interface 3 instead of 0 (found and
+  fixed by @rrisque, reported by @jmtesar in #13). The device recorder uses the right
+  interface too, and wheel tilt is still read from the mouse interface.
+
 ## [0.17.1] - 2026-12-15
 
 ### Fixed
