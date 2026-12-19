@@ -803,6 +803,30 @@ async def test_resume_without_skipped_writes_sends_nothing(tmp_path):
 
 # -- mouse not answering yet (issue #4: cold boot, receiver not linked) ------------
 
+async def test_pause_puts_the_naga_in_normal_mode_and_resume_back(tmp_path):
+    """In driver mode the top buttons and the tilt send no input events, so the device
+    recorder would miss them (#13)."""
+    t = naga_transport()
+    store = ConfigStore(tmp_path)
+    s = DeviceSession(info(NAGA), store.for_model(NAGA), RecOut(), transport_factory=lambda p: t,
+                      find_control=lambda pids: "/dev/hidraw9",
+                      find_vendor=lambda pids: None, retry_delay=0)
+
+    def modes():
+        return [q.args[0] for q in t.requests if (q.cmd_class, q.cmd_id) == (0x00, 0x04)]
+
+    assert s.add_input(0xA7, "mouse", FakeDev("/dev/input/event18", product=0xA7))
+    await s.settle()
+    assert modes() == [3]
+    await s.pause()
+    await s.pause()
+    assert modes() == [3, 0]
+    await s.resume()
+    await s.resume()
+    assert modes() == [3, 0, 3]
+    await s.close()
+
+
 class SleepyTransport(FakeTransport):
     """Answers every query with status 0x04 (timeout) while `asleep`."""
 

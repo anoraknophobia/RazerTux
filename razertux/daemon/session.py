@@ -443,10 +443,19 @@ class DeviceSession:
 
     async def pause(self) -> None:
         """Release every grab and stop mapping, so a recorder can read the raw device.
-        Learning ends. Profile switches and reloads keep the nodes released until
-        resume(). Idempotent."""
+        Learning ends. A Naga goes back to normal mode: in driver mode its top buttons and
+        the wheel tilt send no input events. Profile switches and reloads keep the nodes
+        released until resume(). Idempotent."""
         if self._paused:
             return
+        naga = self._naga
+        if naga is not None and self._mode == DRIVER_MODE:
+            try:
+                naga.set_device_mode(NORMAL_MODE)
+                self._mode = NORMAL_MODE
+            except _HW_ERRORS as e:
+                self._mode = None  # unknown: resume() sets it again
+                logger.warning("Normal mode for the recorder not set: %s", e)
         self._paused = True
         self.router.learn(None)
         self._learning = False
@@ -472,6 +481,8 @@ class DeviceSession:
             self._sync_mode(self.profile)
             self._apply_active()
             self.apply_power(self._settings())
+        else:
+            self._sync_mode(self.profile)  # driver mode again after pause()
         self._on_status()
 
     @property
