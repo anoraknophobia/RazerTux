@@ -2,6 +2,13 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.18.1] - 2026-12-23
+
+### Fixed
+- In "RazerTux + OpenRazer" mode the battery icon could drop to 0 % for a minute or two and
+  show a false battery warning. OpenRazer reports 0 when the mouse does not answer for a
+  moment; RazerTux now keeps the last real level (reported by @danielch3d in #14).
+
 ## [0.18.0] - 2026-12-19
 
 ### Added
