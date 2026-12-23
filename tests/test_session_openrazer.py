@@ -314,3 +314,38 @@ async def test_hung_device_list_reports_unavailable(tmp_path, monkeypatch):
     s, _, _ = await da_session(tmp_path, bus)
     assert s.access() == "openrazer-unavailable"
     await s.close()
+
+
+async def naga_battery_session(tmp_path, level):
+    dev = FakeOrDev(NAGA_PID, values={"getBattery": level})
+    s, store, _ = make_session(tmp_path, model=NAGA, transport=naga_transport(),
+                               openrazer=OpenRazerClient(fake_bus(PM1=dev)))
+    store.save_settings(Settings(device_access="openrazer"))
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    return s, dev
+
+
+async def poll_twice(s):
+    """OpenRazer values reach the status one poll later (cache)."""
+    for _ in range(2):
+        s._battery.poll()
+        await s.settle()
+
+
+async def test_zero_battery_keeps_last_level(tmp_path):
+    s, dev = await naga_battery_session(tmp_path, 65.0)
+    assert s.status()["battery"] == 65
+    dev.values["getBattery"] = 0.0
+    await poll_twice(s)
+    assert s.status()["battery"] == 65
+    await s.close()
+
+
+async def test_zero_battery_at_connect_recovers(tmp_path):
+    s, dev = await naga_battery_session(tmp_path, 0.0)
+    assert s.status()["battery"] == -1  # unknown, no icon and no warning
+    dev.values["getBattery"] = 65.0
+    await poll_twice(s)
+    assert s.status()["battery"] == 65
+    await s.close()

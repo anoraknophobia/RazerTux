@@ -150,17 +150,26 @@ class OpenRazerDevice:
             await asyncio.gather(*list(self._tasks), return_exceptions=True)
 
     async def refresh(self) -> None:
-        """Read battery, charging and DPI (what the device offers) into the cache."""
+        """Read battery, charging and DPI (what the device offers) into the cache.
+
+        A battery level of 0 is no reading: the OpenRazer driver ignores a failed query
+        (mouse asleep or busy) and answers 0, for the charging state too. The last values
+        stay (OpenRazer's own battery notifier skips 0 as well)."""
+        answered = True
         for key, iface, member in (("battery", POWER, "getBattery"),
                                    ("charging", POWER, "isCharging"),
                                    ("dpi", DPI, "getDPI")):
-            if not self.dev.has(iface, member):
+            if not self.dev.has(iface, member) or (key == "charging" and not answered):
                 continue
             try:
                 value, = await self.bus.call(self.dev.path, iface, member)
             except OpenRazerError as e:
                 self._report(member, e)
                 return
+            if key == "battery" and value <= 0:
+                logger.debug("OpenRazer: battery level %s ignored (no answer)", value)
+                answered = False
+                continue
             self._cache[key] = value
 
     # -- getters (cache) ---------------------------------------------------------

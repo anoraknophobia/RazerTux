@@ -92,6 +92,23 @@ async def test_battery_from_cache():
     assert m.battery() == 50 and m.charging() is False  # percent, like RazerMouse
 
 
+async def test_zero_battery_from_openrazer_is_no_reading():
+    # the OpenRazer driver answers 0 when the mouse did not (asleep, busy): keep the last one
+    r, bus = remote()
+    values = next(iter(bus.devices.values())).values
+    values.update(getBattery=65.0, isCharging=True)
+    await r.refresh()
+    for bogus in (0.0, -1.0):
+        values.update(getBattery=bogus, isCharging=False, getDPI=[800, 800])
+        await r.refresh()
+        assert r.battery() == 65 and r.charging() is True
+    assert r.dpi() == (800, 800)  # the rest is still read
+    values.update(getBattery=64.0)
+    await r.refresh()
+    assert r.battery() == 64 and r.charging() is False
+    assert not r.failed
+
+
 async def test_write_timeout_falls_back(monkeypatch):
     monkeypatch.setattr(C, "OPENRAZER_TIMEOUT", 0.05)
     failures = []

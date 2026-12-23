@@ -1234,15 +1234,15 @@ class DeviceSession:
         mode and the volatile (NOSTORE) settings. Detected by an answer after failed
         polls, by a DPI or polling rate other than the profile's, or (Naga) by a device
         mode other than the one we set; then re-apply."""
+        remote = self._routed.remote if self._routed is not None else None
+        if remote is not None and not remote.failed:
+            self._spawn(remote.refresh())  # cache for the next poll, also after a failed one
         if not ok:
             self._poll_failed = True
             return
         woke, self._poll_failed = self._poll_failed, False
         if self._mouse is None:
             return
-        remote = self._routed.remote if self._routed is not None else None
-        if remote is not None and not remote.failed:
-            self._spawn(remote.refresh())  # battery/DPI cache for the next poll
         if woke:
             logger.info("Mouse reachable again - re-applying device mode and profile")
         elif (drift := self._drift()) is not None:
