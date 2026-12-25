@@ -99,11 +99,11 @@ After updating some other way, restart the service:
 | Device | Status |
 |---|---|
 | Razer Naga V2 Pro (dongle and USB) | verified, full feature set |
-| Razer Naga V3 Pro (dongle and USB) | buttons, DPI, lighting, scroll wheel modes and battery confirmed by users |
-| Razer Naga V2 HyperSpeed | buttons, DPI and battery confirmed by a user (the mouse has no lighting) |
+| Razer Naga V3 Pro (dongle and USB) | confirmed by users: buttons, DPI, lighting, wheel, battery |
+| Razer Naga V2 HyperSpeed | confirmed by a user: buttons, DPI, battery (no lighting) |
 | 86 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
-| Razer Huntsman (keyboard) | color and brightness confirmed by a user |
-| 106 other Razer keyboards (OpenRazer database) | experimental: color and brightness (most models) |
+| Razer Huntsman (keyboard) | confirmed by a user: color and brightness |
+| 106 other Razer keyboards (OpenRazer database) | experimental: color, brightness (most models) |
 | Other Razer devices (headsets, mats, docks …) | recognised by the recorder only |
 
 On experimental mice RazerTux first only reads and backs up the device state before
