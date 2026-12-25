@@ -870,6 +870,53 @@ async def test_refused_scroll_stage_is_logged(tmp_path, caplog):
     await s.close()
 
 
+def _refusing_stage_transport(active, refused, status):
+    """A V2 Pro on stage `active` that answers the stages in `refused` with `status`."""
+    from razertux.razer.report import RazerResponse
+    from razertux.razer.transport import RazerError
+
+    t = naga_transport()
+    state = {"stage": active, "tried": []}
+
+    def set_stage(a):
+        state["tried"].append(a[1])
+        if a[1] in refused:
+            raise RazerError(f"command 0x15/0x00 failed with status {status:#04x}",
+                             response=RazerResponse(status, 0x15, 0x00, 2, bytes(a)))
+        state["stage"] = a[1]
+        return a
+
+    t.responses[(0x15, 0x80)] = lambda a: bytes([1, state["stage"]])
+    t.responses[(0x15, 0x00)] = set_stage
+    return t, state
+
+
+async def test_scroll_stage_cycle_skips_a_stage_the_mouse_refuses(tmp_path, caplog):
+    """A V2 Pro that refuses "Custom" (6) must not stay on stage 5 for good (#15)."""
+    t, state = _refusing_stage_transport(5, {6}, 0x03)
+    s, _store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    s._on_scroll_stage("up")  # clamps: nothing above the refused stage
+    assert state["stage"] == 5
+    s._on_scroll_stage("cycle")
+    assert state["stage"] == 1
+    assert s.status()["scroll_stage"] == 1
+    assert "Scroll wheel stage 6 not set" in caplog.text
+    await s.close()
+
+
+async def test_scroll_stage_cycle_gives_up_when_the_mouse_does_not_answer(tmp_path):
+    """Only a refusal skips a stage; a sleeping mouse is not asked six times."""
+    t, state = _refusing_stage_transport(2, {1, 2, 3, 4, 5, 6}, 0x04)
+    s, _store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    s._on_scroll_stage("cycle")
+    assert state["tried"] == [3]
+    await s.close()
+
+
 def _v3_scroll_transport(mode=0):
     t = naga_transport()
     state = {"mode": mode}

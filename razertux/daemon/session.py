@@ -39,6 +39,7 @@ from razertux.openrazer.routing import RoutedMouse
 from razertux.razer.mouse import RazerMouse, make_mouse
 from razertux.razer.naga_v2_pro import ZONE_LED, NagaV2Pro
 from razertux.razer.probe import ProbeResult, diagnostics, probe
+from razertux.razer.report import STATUS_FAIL
 from razertux.razer.transport import (
     CONTROL_INTERFACE, HidrawTransport, RazerError, find_control_hidraw, find_mouse_hidraw,
     find_vendor_hidraw,
@@ -869,7 +870,8 @@ class DeviceSession:
         logger.info("DPI stage %d: %dx%d", idx + 1, x, y)
 
     def _on_scroll_stage(self, direction: str) -> None:
-        """Top button bound to the scroll wheel stage: up/down clamp to 1-6, cycle wraps."""
+        """Top button bound to the scroll wheel stage: up/down clamp to 1-6, cycle wraps and
+        skips stages the mouse refuses (a V2 Pro refused "Custom", #15)."""
         naga = self._naga
         if naga is None or not self._writes_allowed():
             return
@@ -880,18 +882,23 @@ class DeviceSession:
         if not isinstance(current, int) or not 1 <= current <= 6:
             current = self._scroll_stage if 1 <= self._scroll_stage <= 6 else 1
         if direction == "cycle":
-            slot = current % 6 + 1
+            slots = [(current - 1 + n) % 6 + 1 for n in range(1, 6)]
         else:
-            slot = min(max(current + (1 if direction == "up" else -1), 1), 6)
-        if slot == current:
+            slots = [min(max(current + (1 if direction == "up" else -1), 1), 6)]
+        for slot in slots:
+            if slot == current:
+                return
+            try:
+                naga.set_scroll_stage(slot)
+            except _HW_ERRORS as e:
+                logger.warning("Scroll wheel stage %d not set: %s", slot, e)
+                response = getattr(e, "response", None)
+                if response is None or response.status != STATUS_FAIL:
+                    return  # no answer: the next stage would not work either
+                continue
+            self._set_scroll_stage(slot)
+            logger.info("Scroll wheel stage %d", slot)
             return
-        try:
-            naga.set_scroll_stage(slot)
-        except _HW_ERRORS as e:
-            logger.warning("Scroll wheel stage %d not set: %s", slot, e)
-            return
-        self._set_scroll_stage(slot)
-        logger.info("Scroll wheel stage %d", slot)
 
     def _step_scroll_mode(self, naga: NagaV2Pro, direction: str) -> None:
         """Naga V3 Pro: the stage button steps its three scroll wheel modes."""
