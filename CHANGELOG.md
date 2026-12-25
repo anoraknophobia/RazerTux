@@ -2,6 +2,13 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.18.2] - 2026-12-25
+
+### Fixed
+- Key names followed a German keyboard on desktops other than KDE Plasma (for example Z
+  instead of Y). RazerTux now reads the layout from X11, GNOME or the system setting, and
+  uses the US layout if none is found (reported by @Ecanilla in #15).
+
 ## [0.18.1] - 2026-12-23
 
 ### Fixed
