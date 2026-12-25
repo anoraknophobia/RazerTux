@@ -3,6 +3,7 @@ import asyncio
 import json
 import logging
 
+import pytest
 from evdev import ecodes as E
 from fake_transport import FakeTransport
 from test_daemon_devices import FakeDev, RecOut, UdevDev, _props, ev, naga_transport
@@ -914,6 +915,174 @@ async def test_scroll_stage_cycle_gives_up_when_the_mouse_does_not_answer(tmp_pa
     await s.settle()
     s._on_scroll_stage("cycle")
     assert state["tried"] == [3]
+    await s.close()
+
+
+def _five_stage_transport(active, accepts_list=True):
+    """The V2 Pro of #15: its stage list lacks "Custom", so 0x15/0x00 refuses stage 6 until
+    the list is written (0x15/0x07: store, active stage, count, one preset per stage)."""
+    from razertux.razer.report import RazerResponse
+    from razertux.razer.transport import RazerError
+
+    t = naga_transport()
+    state = {"stage": active, "presets": [0x83, 0x81, 0x82, 0x84, 0x85]}
+
+    def refuse(cmd_id, a):
+        raise RazerError(f"command 0x15/{cmd_id:#04x} failed with status 0x03",
+                         response=RazerResponse(0x03, 0x15, cmd_id, 2, bytes(a)))
+
+    def set_stage(a):
+        if a[1] > len(state["presets"]):
+            refuse(0x00, a)
+        state["stage"] = a[1]
+        return a
+
+    def set_list(a):
+        if not accepts_list:
+            refuse(0x07, a)
+        state["stage"], state["presets"] = a[1], list(a[3:3 + a[2]])
+        return a
+
+    t.responses[(0x15, 0x80)] = lambda a: bytes([1, state["stage"]])
+    t.responses[(0x15, 0x00)] = set_stage
+    t.responses[(0x15, 0x07)] = set_list
+    for cmd_id in (0x09, 0x03, 0x04):
+        t.responses[(0x15, cmd_id)] = lambda a: a
+    return t, state
+
+
+async def _stage_session(tmp_path, t):
+    s, _store, _ = make_session(tmp_path, model=NAGA, transport=t)
+    s.add_input(NAGA_PID, "mouse", QueueDev("/dev/input/event40", product=NAGA_PID))
+    await s.settle()
+    return s
+
+
+async def test_choosing_a_refused_stage_writes_the_stage_list(tmp_path):
+    t, state = _five_stage_transport(3)
+    s = await _stage_session(tmp_path, t)
+    s.set_scroll_stage(6)
+    assert state == {"stage": 6, "presets": [0x83, 0x81, 0x82, 0x84, 0x85, 0x86]}
+    assert s.status()["scroll_stage"] == 6
+    s._on_scroll_stage("cycle")
+    s._on_scroll_stage("down")
+    assert state["stage"] == 1
+    await s.close()
+
+
+async def test_an_accepted_stage_leaves_the_stage_list_alone(tmp_path):
+    t, _state = _five_stage_transport(3)
+    s = await _stage_session(tmp_path, t)
+    s.set_scroll_stage(5)
+    s._on_scroll_stage("cycle")  # the button skips 6, it never rewrites the list
+    assert (0x15, 0x07) not in t.sent
+    await s.close()
+
+
+async def test_refused_stage_list_reports_the_error(tmp_path, caplog):
+    import pytest
+
+    from razertux.razer.transport import RazerError
+
+    t, state = _five_stage_transport(3, accepts_list=False)
+    s = await _stage_session(tmp_path, t)
+    for write in (lambda: s.set_scroll_stage(6), lambda: s.set_custom_scroll(50, 90)):
+        with pytest.raises(RazerError):
+            write()
+        assert (state["stage"], s.status()["scroll_stage"]) == (3, 3)
+    assert "Scroll wheel stage 6 not set" in caplog.text
+    await s.close()
+
+
+async def test_custom_values_switch_a_mouse_that_stayed_on_its_stage(tmp_path):
+    """Writing Custom does not switch every mouse to it: RazerTux showed stage 6 while the
+    mouse stayed on 3 (#15)."""
+    t, state = _five_stage_transport(3)
+    s = await _stage_session(tmp_path, t)
+    s.set_custom_scroll(50, 90)
+    assert (state["stage"], s.status()["scroll_stage"]) == (6, 6)
+    await s.close()
+
+
+class _VirtualNaga:
+    """Simulated V2 Pro firmware behind the real HidrawTransport: takes and returns the raw
+    90-byte reports (checksum checked). Only the stage commands have a memory."""
+
+    def __init__(self, presets, stage, on_list="select"):
+        self.presets, self.stage, self.on_list = list(presets), stage, on_list
+        self.base = naga_transport()
+        self.answer = b""
+
+    def set_feature(self, _fd, buf):
+        from razertux.razer.report import build_report
+        from razertux.razer.transport import RazerError
+
+        raw = bytes(buf[1:])
+        assert buf[0] == 0 and raw == build_report(raw[6], raw[7], raw[8:8 + raw[5]],
+                                                   size=raw[5], txn=raw[1])
+        status, args = 0x02, raw[8:88]
+        if raw[6] == 0x15:
+            status, args = self._stages(raw[7], args)
+        else:
+            try:
+                args = self.base.query(raw).args
+            except RazerError:
+                status = 0x05
+        self.answer = bytes([status]) + raw[1:8] + bytes(args).ljust(80, b"\0")[:80] + bytes(2)
+
+    def _stages(self, cmd_id, args):
+        if cmd_id == 0x80:
+            return 0x02, bytes([1, self.stage])
+        if cmd_id == 0x00:
+            if args[1] > len(self.presets):
+                return 0x03, args
+            self.stage = args[1]
+        if cmd_id == 0x07:
+            if self.on_list == "refuse":
+                return 0x03, args
+            if self.on_list != "ignore":
+                self.presets = list(args[3:3 + args[2]])
+            if self.on_list == "select":
+                self.stage = args[1]
+        return 0x02, args
+
+    def get_feature(self, _fd, length):
+        return (b"\0" + self.answer)[:length]
+
+
+@pytest.mark.parametrize("on_list,works", [("select", True), ("store only", True),
+                                           ("ignore", False), ("refuse", False)])
+async def test_issue_15_replayed_on_a_virtual_naga(tmp_path, on_list, works):
+    """The clicks of #15: stage 6, stage 3, stage 6, write Custom, then the top button. The
+    stage shown is always the one the mouse is on, whatever it does with the stage list."""
+    from razertux.razer.transport import HidrawTransport, RazerError
+
+    fw = _VirtualNaga([0x83, 0x81, 0x82, 0x84, 0x85], 3, on_list)
+    t = HidrawTransport("/dev/null")
+    t._io = fw
+    s = await _stage_session(tmp_path, t)
+
+    def click(write):
+        try:
+            write()
+            ok = True
+        except RazerError:
+            ok = False
+        assert s.status()["scroll_stage"] == fw.stage
+        return ok
+
+    assert click(lambda: s.set_scroll_stage(6)) is works
+    assert click(lambda: s.set_scroll_stage(3))
+    assert click(lambda: s.set_scroll_stage(6)) is works
+    assert click(lambda: s.set_scroll_stage(3))
+    assert click(lambda: s.set_custom_scroll(50, 90)) is works
+    assert fw.stage == (6 if works else 3)
+    seen = []
+    for _ in range(6):
+        s._on_scroll_stage("cycle")
+        assert s.status()["scroll_stage"] == fw.stage
+        seen.append(fw.stage)
+    assert seen == ([1, 2, 3, 4, 5, 6] if works else [4, 5, 1, 2, 3, 4])
     await s.close()
 
 

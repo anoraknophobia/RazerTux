@@ -46,6 +46,9 @@ PERSISTENT_COMMANDS = {
     "set_scroll_smart_reel": True,     # Naga V3 Pro only, always VARSTORE
 }
 
+# preset id of scroll wheel stage 1-6 (Ultra-fine, Standard, Distinct, Adaptive, Smooth, Custom)
+SCROLL_PRESETS = bytes([0x83, 0x81, 0x82, 0x84, 0x85, 0x86])
+
 _EFFECTS = ("off", "static", "breath", "spectrum", "wave", "reactive")
 
 
@@ -204,6 +207,14 @@ class NagaV2Pro(RazerMouse):
         if type(slot) is not int or not 1 <= slot <= 6:
             raise ValueError(f"scroll stage {slot!r} outside 1-6")
         self._raw(0x15, 0x00, bytes([VARSTORE, slot]), 2)
+
+    def set_scroll_stage_list(self, slot: int) -> None:
+        """Write the list of all six stages, as Synapse does for the wireless dongle, and make
+        ``slot`` active: class 0x15 id 0x07 [01 slot 06, preset id of each stage]. A mouse
+        whose list is shorter refuses the missing stages (#15)."""
+        if type(slot) is not int or not 1 <= slot <= 6:
+            raise ValueError(f"scroll stage {slot!r} outside 1-6")
+        self._raw(0x15, 0x07, bytes([VARSTORE, slot, len(SCROLL_PRESETS)]) + SCROLL_PRESETS, 9)
 
     def set_custom_scroll(self, tension: int, steps: int) -> None:
         """Write the "Custom" scroll wheel stage (slot 6) the way Synapse does: header

@@ -80,6 +80,12 @@ _VENDOR_REPORT_IDS = (0x04, 0x05, 0x08, 0x09)
 _KNOWN_REPORTS = {b"\x05\x31"}
 
 
+def _refused(e: Exception) -> bool:
+    """The mouse answered and refused the command (as opposed to not answering)."""
+    response = getattr(e, "response", None)
+    return response is not None and response.status == STATUS_FAIL
+
+
 def load_scroll_stage(path: Path) -> int:
     """Last known scroll-wheel stage from state.json; -1 if unknown/unreadable."""
     try:
@@ -793,14 +799,27 @@ class DeviceSession:
             raise ValueError(f"{self.name} has no scroll wheel stages")
         if self._paused or not self._write_ok:
             raise ReadOnly(self.model)
-        try:
-            naga.set_scroll_stage(slot)
-        except _HW_ERRORS as e:
-            logger.warning("Scroll wheel stage %d not set: %s", slot, e)
-            raise
+        self._select_scroll_stage(naga, slot)
         logger.info("Scroll wheel stage %d set, the mouse now reads %s", slot,
                     _safe(naga.scroll_stage, "nothing"))
         self._set_scroll_stage(slot)  # the mouse confirms with 05 3a as well
+
+    def _select_scroll_stage(self, naga: NagaV2Pro, slot: int) -> None:
+        """Switch to a stage the user chose. If the mouse refuses it, the stage is missing in
+        the mouse's stage list: write the full list, then try again."""
+        try:
+            try:
+                naga.set_scroll_stage(slot)
+            except RazerError as e:
+                if not _refused(e):
+                    raise
+                logger.info("Scroll wheel stage %d refused (%s), writing the stage list", slot, e)
+                naga.set_scroll_stage_list(slot)
+                if _safe(naga.scroll_stage, slot) != slot:  # list stored, stage not selected
+                    naga.set_scroll_stage(slot)
+        except _HW_ERRORS as e:
+            logger.warning("Scroll wheel stage %d not set: %s", slot, e)
+            raise
 
     def set_custom_scroll(self, tension: int, steps: int) -> None:
         """Write the Naga's "Custom" scroll wheel stage (experimental); the mouse then
@@ -814,7 +833,9 @@ class DeviceSession:
             raise ReadOnly(self.model)
         naga.set_custom_scroll(tension, steps)
         logger.info("Custom scroll wheel stage written: tension %d, steps %d", tension, steps)
-        self._set_scroll_stage(6)  # the mouse switches to Custom (05 3a confirms it)
+        if _safe(naga.scroll_stage, 6) != 6:  # not every mouse switches to Custom by itself
+            self._select_scroll_stage(naga, 6)
+        self._set_scroll_stage(6)
 
     def _apply_active(self) -> None:
         profile = self.profile
@@ -892,8 +913,7 @@ class DeviceSession:
                 naga.set_scroll_stage(slot)
             except _HW_ERRORS as e:
                 logger.warning("Scroll wheel stage %d not set: %s", slot, e)
-                response = getattr(e, "response", None)
-                if response is None or response.status != STATUS_FAIL:
+                if not _refused(e):
                     return  # no answer: the next stage would not work either
                 continue
             self._set_scroll_stage(slot)

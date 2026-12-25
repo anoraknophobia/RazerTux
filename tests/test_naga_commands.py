@@ -385,6 +385,15 @@ def test_scroll_stage_rejects_bad_slots(slot):
     assert t.sent == []
 
 
+def test_scroll_stage_list_is_byte_for_byte_what_synapse_sends():
+    # same capture, queued for the wireless dongle: 0x15/0x07 size 9
+    t = FakeTransport({(0x15, 0x07): lambda a: a})
+    NagaV2Pro(t).set_scroll_stage_list(6)
+    req, = t.requests
+    assert (req.cmd_class, req.cmd_id, req.size) == (0x15, 0x07, 9)
+    assert bytes(req.args[:9]) == bytes.fromhex("010606838182848586")
+
+
 def _custom_capture():
     import json
     from pathlib import Path
