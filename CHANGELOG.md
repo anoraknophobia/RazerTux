@@ -2,6 +2,13 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.18.3] - 2026-12-25
+
+### Fixed
+- Naga V2 Pro: the button that steps through the scroll wheel stages got stuck on stage 5
+  when the mouse refused stage 6 ("Custom"). It now skips a refused stage (seen in the log
+  from @Ecanilla in #15). Why that mouse refuses the stage is still open.
+
 ## [0.18.2] - 2026-12-25
 
 ### Fixed
