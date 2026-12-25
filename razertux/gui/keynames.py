@@ -3,14 +3,17 @@
 evdev key codes are physical positions. The label on the keycap depends on
 the keyboard layout, which we resolve with libxkbcommon (ctypes). If the
 library is missing, or a code has no xkb symbol, we fall back to the evdev
-name. The layout is read from KDE's kxkbrc (first entry of LayoutList), the
-env var NAGA_XKB_LAYOUT / XKB_DEFAULT_LAYOUT, else "de"; tests pass it
-explicitly via the `layout` argument.
+name. The layout is read from the env var NAGA_XKB_LAYOUT / XKB_DEFAULT_LAYOUT,
+KDE's kxkbrc (first entry of LayoutList), the running desktop or the system
+setting (see _desktop_layout), else "us"; tests pass it explicitly via the
+`layout` argument.
 """
 from __future__ import annotations
 
 import ctypes
 import os
+import re
+import subprocess
 from functools import lru_cache
 from pathlib import Path
 
@@ -121,7 +124,32 @@ def system_layout() -> str:
                     return first.split("(")[0]
     except OSError:
         pass
-    return "de"
+    return _desktop_layout()
+
+
+def _layout_from(cmd: list[str], pattern: str) -> str:
+    """First layout name `pattern` finds in the output of `cmd`, "" if there is none."""
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=2,
+                             env={**os.environ, "LC_ALL": "C"}).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    match = re.search(pattern, out, re.MULTILINE)
+    return match.group(1) if match else ""
+
+
+@lru_cache(maxsize=1)
+def _desktop_layout() -> str:
+    """Layout outside KDE, asked once per start (every key label needs it)."""
+    layout = ""
+    if os.environ.get("XDG_SESSION_TYPE") == "x11":
+        # X11 only: under Wayland this asks Xwayland, which answers "us" for any layout
+        layout = _layout_from(["setxkbmap", "-query"], r"^layout:\s*(\w+)")
+    elif "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":"):
+        layout = _layout_from(["gsettings", "get", "org.gnome.desktop.input-sources", "sources"],
+                              r"\('xkb', '(\w+)")
+    # "n/a" and "(unset)" are not layouts
+    return layout or _layout_from(["localectl", "status"], r"^\s*X11 Layout:\s*(\w+)(?=,|\s*$)") or "us"
 
 
 class _RuleNames(ctypes.Structure):

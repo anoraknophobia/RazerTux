@@ -45,3 +45,9 @@ def _no_naga_v3_pro(monkeypatch):
     """GUI tests must not depend on a Naga V3 Pro plugged into the test machine."""
     monkeypatch.setattr("razertux.gui.lighting_tab._naga_v3_pro_connected", lambda: False)
     monkeypatch.setattr("razertux.gui.scroll_tab._naga_v3_pro_connected", lambda: False)
+
+
+@pytest.fixture(autouse=True)
+def _german_keyboard(monkeypatch):
+    """Key labels must not depend on the keyboard layout of the test machine."""
+    monkeypatch.setenv("NAGA_XKB_LAYOUT", "de")
