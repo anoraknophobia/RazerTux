@@ -98,9 +98,9 @@ the value via `razertux status` or by visual inspection. Record the result here.
 - Stage list: `0x15/0x07` (size 9) with args `01 <slot> 06 83 81 82 84 85 86` = active stage,
   count, preset id per stage. Synapse sends it to the wireless dongle only (no answer in the
   capture, the mouse was wired). In #15 a V2 Pro on the dongle took the Custom values but
-  refused stage 6 (`0x15/0x00` status 0x03) and stayed on its stage; assumed cause: a list
-  without stage 6. Since 0.18.4 the list is written when a chosen stage is refused
-  (unconfirmed on hardware).
+  refused stage 6 (`0x15/0x00` status 0x03) and stayed on its stage. Since 0.18.4 the list is
+  written when a chosen stage is refused. Confirmed on that mouse (firmware v2.50): after
+  the list it read stage 6, and `0x15/0x00` accepted stage 6 from then on.
 - Not used: `0x15/0x0b` `01 07`.
 - Synapse reference values (resistance/detents): Ultra-fine 65/96, Standard 60/24,
   Distinct 58/15, Adaptive 75/24, Smooth Scroll 0/32, Custom 50/90.
