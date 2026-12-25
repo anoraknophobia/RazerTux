@@ -2,6 +2,16 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.18.4] - 2026-12-25
+
+### Fixed
+- Naga V2 Pro: when the mouse refuses a scroll wheel stage you click (seen with stage 6,
+  "Custom"), RazerTux now writes the full list of six stages to the mouse, as Synapse does
+  for the wireless dongle, and tries again. Not yet confirmed on a real mouse (reported by
+  @Ecanilla in #15).
+- After "Apply to the mouse", RazerTux showed "Custom" as active even if the mouse had stayed
+  on its old stage. It now switches the mouse to "Custom" and reports an error if that fails.
+
 ## [0.18.3] - 2026-12-25
 
 ### Fixed
