@@ -1,7 +1,8 @@
 # RazerTux
 
 **An unofficial Linux replacement for Razer Synapse**: buttons, macros, profiles, DPI,
-lighting and battery for Razer mice, with a tray icon. English, German, Spanish, French and Russian.
+lighting and battery for Razer mice, lighting for Razer keyboards, with a tray icon.
+English, German, Spanish, French and Russian.
 
 > **Not an official Razer product; not affiliated with Razer Inc.** "Razer" and "Naga" are
 > trademarks of Razer Inc.; RazerTux uses no Razer logos.
@@ -54,6 +55,7 @@ Then unplug the mouse, plug it in again and open **RazerTux** from the applicati
 | Distribution | Status |
 |---|---|
 | Arch, CachyOS, EndeavourOS, Manjaro | tested with a real mouse |
+| Linux Mint 27 (Cinnamon, X11) | tested with a real mouse (confirmed by a user) |
 | Debian 13+, Ubuntu 24.04+, Linux Mint 22+ | installer tested in a container |
 | Fedora, openSUSE Tumbleweed | installer tested in a container |
 | Debian 12, Ubuntu 22.04, openSUSE Leap 15 | not supported (Python older than 3.11) |
@@ -97,9 +99,11 @@ After updating some other way, restart the service:
 | Device | Status |
 |---|---|
 | Razer Naga V2 Pro (dongle and USB) | verified, full feature set |
-| Razer Naga V3 Pro (dongle and USB) | buttons, DPI, lighting checked; V2 Pro driver |
-| 88 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
-| 107 Razer keyboards (OpenRazer database) | experimental: color and brightness (most models) |
+| Razer Naga V3 Pro (dongle and USB) | buttons, DPI, lighting, scroll wheel modes and battery confirmed by users |
+| Razer Naga V2 HyperSpeed | buttons, DPI and battery confirmed by a user (the mouse has no lighting) |
+| 86 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
+| Razer Huntsman (keyboard) | color and brightness confirmed by a user |
+| 106 other Razer keyboards (OpenRazer database) | experimental: color and brightness (most models) |
 | Other Razer devices (headsets, mats, docks …) | recognised by the recorder only |
 
 On experimental mice RazerTux first only reads and backs up the device state before
