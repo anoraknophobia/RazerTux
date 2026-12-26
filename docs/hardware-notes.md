@@ -205,7 +205,8 @@ the last slot in `~/.config/razertux/state.json`.
   to pick the V3 Pro layout.
 - **Dongle (1532:00E8):** same four interfaces, but feature reports are answered only on
   **interface 3**; interfaces 0-2 echo the request with status 0x00. Hence
-  `CONTROL_INTERFACE = {0x00E8: "03"}` in `razer/transport.py`. The answer takes ~3-6 ms
+  the 00E8 entry of `CONTROL_INTERFACE` in `razer/transport.py`; it also lists Naga X (0096),
+  Basilisk V3 (0099) and V3 35K (00CB), taken from OpenRazer (#16, unconfirmed). The answer takes ~3-6 ms
   (two to four busy polls, inside BUSY_RETRIES). Everything read over the cable reads the
   same here (firmware v1.1, serial, DPI stages, poll rate, idle time, low-battery
   threshold, brightness of all three LEDs), plus battery (`0x07/0x80` → `00 dc` = 86 %).

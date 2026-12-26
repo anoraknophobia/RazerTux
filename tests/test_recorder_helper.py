@@ -310,6 +310,16 @@ def test_open_naga_v3_pro_dongle_uses_interface_3(tmp_path):
     assert rig.hidraw_opened == [(f"/dev/hidraw{first + 3}", 0xE8)]
 
 
+def test_open_basilisk_v3_uses_interface_3(tmp_path):
+    """Report of #16: every read failed because it went to interface 0."""
+    rig = Rig(tmp_path)
+    first = _counter["hidraw"]
+    add_device(Path(rig.root), "5-5", 0x0099, [(3, []), (3, []), (3, []), (3, [])])
+    resp = rig.one({"op": "open", "pid": 0x99})
+    assert resp["control"] is True and "dpi" in resp["reads"]
+    assert rig.hidraw_opened == [(f"/dev/hidraw{first + 3}", 0x99)]
+
+
 def test_open_interface_subset_and_second_open_rejected(tmp_path):
     rig = Rig(tmp_path)
     resp = rig.one({"op": "open", "pid": 0xA7, "interfaces": [1]})

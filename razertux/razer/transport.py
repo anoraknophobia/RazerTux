@@ -121,8 +121,9 @@ def _find_hidraw(interface: str, pid_filter) -> str | None:
 
 # PIDs whose feature reports are answered on another interface than 0: the Naga V3 Pro
 # dongle (00E8) answers only on interface 3; interfaces 0-2 echo the request with status
-# 0x00 (probed 2026-11-12).
-CONTROL_INTERFACE = {0x00E8: "03"}
+# 0x00 (probed 2026-11-12). Naga X, Basilisk V3 and Basilisk V3 35K: OpenRazer sends their
+# reports to interface 3 as well (razer_get_report in razermouse_driver.c, #16).
+CONTROL_INTERFACE = {0x00E8: "03", 0x0096: "03", 0x0099: "03", 0x00CB: "03"}
 
 
 def find_control_hidraw(pid_filter=(0x00A7, 0x00A8, 0x00E7, 0x00E8)) -> str | None:

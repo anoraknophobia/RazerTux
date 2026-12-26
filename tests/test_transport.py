@@ -120,3 +120,17 @@ def test_naga_v3_pro_dongle_control_is_interface_3(monkeypatch):
     assert tr.find_control_hidraw() == "/dev/hidraw19"
     assert tr.find_vendor_hidraw((0x00E8,)) == "/dev/hidraw17"
     assert tr.naga_v3_pro_connected()
+
+
+@pytest.mark.parametrize("pid", [0x0096, 0x0099, 0x00CB])
+def test_wired_mice_answering_on_interface_3(monkeypatch, pid):
+    """Naga X, Basilisk V3 and V3 35K: OpenRazer sends their reports to interface 3 (#16)."""
+    devs = [_udev_hidraw(f"/dev/hidraw{16 + i}", f"{pid:04x}", f"0{i}") for i in range(4)]
+
+    class Ctx:
+        def list_devices(self, **kw):
+            return devs
+
+    monkeypatch.setattr(tr.pyudev, "Context", Ctx)
+    assert tr.find_control_hidraw((pid,)) == "/dev/hidraw19"
+    assert tr.find_mouse_hidraw((pid,)) == "/dev/hidraw16"

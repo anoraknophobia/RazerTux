@@ -2,6 +2,14 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.18.5] - 2026-12-26
+
+### Fixed
+- Basilisk V3, Basilisk V3 35K and Naga X: RazerTux sent its commands to the wrong USB
+  interface, so DPI, lighting, scroll wheel and every other setting failed. It now uses
+  interface 3, as OpenRazer does (reported by @Amdarin in #16). Not yet confirmed on a real
+  mouse.
+
 ## [0.18.4] - 2026-12-25
 
 ### Fixed
