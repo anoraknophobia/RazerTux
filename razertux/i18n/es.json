@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Usar este perfil en el ratón",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Añadir dispositivo desconocido",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Grabar un dispositivo Razer que RazerTux aún no admite y enviar el informe en GitHub"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Grabar un dispositivo Razer que RazerTux aún no admite y enviar el informe en GitHub",
+    "Read from mouse …": "Leer del ratón …"
   },
   "KeyCapture": {
     "Click to record": "Pulsa para grabar",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Los cambios aún no se han guardado",
     "Help": "Ayuda",
     "About RazerTux": "Acerca de RazerTux",
-    "Record device…": "Grabar dispositivo…"
+    "Record device…": "Grabar dispositivo…",
+    "Read from mouse": "Leer del ratón",
+    "From mouse": "Del ratón",
+    "The mouse could not be read:": "No se pudo leer el ratón:",
+    "RazerTux has no action for what these buttons do. The mouse goes on doing it: %1": "RazerTux no tiene ninguna acción para lo que hacen estos botones. El ratón lo sigue haciendo: %1",
+    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux no puede distinguir estos botones de otros, por eso no se pueden reasignar aquí: %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, en pasos de %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Perfil desconocido: {profile}",
     "RazerTux service (Razer mice)": "Servicio de RazerTux (ratones Razer)",
     "verbose log": "registro detallado",
-    "configuration directory (default: ~/.config/razertux)": "directorio de configuración (por defecto: ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "directorio de configuración (por defecto: ~/.config/razertux)",
+    "RazerTux cannot read the assignments of this mouse": "RazerTux no puede leer las asignaciones de este ratón",
+    "The mouse gave no usable answer: {error}": "El ratón no dio una respuesta válida: {error}"
   },
   "keynames": {
     "Acute": "Agudo",
@@ -366,7 +374,8 @@
     "Stop": "Detener",
     "System": "Sistema",
     "Volume down": "Bajar volumen",
-    "Volume up": "Subir volumen"
+    "Volume up": "Subir volumen",
+    "Mouse": "Ratón"
   },
   "labels": {
     "Battery: %1 %": "Batería: %1 %",

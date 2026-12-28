@@ -101,7 +101,8 @@ After updating some other way, restart the service:
 | Razer Naga V2 Pro (dongle and USB) | verified, full feature set |
 | Razer Naga V3 Pro (dongle and USB) | confirmed by users: buttons, DPI, lighting, wheel, battery |
 | Razer Naga V2 HyperSpeed | confirmed by a user: buttons, DPI, battery (no lighting) |
-| 86 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
+| Razer Naga X | confirmed by a user: reading side buttons, DPI and polling rate |
+| 85 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
 | Razer Huntsman (keyboard) | confirmed by a user: color and brightness |
 | 106 other Razer keyboards (OpenRazer database) | experimental: color, brightness (most models) |
 | Other Razer devices (headsets, mats, docks …) | recognised by the recorder only |

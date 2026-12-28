@@ -83,6 +83,10 @@ class Mapper:
         code they send), used for DefaultAction."""
         self._defaults = dict(defaults)
 
+    def set_default_actions(self, actions: Mapping[ButtonId, Action]) -> None:
+        """Replace ``default_actions`` (see __init__)."""
+        self._default_actions = dict(actions)
+
     async def set_profile(self, profile: Profile) -> None:
         tasks = self._reset()
         self._profile = profile  # swapped before any await
@@ -128,7 +132,9 @@ class Mapper:
                 return
             layer = self._profile.hypershift if self._hs_buttons else self._profile.standard
             action = layer.get(button, DefaultAction())
-            self._active[button] = action
+            if isinstance(action, DefaultAction):
+                action = self._default_actions.get(button, action)
+            self._active[button] = action  # resolved: repeat and release act on the same
             self._press(button, action)
         elif value == 0:
             action = self._active.pop(button, None)
@@ -171,8 +177,6 @@ class Mapper:
         return []
 
     def _press(self, button: ButtonId, action: Action) -> None:
-        if isinstance(action, DefaultAction) and button in self._default_actions:
-            action = self._default_actions[button]
         if isinstance(action, HypershiftAction):
             self._hs_buttons.add(button)
         elif isinstance(action, DpiStageAction):

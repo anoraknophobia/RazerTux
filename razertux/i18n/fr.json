@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Utiliser ce profil pour la souris",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Ajouter un appareil inconnu",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Enregistrer un appareil Razer que RazerTux ne prend pas encore en charge et envoyer le rapport sur GitHub"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Enregistrer un appareil Razer que RazerTux ne prend pas encore en charge et envoyer le rapport sur GitHub",
+    "Read from mouse …": "Lire depuis la souris …"
   },
   "KeyCapture": {
     "Click to record": "Cliquer pour enregistrer",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Les modifications ne sont pas encore enregistrées",
     "Help": "Aide",
     "About RazerTux": "À propos de RazerTux",
-    "Record device…": "Enregistrer un appareil…"
+    "Record device…": "Enregistrer un appareil…",
+    "Read from mouse": "Lire depuis la souris",
+    "From mouse": "De la souris",
+    "The mouse could not be read:": "La souris n’a pas pu être lue :",
+    "RazerTux has no action for what these buttons do. The mouse goes on doing it: %1": "RazerTux n’a pas d’action pour ce que font ces boutons. La souris continue de le faire : %1",
+    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux ne peut pas distinguer ces boutons des autres, ils ne peuvent donc pas être réaffectés ici : %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, par pas de %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Profil inconnu : {profile}",
     "RazerTux service (Razer mice)": "Service RazerTux (souris Razer)",
     "verbose log": "journal détaillé",
-    "configuration directory (default: ~/.config/razertux)": "dossier de configuration (par défaut : ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "dossier de configuration (par défaut : ~/.config/razertux)",
+    "RazerTux cannot read the assignments of this mouse": "RazerTux ne peut pas lire les affectations de cette souris",
+    "The mouse gave no usable answer: {error}": "La souris n’a pas donné de réponse exploitable : {error}"
   },
   "keynames": {
     "Acute": "Aigu",
@@ -366,7 +374,8 @@
     "Stop": "Arrêt",
     "System": "Système",
     "Volume down": "Volume −",
-    "Volume up": "Volume +"
+    "Volume up": "Volume +",
+    "Mouse": "Souris"
   },
   "labels": {
     "Battery: %1 %": "Batterie : %1 %",

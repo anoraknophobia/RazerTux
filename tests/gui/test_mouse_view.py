@@ -219,7 +219,8 @@ def test_header_title_and_battery_glyph(window):
 
 def test_profile_actions_in_the_dots_menu(window):
     texts = [a.text() for a in window.header.menu_button.menu().actions()]
-    assert texts == ["New", "Rename", "Duplicate", "Delete", "Export …", "Import …"]
+    assert texts == ["New", "Rename", "Duplicate", "Delete", "Export …", "Import …",
+                     "Read from mouse …"]
 
 
 def test_footer_language_combo_syncs_with_menu_and_offers_restart(window, store):

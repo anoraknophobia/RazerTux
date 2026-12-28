@@ -19,7 +19,8 @@ def short_name(name: str) -> str:
 
 
 class HeaderBar(QWidget):
-    """slots: new, rename, duplicate, delete, export, import, activate, record."""
+    """slots: new, rename, duplicate, delete, export, import, read_mouse,
+    activate, record."""
 
     def __init__(self, slots: dict[str, Callable[[], None]], parent: QWidget | None = None):
         super().__init__(parent)
@@ -38,6 +39,8 @@ class HeaderBar(QWidget):
                           (self.tr("Duplicate"), "duplicate"), (self.tr("Delete"), "delete"),
                           (self.tr("Export …"), "export"), (self.tr("Import …"), "import")):
             menu.addAction(text).triggered.connect(lambda _=False, s=slots[key]: s())
+        self.read_mouse_action = menu.addAction(self.tr("Read from mouse …"))
+        self.read_mouse_action.triggered.connect(lambda _=False: slots["read_mouse"]())
         self.menu_button.setMenu(menu)
         self.activate_btn = QPushButton(self.tr("Activate"))
         self.activate_btn.setToolTip(self.tr("Use this profile for the mouse"))

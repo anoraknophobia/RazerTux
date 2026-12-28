@@ -2,6 +2,19 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.19.0] - 2026-12-28
+
+### Added
+- Mouse buttons 4 and 5 can be assigned: "Special keys" → "Mouse" in the assignment dialog
+  (suggested by @EngHell in #17).
+- Naga X: "Read from mouse …" in the profile menu makes a profile from the side buttons, DPI
+  stages and polling rate stored in the mouse. RazerTux then also recognises side buttons that
+  no longer send their factory keys. Nothing is written to the mouse. (Suggested by @EngHell in
+  #18, who found out how the Naga X stores its buttons.)
+- Naga X: side buttons that are switched off in the mouse can be assigned. RazerTux gives them
+  a temporary key while the active profile uses them; the profile stored in the mouse is not
+  changed (suggested by @EngHell in #18). Tested with a simulated mouse only.
+
 ## [0.18.5] - 2026-12-26
 
 ### Fixed

@@ -26,9 +26,11 @@ from typing import Any
 
 from ..config.model import LightingZone
 from ..devices.db import Command, DeviceInfo
+from ..hw.buttons import ButtonId
 from . import commands as C
 from .commands import NOSTORE, VARSTORE
 from .report import build_report
+from .stored_buttons import BINDING_LEN, BUTTON_IDS, IN_EFFECT, STORED, encode_key
 from .transport import RazerError, Transport
 
 __all__ = ["EFFECT_PATTERNS", "NOSTORE", "VARSTORE", "RazerMouse", "UnsupportedFeature",
@@ -463,6 +465,33 @@ class RazerMouse:
                 self._send(p.txn, p.built)
             else:
                 self._send(cmd.txn, p)
+
+    # -- side buttons in the mouse's memory ----------------------------------------
+
+    def _button_ids(self) -> dict[ButtonId, int]:
+        try:
+            return BUTTON_IDS[self.info.model]
+        except KeyError:
+            raise UnsupportedFeature(f"{self.info.model}: stored buttons") from None
+
+    def _button(self, slot: int, button: ButtonId) -> bytes:
+        number = self._button_ids()[button]
+        args = self._send(0x1F, C.get_button(slot, number))
+        # byte 2 (layer) is not compared: not every button echoes the one asked for
+        if len(args) < 3 + BINDING_LEN or tuple(args[:2]) != (slot, number):
+            raise ValueError(f"button {number:#04x}: unexpected answer {args.hex(' ')}")
+        return args[3:3 + BINDING_LEN]
+
+    def stored_buttons(self) -> dict[ButtonId, bytes]:
+        """The stored profile's binding of every side button (stored_buttons.decode)."""
+        return {button: self._button(STORED, button) for button in self._button_ids()}
+
+    def button_in_effect(self, button: ButtonId) -> bytes:
+        return self._button(IN_EFFECT, button)
+
+    def set_temporary_key(self, button: ButtonId, key: int | None) -> None:
+        """Let a button send this key (None: nothing) until the mouse loses power."""
+        self._send(0x1F, C.set_button_in_effect(self._button_ids()[button], encode_key(key)))
 
     # -- snapshot ----------------------------------------------------------------
 

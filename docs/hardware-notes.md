@@ -206,7 +206,8 @@ the last slot in `~/.config/razertux/state.json`.
 - **Dongle (1532:00E8):** same four interfaces, but feature reports are answered only on
   **interface 3**; interfaces 0-2 echo the request with status 0x00. Hence
   the 00E8 entry of `CONTROL_INTERFACE` in `razer/transport.py`; it also lists Naga X (0096),
-  Basilisk V3 (0099) and V3 35K (00CB), taken from OpenRazer (#16, unconfirmed). The answer takes ~3-6 ms
+  Basilisk V3 (0099) and V3 35K (00CB), taken from OpenRazer (#16; confirmed on a Naga X in
+  #18, the Basilisks are open). The answer takes ~3-6 ms
   (two to four busy polls, inside BUSY_RETRIES). Everything read over the cable reads the
   same here (firmware v1.1, serial, DPI stages, poll rate, idle time, low-battery
   threshold, brightness of all three LEDs), plus battery (`0x07/0x80` → `00 dc` = 86 %).
@@ -225,3 +226,14 @@ the last slot in `~/.config/razertux/state.json`.
   nothing, and the DPI display did not follow a DPI set by software (so probably no `05 02`
   report; RazerTux reads the DPI back after applying a profile). The service logs unknown
   vendor reports and scroll stage answers to find out more.
+
+## Side buttons stored in the mouse (2026-12-28, Naga X 1532:0096, firmware v1.0, issue #18)
+
+- `0x02/0x8C` reads a button, `0x02/0x0C` sets it: `slot button layer kind length data[5]`,
+  size 0x0A, transaction id 0x1F. Slot 1 = stored profile, slot 0 = in effect until the mouse
+  loses power. Encoding from razerqdhid (Basilisk V3); see `razer/stored_buttons.py`.
+- Side buttons 1-12 are ids 0x40-0x4B. Read from a real Naga X by @EngHell; not by us.
+- A side button with a stored key sends that key on the same input node (if02) instead of its
+  factory key. A button that is off sends nothing.
+- Setting slot 0 to wake such a button is UNVERIFIED on hardware (simulated mouse only). The
+  daemon looks every 15 s whether the key is still set, in case standby cut the power.

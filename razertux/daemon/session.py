@@ -25,13 +25,16 @@ from evdev import ecodes as E
 
 from razertux.backup import BackupError, backup_path, load_backup, restore_backup, save_backup
 from razertux.config.model import (
-    DPI_MAX, DPI_MIN, NAGA_MODEL, DefaultAction, DeviceSettings, Profile, Settings, validate,
+    DPI_MAX, DPI_MIN, MAX_STAGES, NAGA_MODEL, POLL_RATES, Action, DefaultAction, DeviceSettings,
+    DisabledAction, Profile, Settings, validate,
 )
 from razertux.config.store import ModelStore
 from razertux.devices.db import DeviceInfo
 from razertux.engine.mapper import NAGA_DEFAULT_ACTIONS, Mapper
 from razertux.hw.button_maps import NAGA_V2_PRO_IGNORED, InputSignal, map_for
-from razertux.hw.buttons import DRIVER_MODE, NORMAL_MODE, identify_vendor, parse_notification
+from razertux.hw.buttons import (
+    DRIVER_MODE, NORMAL_MODE, ButtonId, identify_vendor, parse_notification,
+)
 from razertux.i18n import tr
 from razertux.openrazer.client import OpenRazerClient, OpenRazerError
 from razertux.openrazer.device import OpenRazerDevice
@@ -40,6 +43,7 @@ from razertux.razer.mouse import RazerMouse, make_mouse
 from razertux.razer.naga_v2_pro import ZONE_LED, NagaV2Pro
 from razertux.razer.probe import ProbeResult, diagnostics, probe
 from razertux.razer.report import STATUS_FAIL
+from razertux.razer.stored_buttons import layout
 from razertux.razer.transport import (
     CONTROL_INTERFACE, HidrawTransport, RazerError, find_control_hidraw, find_mouse_hidraw,
     find_vendor_hidraw,
@@ -47,6 +51,7 @@ from razertux.razer.transport import (
 
 from .battery import BatteryMonitor, WarnState
 from .devices import HidrawReader, InputRouter
+from .temporary_keys import TemporaryKeys
 
 logger = logging.getLogger("razertux.daemon")
 
@@ -60,6 +65,8 @@ REMATCH_TRIES = 5
 # a wireless mouse that does not answer yet (cold boot: not linked to the receiver):
 # probe again after these pauses, then every last one while it stays connected
 REPROBE_DELAYS = (2.0, 5.0, 10.0, 20.0, 30.0, 60.0)
+# temporary keys of switched-off side buttons: look this often whether they are still set
+TEMPORARY_KEY_CHECK = 15.0  # seconds
 
 
 LOW_BATTERY_LOG = 20  # % at which a low battery is logged (not charging)
@@ -260,8 +267,10 @@ class DeviceSession:
         self.validation: list[str] = []  # problems of the active profile (macros, ...)
         self.mapper = Mapper(store.default_profile(), {}, out, on_dpi_stage=self._on_dpi_stage,
                              on_scroll_stage=self._on_scroll_stage,
-                             default_actions=NAGA_DEFAULT_ACTIONS if self._is_naga_model else {})
+                             default_actions=self._default_actions())
         self.router = InputRouter(self.mapper, out, grab=needs_grab(None, self.device_settings, info))
+        self._temporary = TemporaryKeys()  # side buttons that are off in the mouse
+        self._temporary_check: asyncio.Task | None = None
         self._refresh_map()
         self._learning = False
         self._grab_lock = asyncio.Lock()  # serialises grab changes (pause/resume/learning)
@@ -444,10 +453,18 @@ class DeviceSession:
 
     def _refresh_map(self) -> None:
         learned = self.device_settings.learned
-        self.router.set_map(map_for(self.info, learned, self.device_settings.plate))
+        temporary = self._temporary.signals
+        self.router.set_map({**map_for(self.info, learned, self.device_settings.plate),
+                             **{signal: button for button, signal in temporary.items()}})
+        # off in the mouse means silent, not the temporary key, wherever nothing is assigned
+        self.mapper.set_default_actions(
+            {**self._default_actions(), **dict.fromkeys(temporary, DisabledAction())})
         self.router.set_ignored(NAGA_V2_PRO_IGNORED if self._is_naga_model else frozenset())
         self.mapper.set_defaults({b: s.code for b, s in learned.items()
                                   if s.ev_type == E.EV_KEY})  # the key it sends
+
+    def _default_actions(self) -> dict[ButtonId, Action]:
+        return dict(NAGA_DEFAULT_ACTIONS) if self._is_naga_model else {}
 
     def _wants_grab(self, profile: Profile | None = None) -> bool:
         if self._paused:
@@ -459,11 +476,62 @@ class DeviceSession:
         async with self._grab_lock:
             while True:  # state may change while set_grab awaits: settle on the latest
                 want = self._wants_grab()
+                self._sync_temporary_keys()  # before a release: they must not get out
                 if want == self.router.grabbed:
                     return
                 logger.info("%s: input devices %s", self.info.name,
                             "grabbed" if want else "released")
                 await self.router.set_grab(want)
+
+    # -- side buttons that are off in the mouse ------------------------------------------
+
+    def _sync_temporary_keys(self, *, stop: bool = False) -> None:
+        """Switch on the buttons the active profile uses, but only while the input nodes are
+        grabbed for it; all others off again."""
+        if self._mouse is None or not self._write_ok:
+            return
+        used: set[ButtonId] = set()
+        if (not stop and self.router.grabbed and not self._paused and self.profile is not None
+                and needs_grab(self.profile, self.device_settings, self.info)):
+            used = {button for layer in (self.profile.standard, self.profile.hypershift)
+                    for button, action in layer.items()
+                    if not isinstance(action, (DefaultAction, DisabledAction))}
+        if self._temporary.want(used, self.device_settings.learned):
+            self._refresh_map()
+        if self._temporary.signals and self._temporary_check is None:
+            self._temporary_check = asyncio.get_running_loop().create_task(self._renew_temporary_keys())
+        elif not self._temporary.signals:
+            self._stop_temporary_check()
+
+    async def _renew_temporary_keys(self) -> None:
+        while True:
+            await asyncio.sleep(TEMPORARY_KEY_CHECK)
+            self._temporary.renew()
+
+    def _stop_temporary_check(self) -> None:
+        if self._temporary_check is not None:
+            self._temporary_check.cancel()
+            self._temporary_check = None
+
+    def read_stored(self) -> dict[str, Any]:
+        """The assignments, DPI stages and polling rate stored in the mouse as a nameless
+        profile, plus the signals its buttons send now. Nothing is written."""
+        if self._mouse is None:
+            raise NotConnected(self.model)
+        if self._paused:  # the recorder's helper uses the control channel
+            raise RazerError("device recorder is running")
+        got = layout(self._mouse.stored_buttons())
+        profile = Profile(id="", name="", standard=got.actions)
+        active, stages = _safe(self._mouse.dpi_stages, (0, []))
+        if (1 <= active <= len(stages) <= MAX_STAGES
+                and all(DPI_MIN <= v <= DPI_MAX for stage in stages for v in stage)):
+            profile.dpi_stages, profile.active_stage = [tuple(s) for s in stages], active
+        rate = _safe(self._mouse.poll_rate, None)
+        profile.poll_rate = rate if rate in POLL_RATES else None
+        return {"profile": profile.to_dict(),
+                "learned": DeviceSettings(learned=got.signals).to_dict()["learned"],
+                "unknown": [b.value for b in got.unknown],
+                "unrecognised": [b.value for b in got.unrecognised]}
 
     # -- pause (device recorder) ---------------------------------------------------------
 
@@ -1231,6 +1299,9 @@ class DeviceSession:
         if self._remote_state == "unknown" and self._access == "openrazer":
             self._rematch = asyncio.get_running_loop().create_task(self._rematch_later())
         self._apply_active()
+        if self._write_ok:
+            self._temporary.attach(mouse)
+            self._sync_temporary_keys()
         dpi = _safe(self._routed.dpi, None) if self._can("dpi") else None
         self._hw["dpi"] = dpi[0] if dpi else -1
         self.apply_power(self._settings())
@@ -1308,6 +1379,11 @@ class DeviceSession:
             if reader is not None:
                 await reader.close()
         self._vendor = self._tilt = None
+        if reset_mode:
+            self._sync_temporary_keys(stop=True)
+        self._stop_temporary_check()
+        self._temporary.detach()
+        self._refresh_map()
         naga = self._naga
         if naga is not None and reset_mode:
             try:

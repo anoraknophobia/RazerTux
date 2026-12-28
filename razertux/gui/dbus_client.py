@@ -265,6 +265,11 @@ class DaemonClient(QObject):
         res = self._call("GetDiagnostics", "s", (model,))
         return str(res[0]) if res else ""
 
+    def read_stored(self, model: str = NAGA_MODEL) -> str:
+        """JSON of what the mouse stores itself, "" if the daemon is away."""
+        res = self._call("ReadStored", "s", (model,))
+        return str(res[0]) if res else ""
+
     def set_scroll_stage(self, stage: int, model: str = NAGA_MODEL) -> bool:
         """Switch the mouse to scroll wheel stage 1-6 (the Naga's front top button stages)."""
         return self._call("SetScrollStage", "si", (model, int(stage))) is not None

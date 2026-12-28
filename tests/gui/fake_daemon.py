@@ -19,6 +19,7 @@ class FakeTransport:
         self.active = {NAGA: "p2", DA: "dpi"}
         self.statuses = {NAGA: {"connected": True, "battery": 80},
                          DA: {"connected": True, "battery": 55}}
+        self.replies = {}  # further members: name -> callable
 
     def add_second_device(self, connected=True):
         self.devices.append([DA, "Razer DeathAdder V2", "wired", connected])
@@ -41,7 +42,7 @@ class FakeTransport:
             "PauseDevice": lambda: [], "ResumeDevice": lambda: [],
             "GetKeyboardLight": lambda: [{"access": "direct", "colour": True, "brightness": True,
                                           "level": 100, "rgb": [], "reason": ""}],
-            "SetKeyboardLight": lambda: [],
+            "SetKeyboardLight": lambda: [], **self.replies,
         }[member]()
 
     def start(self):

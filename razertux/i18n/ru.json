@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Использовать этот профиль для мыши",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Добавить неизвестное устройство",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Записать устройство Razer, которое RazerTux пока не поддерживает, и отправить отчёт на GitHub"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Записать устройство Razer, которое RazerTux пока не поддерживает, и отправить отчёт на GitHub",
+    "Read from mouse …": "Прочитать из мыши …"
   },
   "KeyCapture": {
     "Click to record": "Нажмите для записи",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Изменения ещё не сохранены",
     "Help": "Справка",
     "About RazerTux": "О RazerTux",
-    "Record device…": "Записать устройство…"
+    "Record device…": "Записать устройство…",
+    "Read from mouse": "Прочитать из мыши",
+    "From mouse": "Из мыши",
+    "The mouse could not be read:": "Не удалось прочитать данные мыши:",
+    "RazerTux has no action for what these buttons do. The mouse goes on doing it: %1": "В RazerTux нет действия для того, что делают эти кнопки. Мышь продолжит выполнять его сама: %1",
+    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux не может отличить эти кнопки от других, поэтому переназначить их здесь нельзя: %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, шаг %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Неизвестный профиль: {profile}",
     "RazerTux service (Razer mice)": "Служба RazerTux (мыши Razer)",
     "verbose log": "подробный журнал",
-    "configuration directory (default: ~/.config/razertux)": "каталог конфигурации (по умолчанию: ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "каталог конфигурации (по умолчанию: ~/.config/razertux)",
+    "RazerTux cannot read the assignments of this mouse": "RazerTux не может прочитать назначения этой мыши",
+    "The mouse gave no usable answer: {error}": "Мышь не дала пригодного ответа: {error}"
   },
   "keynames": {
     "Acute": "Акут",
@@ -366,7 +374,8 @@
     "Stop": "Стоп",
     "System": "Система",
     "Volume down": "Тише",
-    "Volume up": "Громче"
+    "Volume up": "Громче",
+    "Mouse": "Мышь"
   },
   "labels": {
     "Battery: %1 %": "Батарея: %1 %",

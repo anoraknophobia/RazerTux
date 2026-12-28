@@ -5,6 +5,7 @@ No `from __future__ import annotations` here: dbus-fast reads the D-Bus
 signatures from the (string) annotations.
 """
 import asyncio
+import json
 import logging
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -17,6 +18,8 @@ from razertux.backup import load_backup
 from razertux.config.store import ConfigStore
 from razertux.hw.button_maps import InputSignal
 from razertux.i18n import apply_settings as apply_language, tr
+from razertux.razer.mouse import UnsupportedFeature
+from razertux.razer.transport import RazerError
 
 from .keyboards import KeyboardLightError, KeyboardLights
 from .session import DeviceSession, NotConnected, ReadOnly
@@ -266,6 +269,20 @@ class Daemon1Service(ServiceInterface):
         except ReadOnly:
             raise DBusError(_ERR + "ReadOnly", tr("daemon", "Mouse is read-only")) from None
 
+    def read_stored(self, model: str) -> str:
+        """What the mouse stores itself, as JSON (DeviceSession.read_stored)."""
+        session = self.session(model)
+        try:
+            return json.dumps(session.read_stored())
+        except NotConnected:
+            raise DBusError(_ERR + "NotConnected", tr("daemon", "Mouse not connected")) from None
+        except UnsupportedFeature:
+            raise DBusError(_ERR + "Unsupported", tr(
+                "daemon", "RazerTux cannot read the assignments of this mouse")) from None
+        except (RazerError, OSError, ValueError) as e:
+            raise DBusError(_ERR + "ReadFailed", tr(
+                "daemon", "The mouse gave no usable answer: {error}", error=e)) from e
+
     def set_scroll_stage(self, model: str, slot: int) -> None:
         self._naga_write(model, lambda s: s.set_scroll_stage(slot))
 
@@ -338,6 +355,10 @@ class Daemon1Service(ServiceInterface):
     @method()
     def GetDiagnostics(self, model: 's') -> 's':
         return self.session(model).diagnostics()
+
+    @method()
+    def ReadStored(self, model: 's') -> 's':
+        return self.read_stored(model)
 
     @method()
     def SetScrollStage(self, model: 's', stage: 'i'):

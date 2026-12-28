@@ -427,6 +427,17 @@ def razer_chroma_misc_get_scroll_smart_reel() -> Built:
     return _report(0x02, 0x97, 0x02, fill={0: VARSTORE})
 
 
+# -- side buttons in the mouse's memory (not in OpenRazer; see stored_buttons.py) --------
+
+def get_button(slot: int, button: int) -> Built:
+    return _report(0x02, 0x8C, 0x0A, fill={0: slot, 1: button})
+
+
+def set_button_in_effect(button: int, binding: bytes) -> Built:
+    """Always slot 0 (lost without power): the stored profile cannot be written with this."""
+    return _report(0x02, 0x0C, 0x0A, fill={0: 0, 1: button, **dict(enumerate(binding, start=3))})
+
+
 # -- parsers (razermouse_driver.c read handlers) ------------------------------
 
 _POLL_HZ = {0x01: 1000, 0x02: 500, 0x08: 125}

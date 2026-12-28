@@ -156,6 +156,17 @@ def test_special_key_menu_offers_media_and_browser_keys(qapp):
         assert name in texts
 
 
+def test_mouse_buttons_4_and_5_can_be_picked(qapp):
+    d = dlg(qapp)
+    d.select_type("key")
+    group = next(a.menu() for a in d.special_btn.menu().actions() if a.text() == "Mouse")
+    for action, name, code in zip(group.actions(), ("Mouse Button 4", "Mouse Button 5"),
+                                  (E.BTN_SIDE, E.BTN_EXTRA), strict=True):
+        assert action.text() == name
+        action.trigger()
+        assert d.result_action() == KeyAction(code)
+
+
 def test_special_key_keeps_modifiers_in_combo(qapp):
     d = dlg(qapp)
     d.select_type("combo")
