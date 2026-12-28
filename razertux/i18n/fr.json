@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Utiliser ce profil pour la souris",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Ajouter un appareil inconnu",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Enregistrer un appareil Razer que RazerTux ne prend pas encore en charge et envoyer le rapport sur GitHub"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Enregistrer un appareil Razer que RazerTux ne prend pas encore en charge et envoyer le rapport sur GitHub",
+    "Import from mouse …": "Importer depuis la souris …"
   },
   "KeyCapture": {
     "Click to record": "Cliquer pour enregistrer",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Les modifications ne sont pas encore enregistrées",
     "Help": "Aide",
     "About RazerTux": "À propos de RazerTux",
-    "Record device…": "Enregistrer un appareil…"
+    "Record device…": "Enregistrer un appareil…",
+    "Import from mouse": "Importer depuis la souris",
+    "From mouse": "Depuis la souris",
+    "The assignments could not be read from the mouse:": "Impossible de lire les affectations de la souris :",
+    "RazerTux does not know the assignment of these buttons; the mouse keeps handling them: %1": "RazerTux ne connaît pas l’affectation de ces boutons ; la souris continue de les gérer : %1",
+    "RazerTux cannot tell when these buttons are pressed, so changing them here has no effect: %1": "RazerTux ne peut pas détecter l’appui sur ces boutons ; les modifier ici n’a aucun effet : %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, par pas de %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Profil inconnu : {profile}",
     "RazerTux service (Razer mice)": "Service RazerTux (souris Razer)",
     "verbose log": "journal détaillé",
-    "configuration directory (default: ~/.config/razertux)": "dossier de configuration (par défaut : ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "dossier de configuration (par défaut : ~/.config/razertux)",
+    "The stored assignments of this mouse cannot be read": "Les affectations enregistrées dans cette souris ne peuvent pas être lues",
+    "The mouse did not answer correctly: {error}": "La souris n’a pas répondu correctement : {error}"
   },
   "keynames": {
     "Acute": "Aigu",

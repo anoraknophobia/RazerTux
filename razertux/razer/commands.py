@@ -427,6 +427,20 @@ def razer_chroma_misc_get_scroll_smart_reel() -> Built:
     return _report(0x02, 0x97, 0x02, fill={0: VARSTORE})
 
 
+# -- onboard memory (not in OpenRazer; see razertux/onboard.py) ---------------
+
+def get_onboard_button(profile: int, button: int) -> Built:
+    """Stored assignment of a button, standard layer (read only)."""
+    return _report(0x02, 0x8C, 0x0A, fill={0: profile, 1: button, 2: 0})
+
+
+def set_direct_button(button: int, hid_key: int | None) -> Built:
+    """Make a button send a key (None: nothing) until the mouse loses power. Always writes
+    profile 0, the temporary one; the profile stored in the mouse is never written."""
+    key = {} if hid_key is None else {3: 0x02, 4: 0x02, 6: hid_key}
+    return _report(0x02, 0x0C, 0x0A, fill={0: 0, 1: button, 2: 0, **key})
+
+
 # -- parsers (razermouse_driver.c read handlers) ------------------------------
 
 _POLL_HZ = {0x01: 1000, 0x02: 500, 0x08: 125}

@@ -25,18 +25,22 @@ from evdev import ecodes as E
 
 from razertux.backup import BackupError, backup_path, load_backup, restore_backup, save_backup
 from razertux.config.model import (
-    DPI_MAX, DPI_MIN, NAGA_MODEL, DefaultAction, DeviceSettings, Profile, Settings, validate,
+    DPI_MAX, DPI_MIN, NAGA_MODEL, DefaultAction, DeviceSettings, DisabledAction, Profile, Settings,
+    validate,
 )
 from razertux.config.store import ModelStore
 from razertux.devices.db import DeviceInfo
 from razertux.engine.mapper import NAGA_DEFAULT_ACTIONS, Mapper
 from razertux.hw.button_maps import NAGA_V2_PRO_IGNORED, InputSignal, map_for
-from razertux.hw.buttons import DRIVER_MODE, NORMAL_MODE, identify_vendor, parse_notification
+from razertux.hw.buttons import (
+    DRIVER_MODE, NORMAL_MODE, ButtonId, identify_vendor, parse_notification,
+)
 from razertux.i18n import tr
+from razertux.onboard import is_off, wake_keys
 from razertux.openrazer.client import OpenRazerClient, OpenRazerError
 from razertux.openrazer.device import OpenRazerDevice
 from razertux.openrazer.routing import RoutedMouse
-from razertux.razer.mouse import RazerMouse, make_mouse
+from razertux.razer.mouse import ONBOARD_BUTTONS, RazerMouse, make_mouse
 from razertux.razer.naga_v2_pro import ZONE_LED, NagaV2Pro
 from razertux.razer.probe import ProbeResult, diagnostics, probe
 from razertux.razer.report import STATUS_FAIL
@@ -262,6 +266,9 @@ class DeviceSession:
                              on_scroll_stage=self._on_scroll_stage,
                              default_actions=NAGA_DEFAULT_ACTIONS if self._is_naga_model else {})
         self.router = InputRouter(self.mapper, out, grab=needs_grab(None, self.device_settings, info))
+        self._stored: dict[ButtonId, bytes] = {}  # onboard assignments, read on connect
+        # buttons off in the mouse that we gave a temporary key (None: unknown key, left over)
+        self._woken: dict[ButtonId, InputSignal | None] = {}
         self._refresh_map()
         self._learning = False
         self._grab_lock = asyncio.Lock()  # serialises grab changes (pause/resume/learning)
@@ -444,7 +451,10 @@ class DeviceSession:
 
     def _refresh_map(self) -> None:
         learned = self.device_settings.learned
-        self.router.set_map(map_for(self.info, learned, self.device_settings.plate))
+        table = map_for(self.info, learned, self.device_settings.plate)
+        table.update({signal: b for b, signal in self._woken.items() if signal is not None})
+        self.router.set_map(table)
+        self.mapper.set_silent(frozenset(self._woken))
         self.router.set_ignored(NAGA_V2_PRO_IGNORED if self._is_naga_model else frozenset())
         self.mapper.set_defaults({b: s.code for b, s in learned.items()
                                   if s.ev_type == E.EV_KEY})  # the key it sends
@@ -459,11 +469,56 @@ class DeviceSession:
         async with self._grab_lock:
             while True:  # state may change while set_grab awaits: settle on the latest
                 want = self._wants_grab()
+                self._sync_woken()  # before a release: the temporary keys must not get out
                 if want == self.router.grabbed:
                     return
                 logger.info("%s: input devices %s", self.info.name,
                             "grabbed" if want else "released")
                 await self.router.set_grab(want)
+
+    # -- buttons that are off in the mouse ---------------------------------------------
+
+    def _read_stored(self, mouse: RazerMouse) -> None:
+        self._stored, self._woken = {}, {}
+        if self.model not in ONBOARD_BUTTONS or not self._write_ok:
+            return
+        self._stored = _safe(mouse.onboard_buttons, {})
+        for button, raw in self._stored.items():
+            # still on after a crash: _sync_woken switches it off or takes it over
+            if is_off(raw) and not is_off(_safe(lambda b=button: mouse.direct_button(b), raw)):
+                self._woken[button] = None
+
+    def _sync_woken(self, release: bool = False) -> None:
+        """Give buttons that are off in the mouse a temporary key while the active profile
+        uses them and the input nodes are grabbed; switch them off again otherwise."""
+        if self._mouse is None or not self._write_ok or not self._stored:
+            return
+        wanted = {}
+        profile = self.profile
+        if (not release and not self._paused and self.router.grabbed and profile is not None
+                and needs_grab(profile, self.device_settings, self.info)):
+            used = {b for layer in (profile.standard, profile.hypershift) for b, a in layer.items()
+                    if not isinstance(a, (DefaultAction, DisabledAction))}
+            wanted = {b: key for b, key in wake_keys(self._stored, self.device_settings.learned).items()
+                      if b in used}
+        before = dict(self._woken)
+        for button in [b for b in self._woken if b not in wanted]:
+            try:
+                self._mouse.set_direct_button(button, None)
+                del self._woken[button]
+            except _HW_ERRORS as e:
+                logger.warning("%s not switched off again: %s", button, e)
+        for button, (hid_key, signal) in wanted.items():
+            if self._woken.get(button) != signal:
+                try:
+                    self._mouse.set_direct_button(button, hid_key)
+                    self._woken[button] = signal
+                except _HW_ERRORS as e:
+                    logger.warning("%s is off in the mouse and could not be switched on: %s", button, e)
+        if self._woken != before:
+            logger.info("Buttons off in the mouse, switched on for this profile: %s",
+                        ", ".join(self._woken) or "none")
+            self._refresh_map()
 
     # -- pause (device recorder) ---------------------------------------------------------
 
@@ -951,6 +1006,16 @@ class DeviceSession:
         self._reset_stages(Profile(id="", name=""))
         return failed
 
+    def read_onboard(self) -> dict[str, Any]:
+        """What the mouse stores itself; nothing is written."""
+        if self._mouse is None:
+            raise NotConnected(self.model)
+        buttons = self._mouse.onboard_buttons()
+        active, stages = _safe(self._mouse.dpi_stages, (0, []))
+        return {"buttons": {b.value: raw.hex() for b, raw in buttons.items()},
+                "dpi_stages": stages, "active_stage": active,
+                "poll_rate": _safe(self._mouse.poll_rate, None)}
+
     # -- OpenRazer routing (Settings.device_access) -----------------------------------
 
     def _target(self) -> Any:
@@ -1231,6 +1296,8 @@ class DeviceSession:
         if self._remote_state == "unknown" and self._access == "openrazer":
             self._rematch = asyncio.get_running_loop().create_task(self._rematch_later())
         self._apply_active()
+        self._read_stored(mouse)
+        self._sync_woken()
         dpi = _safe(self._routed.dpi, None) if self._can("dpi") else None
         self._hw["dpi"] = dpi[0] if dpi else -1
         self.apply_power(self._settings())
@@ -1308,6 +1375,12 @@ class DeviceSession:
             if reader is not None:
                 await reader.close()
         self._vendor = self._tilt = None
+        if reset_mode:
+            self._sync_woken(release=True)
+        self._stored = {}
+        if self._woken:  # unplugged: the mouse forgets the temporary keys
+            self._woken = {}
+            self._refresh_map()
         naga = self._naga
         if naga is not None and reset_mode:
             try:

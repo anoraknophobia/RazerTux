@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Dieses Profil für die Maus verwenden",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Unbekanntes Gerät hinzufügen",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Ein Razer-Gerät aufzeichnen, das RazerTux noch nicht unterstützt, und den Bericht auf GitHub einsenden"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Ein Razer-Gerät aufzeichnen, das RazerTux noch nicht unterstützt, und den Bericht auf GitHub einsenden",
+    "Import from mouse …": "Von der Maus importieren …"
   },
   "KeyCapture": {
     "Click to record": "Drücken zum Aufnehmen",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Änderungen sind noch nicht gespeichert",
     "Help": "Hilfe",
     "About RazerTux": "Über RazerTux",
-    "Record device…": "Gerät aufzeichnen …"
+    "Record device…": "Gerät aufzeichnen …",
+    "Import from mouse": "Von der Maus importieren",
+    "From mouse": "Von der Maus",
+    "The assignments could not be read from the mouse:": "Die Belegung konnte nicht aus der Maus gelesen werden:",
+    "RazerTux does not know the assignment of these buttons; the mouse keeps handling them: %1": "RazerTux kennt die Belegung dieser Tasten nicht; die Maus führt sie weiter selbst aus: %1",
+    "RazerTux cannot tell when these buttons are pressed, so changing them here has no effect: %1": "RazerTux erkennt nicht, wann diese Tasten gedrückt werden; Änderungen haben hier keine Wirkung: %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, Schritte von %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Unbekanntes Profil: {profile}",
     "RazerTux service (Razer mice)": "RazerTux-Dienst (Razer-Mäuse)",
     "verbose log": "ausführliches Protokoll",
-    "configuration directory (default: ~/.config/razertux)": "Konfigurationsordner (Standard: ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "Konfigurationsordner (Standard: ~/.config/razertux)",
+    "The stored assignments of this mouse cannot be read": "Die gespeicherte Belegung dieser Maus kann nicht gelesen werden",
+    "The mouse did not answer correctly: {error}": "Die Maus hat nicht richtig geantwortet: {error}"
   },
   "keynames": {
     "Acute": "Akut",

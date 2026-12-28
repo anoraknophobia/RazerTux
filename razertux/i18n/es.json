@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Usar este perfil en el ratón",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Añadir dispositivo desconocido",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Grabar un dispositivo Razer que RazerTux aún no admite y enviar el informe en GitHub"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Grabar un dispositivo Razer que RazerTux aún no admite y enviar el informe en GitHub",
+    "Import from mouse …": "Importar del ratón …"
   },
   "KeyCapture": {
     "Click to record": "Pulsa para grabar",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Los cambios aún no se han guardado",
     "Help": "Ayuda",
     "About RazerTux": "Acerca de RazerTux",
-    "Record device…": "Grabar dispositivo…"
+    "Record device…": "Grabar dispositivo…",
+    "Import from mouse": "Importar del ratón",
+    "From mouse": "Del ratón",
+    "The assignments could not be read from the mouse:": "No se han podido leer las asignaciones del ratón:",
+    "RazerTux does not know the assignment of these buttons; the mouse keeps handling them: %1": "RazerTux no conoce la asignación de estos botones; el ratón sigue gestionándolos: %1",
+    "RazerTux cannot tell when these buttons are pressed, so changing them here has no effect: %1": "RazerTux no puede detectar cuándo se pulsan estos botones, así que cambiarlos aquí no tiene efecto: %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, en pasos de %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Perfil desconocido: {profile}",
     "RazerTux service (Razer mice)": "Servicio de RazerTux (ratones Razer)",
     "verbose log": "registro detallado",
-    "configuration directory (default: ~/.config/razertux)": "directorio de configuración (por defecto: ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "directorio de configuración (por defecto: ~/.config/razertux)",
+    "The stored assignments of this mouse cannot be read": "No se pueden leer las asignaciones guardadas en este ratón",
+    "The mouse did not answer correctly: {error}": "El ratón no ha respondido correctamente: {error}"
   },
   "keynames": {
     "Acute": "Agudo",

@@ -2,6 +2,15 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [Unreleased]
+
+### Added
+- Naga X: "Import from mouse …" in the profile menu reads the side button assignments, DPI
+  stages and polling rate stored in the mouse into a new profile. Nothing is written to the
+  mouse.
+- Naga X: a side button that is switched off in the mouse's own memory can be assigned. RazerTux
+  switches it on temporarily while the active profile uses it; the stored profile is not changed.
+
 ## [0.18.5] - 2026-12-26
 
 ### Fixed

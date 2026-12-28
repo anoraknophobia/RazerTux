@@ -77,7 +77,8 @@
     "Use this profile for the mouse": "Использовать этот профиль для мыши",
     "%1 DPI": "%1 DPI",
     "Add unknown device": "Добавить неизвестное устройство",
-    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Записать устройство Razer, которое RazerTux пока не поддерживает, и отправить отчёт на GitHub"
+    "Record a Razer device RazerTux does not support yet and send the report on GitHub": "Записать устройство Razer, которое RazerTux пока не поддерживает, и отправить отчёт на GitHub",
+    "Import from mouse …": "Импортировать из мыши …"
   },
   "KeyCapture": {
     "Click to record": "Нажмите для записи",
@@ -197,7 +198,12 @@
     "Changes have not been saved yet": "Изменения ещё не сохранены",
     "Help": "Справка",
     "About RazerTux": "О RazerTux",
-    "Record device…": "Записать устройство…"
+    "Record device…": "Записать устройство…",
+    "Import from mouse": "Импортировать из мыши",
+    "From mouse": "Из мыши",
+    "The assignments could not be read from the mouse:": "Не удалось прочитать назначения из мыши:",
+    "RazerTux does not know the assignment of these buttons; the mouse keeps handling them: %1": "RazerTux не знает назначения этих кнопок; их по-прежнему обрабатывает мышь: %1",
+    "RazerTux cannot tell when these buttons are pressed, so changing them here has no effect: %1": "RazerTux не может определить нажатие этих кнопок, поэтому изменения здесь не действуют: %1"
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, шаг %3",
@@ -308,7 +314,9 @@
     "Unknown profile: {profile}": "Неизвестный профиль: {profile}",
     "RazerTux service (Razer mice)": "Служба RazerTux (мыши Razer)",
     "verbose log": "подробный журнал",
-    "configuration directory (default: ~/.config/razertux)": "каталог конфигурации (по умолчанию: ~/.config/razertux)"
+    "configuration directory (default: ~/.config/razertux)": "каталог конфигурации (по умолчанию: ~/.config/razertux)",
+    "The stored assignments of this mouse cannot be read": "Не удаётся прочитать назначения, сохранённые в этой мыши",
+    "The mouse did not answer correctly: {error}": "Мышь ответила неправильно: {error}"
   },
   "keynames": {
     "Acute": "Акут",

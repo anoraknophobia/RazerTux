@@ -64,6 +64,7 @@ class Mapper:
         self._profile = profile
         self._default_actions = dict(default_actions)
         self._defaults: dict[ButtonId, int] = {}  # learned buttons: their own key code
+        self._silent: frozenset[ButtonId] = frozenset()
         self._macros = macros
         self._out = out
         self._on_dpi = on_dpi_stage
@@ -82,6 +83,10 @@ class Mapper:
         """Factory output of buttons outside DEFAULT_OUTPUT (learned buttons: the key
         code they send), used for DefaultAction."""
         self._defaults = dict(defaults)
+
+    def set_silent(self, buttons: frozenset[ButtonId]) -> None:
+        """Buttons that are off in the mouse: DefaultAction does nothing."""
+        self._silent = buttons
 
     async def set_profile(self, profile: Profile) -> None:
         tasks = self._reset()
@@ -128,6 +133,8 @@ class Mapper:
                 return
             layer = self._profile.hypershift if self._hs_buttons else self._profile.standard
             action = layer.get(button, DefaultAction())
+            if button in self._silent and isinstance(action, DefaultAction):
+                action = DisabledAction()
             self._active[button] = action
             self._press(button, action)
         elif value == 0:

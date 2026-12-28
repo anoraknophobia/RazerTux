@@ -26,6 +26,7 @@ from typing import Any
 
 from ..config.model import LightingZone
 from ..devices.db import Command, DeviceInfo
+from ..hw.buttons import ButtonId
 from . import commands as C
 from .commands import NOSTORE, VARSTORE
 from .report import build_report
@@ -33,6 +34,14 @@ from .transport import RazerError, Transport
 
 __all__ = ["EFFECT_PATTERNS", "NOSTORE", "VARSTORE", "RazerMouse", "UnsupportedFeature",
            "ZONE_LED", "make_mouse"]
+
+
+# Buttons whose onboard assignment can be read: firmware button ids, checked on hardware.
+ONBOARD_PROFILE = 0x01
+DIRECT_PROFILE = 0x00  # in effect now, lost without power
+ONBOARD_BUTTONS: dict[str, dict[ButtonId, int]] = {
+    "naga_x": {ButtonId(f"side_{n}"): 0x3F + n for n in range(1, 13)},
+}
 
 
 class UnsupportedFeature(Exception):
@@ -463,6 +472,35 @@ class RazerMouse:
                 self._send(p.txn, p.built)
             else:
                 self._send(cmd.txn, p)
+
+    # -- onboard memory ----------------------------------------------------------
+
+    def _button_id(self, button: ButtonId) -> int:
+        number = ONBOARD_BUTTONS.get(self.info.model, {}).get(button)
+        if number is None:
+            raise UnsupportedFeature(f"{self.info.model}: onboard button {button}")
+        return number
+
+    def _read_button(self, profile: int, button: ButtonId) -> bytes:
+        number = self._button_id(button)
+        args = self._send(0x1F, C.get_onboard_button(profile, number))
+        if len(args) < 10 or args[:2] != bytes([profile, number]):
+            raise ValueError(f"unexpected answer for button {number:#04x}: {args.hex(' ')}")
+        return args[3:10]  # args[2] is not the requested layer on every button
+
+    def onboard_buttons(self) -> dict[ButtonId, bytes]:
+        """Assignments stored in the mouse: button -> ``category length data...``."""
+        if self.info.model not in ONBOARD_BUTTONS:
+            raise UnsupportedFeature(f"{self.info.model}: onboard buttons")
+        return {b: self._read_button(ONBOARD_PROFILE, b) for b in ONBOARD_BUTTONS[self.info.model]}
+
+    def direct_button(self, button: ButtonId) -> bytes:
+        """The assignment in effect now."""
+        return self._read_button(DIRECT_PROFILE, button)
+
+    def set_direct_button(self, button: ButtonId, hid_key: int | None) -> None:
+        """Temporary key of a button (None: off); the stored profile stays as it is."""
+        self._send(0x1F, C.set_direct_button(self._button_id(button), hid_key))
 
     # -- snapshot ----------------------------------------------------------------
 

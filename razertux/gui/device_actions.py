@@ -15,6 +15,7 @@ from razertux.gui.device_bar import tab_keys
 from razertux.gui.keyboard_view import connected_keyboards, keyboard_name
 from razertux.gui.learn_dialog import LearnDialog
 from razertux.hw.buttons import ButtonId
+from razertux.razer.mouse import ONBOARD_BUTTONS
 
 
 def device_info(model: str) -> DeviceInfo:
@@ -63,6 +64,7 @@ class DeviceActions:
         self.profiles = self.store.for_model(self.model)
         self._remap_enabled = self.profiles.load_device_settings().remap_enabled
         self.header.set_device_name(self.info.name)
+        self.header.import_mouse_action.setVisible(self.model in ONBOARD_BUTTONS)
         self.buttons_tab.set_device(self.info, self.profiles)
         for tab in (self.performance_tab, self.lighting_tab, self.power_tab, self.scroll_tab):
             tab.set_device(self.info)

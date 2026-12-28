@@ -2,6 +2,7 @@
 import, macro deletion, activation). A mixin for MainWindow; translation context stays "MainWindow"."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
@@ -9,7 +10,15 @@ from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 from razertux import APP_NAME
 from razertux.config.model import Profile
 from razertux.config.store import ModelStore, new_profile_id
+from razertux.gui.dbus_client import DaemonError
+from razertux.gui.labels import button_name
 from razertux.gui.macro_tab import strip_macro
+from razertux.hw.buttons import ButtonId
+from razertux.onboard import convert, fill_profile, merge_learned
+
+
+def _names(buttons: list[ButtonId]) -> str:
+    return ", ".join(button_name(b) for b in buttons)
 
 
 class ProfileActions:
@@ -91,6 +100,47 @@ class ProfileActions:
         self.reload_profile_list()
         self._show_profile(profile)
         self.client.reload()
+
+    def import_from_mouse(self) -> None:
+        """New profile from the assignments stored in the mouse. Nothing is written to it."""
+        if not self._resolve_unsaved():
+            return
+        title = self.tr("Import from mouse")
+        try:
+            text = self.client.read_onboard(self.model)
+            if not text:
+                self._warn(title, self.client.unavailable_text())
+                return
+            data = json.loads(text)
+            imported = convert({ButtonId(b): bytes.fromhex(raw) for b, raw in data["buttons"].items()})
+            profile = Profile(id="", name="", standard=self.profiles.default_profile().standard)
+            fill_profile(profile, imported, data["dpi_stages"], data["active_stage"], data["poll_rate"])
+        except (DaemonError, ValueError, KeyError, TypeError) as e:
+            self._warn(title, self.tr("The assignments could not be read from the mouse:") + f"\n{e}")
+            return
+        name = self._ask_name(title, self.tr("From mouse"))
+        if not name:
+            return
+        profile.id, profile.name = new_profile_id(name), name
+        try:
+            ds = self.profiles.load_device_settings()
+            ds.learned = merge_learned(ds.learned, imported)
+            self.profiles.save_device_settings(ds)
+            self._add_profile(profile)
+        except OSError as e:
+            self._warn(self.tr("Saving failed"), str(e))
+            return
+        self.buttons_tab.refresh_device()
+        self._refresh()
+        notes = []
+        if imported.unknown:
+            notes.append(self.tr("RazerTux does not know the assignment of these buttons; the mouse "
+                                 "keeps handling them: %1").replace("%1", _names(imported.unknown)))
+        if imported.fixed:
+            notes.append(self.tr("RazerTux cannot tell when these buttons are pressed, so changing "
+                                 "them here has no effect: %1").replace("%1", _names(imported.fixed)))
+        if notes:
+            self._warn(title, "\n\n".join(notes))
 
     def _ask_unsaved(self) -> str:
         box = QMessageBox(QMessageBox.Icon.Question, APP_NAME,
