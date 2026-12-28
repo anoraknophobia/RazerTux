@@ -59,6 +59,10 @@ SPECIAL_KEYS = (
         (E.KEY_REFRESH, QT_TRANSLATE_NOOP("keynames", "Reload")),
         (E.KEY_HOMEPAGE, QT_TRANSLATE_NOOP("keynames", "Home page")),
     )),
+    (QT_TRANSLATE_NOOP("keynames", "Mouse"), (
+        (E.BTN_SIDE, QT_TRANSLATE_NOOP("keynames", "Mouse Button 4")),
+        (E.BTN_EXTRA, QT_TRANSLATE_NOOP("keynames", "Mouse Button 5")),
+    )),
     (QT_TRANSLATE_NOOP("keynames", "System"), (
         (E.KEY_SYSRQ, QT_TRANSLATE_NOOP("keynames", "Print")),
         (E.KEY_CALC, QT_TRANSLATE_NOOP("keynames", "Calculator")),

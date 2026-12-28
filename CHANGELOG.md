@@ -2,6 +2,12 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [Unreleased]
+
+### Added
+- Mouse buttons 4 and 5 can be assigned to a button: "Special keys" → "Mouse" in the
+  assignment dialog.
+
 ## [0.18.5] - 2026-12-26
 
 ### Fixed
