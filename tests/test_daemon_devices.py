@@ -60,6 +60,9 @@ class FakeDev:
     def close(self):
         self.closed = True
 
+    def active_keys(self):
+        return []
+
     async def async_read_loop(self):
         for e in self.events:
             yield e

@@ -2,6 +2,14 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.20.1] - 2026-12-31
+
+### Fixed
+- The left mouse button could stop working after an update or a restart of the RazerTux service
+  when a button was held down at that moment: the desktop never saw the release and ignored all
+  further clicks. RazerTux now takes the mouse over only once its buttons are released. Tested
+  with a simulated mouse only.
+
 ## [0.20.0] - 2026-12-31
 
 ### Added

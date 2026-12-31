@@ -211,6 +211,8 @@ RazerTux needs no kernel module and does not need
 - Scroll wheel: only the "Custom" stage can be changed; stages 1–5 are fixed in the mouse.
 - `kill -9` on the service skips the cleanup; until systemd restarts it, the Naga's top
   buttons do not react (replugging the mouse helps).
+- The mouse stops clicking? Type `pkill razertux` in a terminal: that hands the mouse back to the
+  system. Then start RazerTux again and please send a [bug report][bug-report].
 - More hardware details: `docs/hardware-notes.md`.
 
 ## Contributing

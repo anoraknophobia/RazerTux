@@ -38,6 +38,8 @@ def known_pids() -> frozenset[int]:
 # Opening right at login can fail until logind/udev applied the seat ACL (EACCES/EPERM),
 # or while another program still holds the grab (EBUSY): those are retried.
 _RETRY_ERRNOS = {errno.EACCES, errno.EPERM, errno.EBUSY}
+HELD_CHECK = 0.02  # seconds between looks whether a button held before the grab was let go
+BUSY_RETRY, BUSY_TRIES = 1.0, 5  # another program holds the grab when the button is let go
 # Wheel axes are produced by the mapper itself (WHEEL_* buttons), never forwarded.
 _WHEEL_AXES = {E.REL_WHEEL, E.REL_HWHEEL, E.REL_WHEEL_HI_RES, E.REL_HWHEEL_HI_RES}
 
@@ -222,6 +224,7 @@ class InputRouter:
         self._devs: dict[str, tuple[Any, asyncio.Task]] = {}
         self._sources: dict[str, str] = {}
         self._grabbed: set[str] = set()  # paths currently grabbed
+        self._waiting: dict[str, asyncio.Task] = {}  # grabs delayed by a held button
         self._top_down: list[ButtonId] = []
         self._tilt_down: set[ButtonId] = set()
         self._bg: set[asyncio.Task] = set()
@@ -265,6 +268,7 @@ class InputRouter:
             # Node path reused before we saw the removal: retire the old device.
             old, task = stale
             task.cancel()
+            self._stop_waiting(dev.path)
             if dev.path in self._grabbed:
                 with contextlib.suppress(OSError):
                     old.ungrab()
@@ -272,34 +276,79 @@ class InputRouter:
             old.close()
             # Created before the new reader task, so the release runs first.
             self._background(self._release())
+        wait = False
         if self._grab:
             try:
-                dev.grab()
+                wait = not self._grab_released(dev)
             except OSError as e:
                 logger.warning("Cannot grab %s exclusively: %s", dev.path, e)
                 dev.close()
                 return False
-            self._grabbed.add(dev.path)
         task = loop.create_task(self._read(source, dev))
         self._devs[dev.path] = (dev, task)
         self._sources[dev.path] = source
+        if wait:
+            self._wait_for_release(dev)
         return True
+
+    def _grab_released(self, dev: Any) -> bool:
+        """Grab the node unless one of its buttons is down (False). After a grab nobody else
+        sees the release: the desktop would count the button as held for good and drop all
+        its further clicks, also those of our virtual mouse (KWin does)."""
+        if dev.active_keys():
+            return False
+        dev.grab()
+        if dev.active_keys():  # pressed in between: the desktop may have seen that
+            dev.ungrab()
+            return False
+        self._grabbed.add(dev.path)
+        return True
+
+    def _wait_for_release(self, dev: Any) -> None:
+        if dev.path not in self._waiting:
+            logger.info("%s: a button is held down, taking over once it is released", dev.path)
+            self._waiting[dev.path] = asyncio.get_running_loop().create_task(self._grab_later(dev))
+
+    def _stop_waiting(self, path: str) -> None:
+        task = self._waiting.pop(path, None)
+        if task is not None:
+            task.cancel()
+
+    async def _grab_later(self, dev: Any) -> None:
+        """Until then the node's events are ignored: the system still gets them itself."""
+        delay, busy = HELD_CHECK, 0
+        while True:
+            await asyncio.sleep(delay)
+            delay = HELD_CHECK
+            try:
+                if self._grab_released(dev):
+                    break
+            except OSError as e:
+                busy += 1
+                if e.errno != errno.EBUSY or busy >= BUSY_TRIES:
+                    logger.warning("Cannot grab %s exclusively: %s", dev.path, e)
+                    break
+                delay = BUSY_RETRY
+        self._waiting.pop(dev.path, None)  # no await since the grab: still our own entry
 
     async def set_grab(self, on: bool) -> None:
         """Grab or release every node. Releasing first lets go of held outputs."""
         self._grab = on
         if not on:
+            for path in list(self._waiting):
+                self._stop_waiting(path)
             self._swallow.clear()  # their releases now go to the system, not to us
             await self._release()
         on = self._grab  # re-read: a newer set_grab may have run while we awaited
         for path, (dev, _task) in list(self._devs.items()):
             if on and path not in self._grabbed:
                 try:
-                    dev.grab()
+                    if self._grab_released(dev):
+                        self._stop_waiting(path)
+                    else:
+                        self._wait_for_release(dev)
                 except OSError as e:
                     logger.warning("Cannot grab %s exclusively: %s", path, e)
-                    continue
-                self._grabbed.add(path)
             elif not on and path in self._grabbed:
                 with contextlib.suppress(OSError):
                     dev.ungrab()
@@ -318,6 +367,7 @@ class InputRouter:
         the path before the clean-up runs is not touched by it. Returns what
         finish_remove needs."""
         entry = self._devs.pop(path, None)
+        self._stop_waiting(path)
         self._grabbed.discard(path)
         self._sources.pop(path, None)
         return entry
@@ -331,6 +381,8 @@ class InputRouter:
         await self._release()
 
     async def close(self) -> None:
+        for path in list(self._waiting):
+            self._stop_waiting(path)
         # snapshots: add() may run while we await (a node arriving during shutdown)
         for _dev, task in list(self._devs.values()):
             await _cancel(task)
@@ -339,6 +391,7 @@ class InputRouter:
         await self._release()  # key-ups still reach uinput before we let go
         for path, (dev, task) in list(self._devs.items()):
             task.cancel()  # no-op for the ones stopped above; added meanwhile otherwise
+            self._stop_waiting(path)
             if path in self._grabbed:
                 with contextlib.suppress(OSError):
                     dev.ungrab()
@@ -403,6 +456,7 @@ class InputRouter:
         # Read loop ended: the device is gone or unusable.
         if self._devs.get(dev.path, (None,))[0] is dev:
             del self._devs[dev.path]
+            self._stop_waiting(dev.path)
             self._grabbed.discard(dev.path)
             self._sources.pop(dev.path, None)
             dev.close()
