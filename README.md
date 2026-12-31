@@ -151,7 +151,8 @@ for the device database.
 ## Features
 
 - **Buttons:** assignments, key combinations, macros, Hypershift, several profiles per model.
-  A button can also type a text or run a command (`firefox`, a script …).
+  A button can also type a text (saved unencrypted, so no passwords) or run a command
+  (`firefox`, a script …). Importing a profile that contains commands asks you first.
   The Naga's top buttons are freely assignable (default: scroll stage and DPI stage).
 - **Learn button:** teach RazerTux a button it does not recognise by pressing it.
 - **Performance:** DPI, DPI stages and polling rate.
@@ -161,8 +162,8 @@ for the device database.
   Reel, per profile; the stage button switches between the three modes.
 - **Lighting** for logo and thumb pad; idle time. Tray menu → *Mouse lighting off while the
   screen is locked* (KDE, GNOME, Cinnamon, MATE, Xfce).
-- **Keyboard lighting** (experimental): static, breathing, spectrum, wave, reactive or off, and
-  the brightness.
+- **Keyboard lighting** (experimental): static, breathing, spectrum, wave, reactive or off,
+  depending on the model, and the brightness.
 - **Battery icon** in the tray with the level (tooltip names the device), on-screen warnings
   at 20, 15, 10 and 5 %.
 - **Several mice at once**, each with its own profiles.
