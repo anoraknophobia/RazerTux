@@ -1,23 +1,24 @@
 """Razer keyboards (untested): a laser-style picture, the lighting and the recorder.
 
 RazerTux never reads keyboard input: the page shows what the device data tells (name, USB
-ID, a picture of the probable form factor), sets one colour and the brightness through the
+ID, a picture of the probable form factor), sets one effect and the brightness through the
 daemon (experimental) and opens the device recorder. The form factor is guessed from the
 model name; the picture is a generic ANSI layout of that size, not the exact keyboard."""
 from __future__ import annotations
 
 from collections.abc import Callable
 
-from PySide6.QtCore import QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QT_TRANSLATE_NOOP, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPalette
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
-    QColorDialog, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QSlider, QVBoxLayout, QWidget,
+    QColorDialog, QComboBox, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QSlider, QVBoxLayout, QWidget,
 )
 
 from razertux.devices.db import by_pid_any
 from razertux.gui.laser import laserize
 from razertux.gui.widgets import Card, description
+from razertux.razer.keyboard import COLOUR_EFFECTS
 from razertux.recorder.discover import FoundDevice
 
 FORM_FACTORS = ("full", "tkl", "75", "60")
@@ -146,20 +147,35 @@ def keyboard_name(dev: FoundDevice) -> str:
 
 GetLight = Callable[[int], "dict | None"]
 SetLight = Callable[[int, list, int], str]
+SetEffect = Callable[[int, str, list], str]
+EFFECT_NAMES = (
+    ("static", QT_TRANSLATE_NOOP("KeyboardLighting", "Static")),
+    ("breath", QT_TRANSLATE_NOOP("KeyboardLighting", "Breathing")),
+    ("spectrum", QT_TRANSLATE_NOOP("KeyboardLighting", "Spectrum Cycling")),
+    ("wave", QT_TRANSLATE_NOOP("KeyboardLighting", "Wave")),
+    ("reactive", QT_TRANSLATE_NOOP("KeyboardLighting", "Reactive")),
+    ("none", QT_TRANSLATE_NOOP("KeyboardLighting", "Off")),
+)
 
 
 class KeyboardLighting(QWidget):
-    """One colour and the brightness of a keyboard, written at once through the daemon."""
+    """Effect, colour and brightness of a keyboard, written at once through the daemon."""
 
-    def __init__(self, get_light: GetLight, set_light: SetLight, parent: QWidget | None = None):
+    def __init__(self, get_light: GetLight, set_light: SetLight, parent: QWidget | None = None, *,
+                 set_effect: SetEffect = lambda pid, effect, rgb: ""):
         super().__init__(parent)
-        self._get, self._set = get_light, set_light
+        self._get, self._set, self._set_effect = get_light, set_light, set_effect
         self.pid: int | None = None
+        self._has_colour = False
         self.rgb: tuple[int, int, int] = (0, 255, 0)
         self._quiet = False
         self.status = QLabel()
         self.status.setObjectName("mutedText")
         self.status.setWordWrap(True)
+        self.effect_label = QLabel(self.tr("Effect"))
+        self.effect_combo = QComboBox()
+        self.effect_combo.setPlaceholderText("–")
+        self.effect_combo.activated.connect(lambda _i: self._on_effect())
         self.colour_label = QLabel(self.tr("Color"))
         self.colour_btn = QPushButton()
         self.colour_btn.setToolTip(self.tr("Choose color"))
@@ -177,6 +193,9 @@ class KeyboardLighting(QWidget):
         self._send_timer.setInterval(250)
         self._send_timer.timeout.connect(self._send_brightness)
         row = QHBoxLayout()
+        row.addWidget(self.effect_label)
+        row.addWidget(self.effect_combo)
+        row.addSpacing(24)
         row.addWidget(self.colour_label)
         row.addWidget(self.colour_btn)
         row.addSpacing(24)
@@ -218,8 +237,18 @@ class KeyboardLighting(QWidget):
         usable = st is not None and st.get("access") in ("openrazer", "direct")
         colour = usable and bool(st.get("colour"))
         bright = usable and bool(st.get("brightness"))
-        for w in (self.colour_label, self.colour_btn):
-            w.setVisible(colour)
+        # a service from before the update names no effects: colour only
+        effects = [str(e) for e in st.get("effects", [])] if usable else []
+        self.effect_combo.clear()
+        for effect, name in EFFECT_NAMES:
+            if effect in effects:
+                self.effect_combo.addItem(self.tr(name), effect)
+        # -1 ("–"): never set here, and a keyboard cannot be asked for its effect
+        self.effect_combo.setCurrentIndex(
+            self.effect_combo.findData(st.get("effect", "")) if usable else -1)
+        for w in (self.effect_label, self.effect_combo):
+            w.setVisible(colour and self.effect_combo.count() > 1)
+        self._has_colour = colour
         for w in (self.brightness_label, self.brightness, self.brightness_value):
             w.setVisible(bright)
         self.controls.setVisible(colour or bright)
@@ -237,15 +266,31 @@ class KeyboardLighting(QWidget):
             self.status.setText(self._reason(st))
         self._show()
 
+    def _effect(self) -> str:
+        return self.effect_combo.currentData() or "static"
+
     def _show(self) -> None:
+        for w in (self.colour_label, self.colour_btn):
+            w.setVisible(self._has_colour and self._effect() in COLOUR_EFFECTS)
         self.colour_btn.setStyleSheet(
             "QPushButton { background: rgb(%d, %d, %d); border: 1px solid #888; }" % self.rgb)
         self.brightness_value.setText(f"{self.brightness.value()} %")
 
     def _apply(self, rgb: list[int], level: int) -> None:
-        if self.pid is None:
-            return
-        err = self._set(self.pid, rgb, level)
+        if self.pid is not None:
+            self._report(self._set(self.pid, rgb, level))
+
+    def _apply_effect(self) -> None:
+        if self.pid is not None:
+            effect = self._effect()
+            self._report(self._set_effect(self.pid, effect,
+                                          list(self.rgb) if effect in COLOUR_EFFECTS else []))
+
+    def _on_effect(self) -> None:
+        self._show()
+        self._apply_effect()
+
+    def _report(self, err: str) -> None:
         if err:
             self.status.setText(self.tr("Could not set the lighting: %1").replace("%1", err))
 
@@ -255,7 +300,10 @@ class KeyboardLighting(QWidget):
             return
         self.rgb = (c.red(), c.green(), c.blue())
         self._show()
-        self._apply(list(self.rgb), -1)
+        if self._effect() == "static":  # also understood by a service from before the update
+            self._apply(list(self.rgb), -1)
+        else:
+            self._apply_effect()
 
     def _on_brightness(self, _value: int) -> None:
         self._show()
@@ -273,7 +321,8 @@ class KeyboardPage(QWidget):
 
     def __init__(self, parent: QWidget | None = None, *,
                  get_light: GetLight = lambda pid: None,
-                 set_light: SetLight = lambda pid, rgb, level: ""):
+                 set_light: SetLight = lambda pid, rgb, level: "",
+                 set_effect: SetEffect = lambda pid, effect, rgb: ""):
         super().__init__(parent)
         self.device: FoundDevice | None = None
         card = Card(self.tr("Keyboard (untested)"))
@@ -288,14 +337,14 @@ class KeyboardPage(QWidget):
         card.add(self.title)
         card.add(self.details)
         card.add(description(self.tr(
-            "RazerTux can set one color and the brightness of this keyboard; it has not been "
-            "tested with keyboards yet and never reads what you type. The picture shows a "
+            "RazerTux can set a lighting effect and the brightness of this keyboard; most models "
+            "have not been tested yet, and it never reads what you type. The picture shows a "
             "typical keyboard of this size, not the exact model. Recording the keyboard helps "
             "to support it better: the recorder collects its keys and device data and opens a "
             "prefilled report on GitHub.")))
         card.add(self.picture)
         light = Card(self.tr("Lighting"))
-        self.lighting = KeyboardLighting(get_light, set_light)
+        self.lighting = KeyboardLighting(get_light, set_light, set_effect=set_effect)
         light.add(self.lighting)
         self.record_btn = QPushButton(self.tr("Record this keyboard …"))
         self.record_btn.clicked.connect(lambda _=False: self.device is not None

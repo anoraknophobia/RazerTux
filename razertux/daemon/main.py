@@ -27,6 +27,7 @@ from razertux.razer.transport import HidrawTransport, find_control_hidraw, find_
 from .battery import notify_desktop
 from .dbus_service import BUS_NAME, OBJECT_PATH, Daemon1Service, openrazer_loaded
 from .keyboards import KeyboardLights
+from .screenlock import watch as watch_screen_lock
 from .devices import DeviceWatcher, HidrawReader
 from .session import DeviceSession
 
@@ -56,6 +57,7 @@ class Daemon:
         self._openrazer = openrazer_loaded
         self.openrazer = openrazer  # OpenRazer daemon client ("RazerTux + OpenRazer" mode)
         self._openrazer_up = False
+        self._locked = False
         self._session_kw = dict(transport_factory=transport_factory, find_control=find_control,
                                 find_vendor=find_vendor, hidraw_reader=hidraw_reader,
                                 retry_delay=retry_delay,
@@ -92,6 +94,12 @@ class Daemon:
             self.openrazer.on_availability(self._openrazer_changed)
             self._openrazer_up = await self.openrazer.available()
         await self.service.reload()
+
+    def screen_locked(self, locked: bool) -> None:
+        """The desktop locked or unlocked the screen."""
+        self._locked = locked
+        for session in list(self.sessions.values()):
+            session.set_locked(locked)
 
     def _openrazer_changed(self, up: bool) -> None:
         self._openrazer_up = up
@@ -145,6 +153,7 @@ class Daemon:
             on_status=lambda: self.service.notify_status(model),
             on_learned=lambda signal: self.service.button_learned(model, signal),
             **self._session_kw)
+        session.set_locked(self._locked)
         self.sessions[model] = session
         if model != NAGA_MODEL:
             logger.info("New session: %s (%s)%s", info.name, model,
@@ -232,6 +241,7 @@ async def run(config_dir: Path) -> int:
         daemon.notify = notify
         bus.export(OBJECT_PATH, daemon.service)
         await daemon.service.attach(bus)
+        await watch_screen_lock(bus, daemon.screen_locked)
         reply = await bus.request_name(BUS_NAME, NameFlag.DO_NOT_QUEUE)
         if reply != RequestNameReply.PRIMARY_OWNER:
             logger.error("%s is already taken - is the service already running?", BUS_NAME)

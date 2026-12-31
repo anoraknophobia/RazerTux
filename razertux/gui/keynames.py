@@ -1,25 +1,17 @@
 """Key codes <-> readable, layout-aware names.
 
 evdev key codes are physical positions. The label on the keycap depends on
-the keyboard layout, which we resolve with libxkbcommon (ctypes). If the
-library is missing, or a code has no xkb symbol, we fall back to the evdev
-name. The layout is read from the env var NAGA_XKB_LAYOUT / XKB_DEFAULT_LAYOUT,
-KDE's kxkbrc (first entry of LayoutList), the running desktop or the system
-setting (see _desktop_layout), else "us"; tests pass it explicitly via the
-`layout` argument.
+the keyboard layout (razertux.hw.keymap). If libxkbcommon is missing, or a code
+has no xkb symbol, we fall back to the evdev name. Tests pass the layout
+explicitly via the `layout` argument.
 """
 from __future__ import annotations
-
-import ctypes
-import os
-import re
-import subprocess
-from functools import lru_cache
-from pathlib import Path
 
 from evdev import ecodes as E
 from PySide6.QtCore import QCoreApplication, QT_TRANSLATE_NOOP
 from PySide6.QtGui import QKeyEvent
+
+from razertux.hw.keymap import Xkb, system_layout, xkb
 
 MODIFIER_CODES = frozenset({
     E.KEY_LEFTCTRL, E.KEY_RIGHTCTRL, E.KEY_LEFTSHIFT, E.KEY_RIGHTSHIFT,
@@ -116,89 +108,13 @@ def keycode_from_qt(event: QKeyEvent) -> int:
     return event.nativeScanCode() - 8
 
 
-def system_layout() -> str:
-    for var in ("NAGA_XKB_LAYOUT", "XKB_DEFAULT_LAYOUT"):
-        if os.environ.get(var):
-            return os.environ[var].split(",")[0].strip()
-    try:
-        for line in (Path.home() / ".config" / "kxkbrc").read_text().splitlines():
-            if line.startswith("LayoutList="):
-                first = line.partition("=")[2].split(",")[0].strip()
-                if first:
-                    return first.split("(")[0]
-    except OSError:
-        pass
-    return _desktop_layout()
-
-
-def _layout_from(cmd: list[str], pattern: str) -> str:
-    """First layout name `pattern` finds in the output of `cmd`, "" if there is none."""
-    try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=2,
-                             env={**os.environ, "LC_ALL": "C"}).stdout
-    except (OSError, subprocess.SubprocessError):
-        return ""
-    match = re.search(pattern, out, re.MULTILINE)
-    return match.group(1) if match else ""
-
-
-@lru_cache(maxsize=1)
-def _desktop_layout() -> str:
-    """Layout outside KDE, asked once per start (every key label needs it)."""
-    layout = ""
-    if os.environ.get("XDG_SESSION_TYPE") == "x11":
-        # X11 only: under Wayland this asks Xwayland, which answers "us" for any layout
-        layout = _layout_from(["setxkbmap", "-query"], r"^layout:\s*(\w+)")
-    elif "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":"):
-        layout = _layout_from(["gsettings", "get", "org.gnome.desktop.input-sources", "sources"],
-                              r"\('xkb', '(\w+)")
-    # "n/a" and "(unset)" are not layouts
-    return layout or _layout_from(["localectl", "status"], r"^\s*X11 Layout:\s*(\w+)(?=,|\s*$)") or "us"
-
-
-class _RuleNames(ctypes.Structure):
-    _fields_ = [(n, ctypes.c_char_p) for n in ("rules", "model", "layout", "variant", "options")]
-
-
-class _Xkb:
-    def __init__(self, layout: str):
-        lib = ctypes.CDLL("libxkbcommon.so.0")
-        lib.xkb_context_new.restype = ctypes.c_void_p
-        lib.xkb_context_new.argtypes = [ctypes.c_int]
-        lib.xkb_keymap_new_from_names.restype = ctypes.c_void_p
-        lib.xkb_keymap_new_from_names.argtypes = [ctypes.c_void_p, ctypes.POINTER(_RuleNames), ctypes.c_int]
-        lib.xkb_state_new.restype = ctypes.c_void_p
-        lib.xkb_state_new.argtypes = [ctypes.c_void_p]
-        lib.xkb_state_key_get_utf8.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
-        lib.xkb_state_key_get_one_sym.restype = ctypes.c_uint32
-        lib.xkb_state_key_get_one_sym.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
-        lib.xkb_keysym_get_name.argtypes = [ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
-        ctx = lib.xkb_context_new(0)
-        names = _RuleNames(None, None, layout.encode(), None, None)
-        keymap = lib.xkb_keymap_new_from_names(ctx, ctypes.byref(names), 0)
-        if not ctx or not keymap:
-            raise OSError(f"xkb keymap for layout {layout!r} cannot be loaded")
-        self._lib, self._state = lib, lib.xkb_state_new(keymap)
-
-    def label(self, code: int) -> str:
-        buf = ctypes.create_string_buffer(64)
-        if self._lib.xkb_state_key_get_utf8(self._state, code + 8, buf, 64) > 0:
-            text = buf.value.decode("utf-8", "replace")
-            if text.isprintable() and not text.isspace():
-                up = text.upper()
-                return up if len(text) == 1 and len(up) == 1 else text
-        sym = self._lib.xkb_state_key_get_one_sym(self._state, code + 8)
-        if sym and self._lib.xkb_keysym_get_name(sym, buf, 64) > 0:
-            return _sym_label(buf.value.decode("ascii", "replace"))
-        return ""
-
-
-@lru_cache(maxsize=8)
-def _xkb(layout: str) -> _Xkb | None:
-    try:
-        return _Xkb(layout)
-    except (OSError, AttributeError):
-        return None
+def _label(keys: Xkb, code: int) -> str:
+    text = keys.text(code)
+    if text and text.isprintable() and not text.isspace():
+        up = text.upper()
+        return up if len(text) == 1 and len(up) == 1 else text
+    sym = keys.symbol(code)
+    return _sym_label(sym) if sym else ""
 
 
 def _evdev_name(code: int) -> str:
@@ -218,8 +134,8 @@ def key_label(code: int, layout: str | None = None) -> str:
         return _tr(_BUTTON_NAMES[code])
     if code in _SPECIAL_NAMES:
         return _tr(_SPECIAL_NAMES[code])
-    xkb = _xkb(layout or system_layout()) if 0 < code < 248 else None
-    label = xkb.label(code) if xkb else ""
+    keys = xkb(layout or system_layout()) if 0 < code < 248 else None
+    label = _label(keys, code) if keys else ""
     return label or _evdev_name(code)
 
 

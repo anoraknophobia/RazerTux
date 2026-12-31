@@ -77,3 +77,39 @@ def test_lighting_counts():
     lit = [m for m, d in load_all_devices().items() if d.kind == "keyboard"
            and any(make_keyboard(d, FakeTransport(), pid=p).lit for p in d.pids)]
     assert "huntsman" in lit and len(lit) > 90
+
+
+# effect -> (extended: id 0x02, effect byte; standard: id 0x0A, effect byte), as OpenRazer sends them
+EFFECT_BYTES = {"none": (0, 0), "static": (1, 6), "breath": (2, 3), "spectrum": (3, 4), "wave": (4, 1),
+                "reactive": (5, 2)}
+
+
+def test_every_keyboard_effect_is_a_known_packet():
+    seen = set()
+    for model, info in load_all_devices().items():
+        if info.kind != "keyboard":
+            continue
+        for pid in info.pids:
+            kbd, t = _kbd(model, pid)
+            assert set(kbd.effects) <= set(EFFECT_BYTES)
+            assert ("static" in kbd.effects) == kbd.can_colour
+            for effect in kbd.effects:
+                kbd.set_effect(effect, (10, 20, 30))
+                r = t.sent[-1]
+                extended, standard = EFFECT_BYTES[effect]
+                if r.cmd_class == 0x0F:
+                    assert r.cmd_id == 0x02 and r.args[:3] == bytes([VARSTORE, 5, extended]), (model, effect)
+                else:
+                    assert (r.cmd_class, r.cmd_id, r.args[0]) == (0x03, 0x0A, standard), (model, effect)
+                assert (bytes([10, 20, 30]) in r.args) == (effect in ("static", "breath", "reactive"))
+                seen.add((r.cmd_class, effect))
+    assert len(seen) == 12  # both families, every effect
+
+
+def test_unknown_effect_sends_nothing():
+    kbd, t = _kbd("huntsman", 0x0227)
+    with pytest.raises(UnsupportedFeature):
+        kbd.set_effect("fire")
+    mono, t2 = _kbd("black_widow_ultimate_2013")
+    assert mono.effects == ()
+    assert t.sent == [] and t2.sent == []

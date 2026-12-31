@@ -41,7 +41,15 @@
     "Modifiers:": "Модификаторы:",
     "Special keys": "Особые клавиши",
     "Mouse wheel": "Колесо мыши",
-    "Direction:": "Направление:"
+    "Direction:": "Направление:",
+    "Type text": "Ввести текст",
+    "Run a command": "Выполнить команду",
+    "Text:": "Текст:",
+    "Command:": "Команда:",
+    "Runs like a line in a terminal, with your user's rights.": "Выполняется как строка в терминале, с правами вашего пользователя.",
+    "At most %1 characters.": "Не более %1 символов.",
+    "Your keyboard layout cannot type these characters, they are left out: %1": "Ваша раскладка не может ввести эти символы, они будут пропущены: %1",
+    "The text is saved unencrypted: no passwords.": "Текст сохраняется без шифрования: не вводите пароли."
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Назначение не проверено – если кнопка работает неверно, обучите её",
@@ -203,7 +211,9 @@
     "From mouse": "Из мыши",
     "The mouse could not be read:": "Не удалось прочитать данные мыши:",
     "RazerTux has no action for what these buttons do. The mouse goes on doing it: %1": "В RazerTux нет действия для того, что делают эти кнопки. Мышь продолжит выполнять его сама: %1",
-    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux не может отличить эти кнопки от других, поэтому переназначить их здесь нельзя: %1"
+    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux не может отличить эти кнопки от других, поэтому переназначить их здесь нельзя: %1",
+    "Commands in the profile": "Команды в профиле",
+    "Buttons of this profile run commands on your computer. Keep them only if you trust where the profile comes from. With No, these buttons do nothing.": "Кнопки этого профиля выполняют команды на вашем компьютере. Оставьте их, только если доверяете источнику профиля. При ответе «Нет» эти кнопки ничего не делают."
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, шаг %3",
@@ -299,7 +309,8 @@
     "Record device…": "Записать устройство…",
     "Battery icon": "Значок батареи",
     "Check for updates": "Проверять обновления",
-    "Update available: %1": "Доступно обновление: %1"
+    "Update available: %1": "Доступно обновление: %1",
+    "Mouse lighting off while the screen is locked": "Отключать подсветку мыши при блокировке экрана"
   },
   "app": {
     "Configuration for the Razer Naga V2 Pro": "Настройка Razer Naga V2 Pro",
@@ -409,7 +420,9 @@
     "Learned button %1": "Обученная кнопка %1",
     "Scroll wheel stage up": "Ступень колеса выше",
     "Scroll wheel stage down": "Ступень колеса ниже",
-    "Scroll wheel stage cycle": "Следующая ступень колеса"
+    "Scroll wheel stage cycle": "Следующая ступень колеса",
+    "Text: %1": "Текст: %1",
+    "Command: %1": "Команда: %1"
   },
   "store": {
     "Profile {profile} not readable: {error}": "Профиль {profile} не читается: {error}",
@@ -612,12 +625,12 @@
     "60 %": "60 %",
     "75 %": "75 %",
     "Keyboard (untested)": "Клавиатура (не проверено)",
-    "RazerTux can set one color and the brightness of this keyboard; it has not been tested with keyboards yet and never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux может задать один цвет и яркость этой клавиатуры; с клавиатурами он ещё не тестировался и никогда не читает то, что вы печатаете. На картинке показана типичная клавиатура такого размера, а не точная модель. Запись клавиатуры помогает лучше её поддержать: программа записи собирает её клавиши и данные устройства и открывает заполненный отчёт на GitHub.",
     "Record this keyboard …": "Записать эту клавиатуру …",
     "USB ID %1 · probably %2": "USB ID %1 · вероятно, %2",
     "full size": "полноразмерная",
     "tenkeyless": "без цифрового блока",
-    "Lighting": "Подсветка"
+    "Lighting": "Подсветка",
+    "RazerTux can set a lighting effect and the brightness of this keyboard; most models have not been tested yet, and it never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux может задать эффект подсветки и яркость этой клавиатуры; большинство моделей ещё не проверено, и он никогда не читает то, что вы печатаете. На картинке показана типичная клавиатура такого размера, а не точная модель. Запись клавиатуры помогает лучше её поддержать: программа записи собирает её клавиши и данные устройства и открывает заполненный отчёт на GitHub."
   },
   "KeyboardLighting": {
     "Brightness": "Яркость",
@@ -629,7 +642,14 @@
     "No access to the lighting interface of this keyboard. Update RazerTux (the update brings the access rule), then unplug the keyboard and plug it in again.": "Нет доступа к интерфейсу подсветки этой клавиатуры. Обновите RazerTux (обновление добавляет правило доступа), затем отключите клавиатуру и подключите её снова.",
     "RazerTux knows no lighting commands for this keyboard.": "RazerTux не знает команд подсветки для этой клавиатуры.",
     "The RazerTux service is not running.": "Служба RazerTux не запущена.",
-    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "Интерфейс подсветки этой клавиатуры не найден. Отключите клавиатуру и подключите её снова."
+    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "Интерфейс подсветки этой клавиатуры не найден. Отключите клавиатуру и подключите её снова.",
+    "Static": "Статичный",
+    "Breathing": "Дыхание",
+    "Spectrum Cycling": "Смена спектра",
+    "Wave": "Волна",
+    "Reactive": "Реакция на нажатие",
+    "Off": "Выкл.",
+    "Effect": "Эффект"
   },
   "BatteryIcon": {
     "charging": "заряжается"

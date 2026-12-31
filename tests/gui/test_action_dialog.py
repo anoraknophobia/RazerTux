@@ -225,3 +225,29 @@ def test_wheel_action_label(qapp):
     from razertux.config.model import WheelAction
     from razertux.gui.labels import action_label
     assert action_label(WheelAction("down"), ButtonId.SIDE_1, {}) == "Scroll Down"
+
+
+def test_text_action(qapp, monkeypatch):
+    from razertux.config.model import TextAction
+    monkeypatch.setenv("NAGA_XKB_LAYOUT", "de")
+    d = dlg(qapp)
+    d.select_type("text")
+    assert d.result_action() is None and not d.ok_button.isEnabled()
+    d.text_edit.setPlainText("Grüße\n")
+    assert d.result_action() == TextAction("Grüße\n") and d.ok_button.isEnabled()
+    assert "unencrypted" in d.hint.text()
+    d.text_edit.setPlainText("Ж")
+    assert "Ж" in d.hint.text()
+    d.text_edit.setPlainText("a" * 2001)
+    assert d.result_action() is None and "2000" in d.hint.text()
+    assert dlg(qapp, TextAction("hi")).result_action() == TextAction("hi")
+
+
+def test_command_action(qapp):
+    from razertux.config.model import CommandAction
+    d = dlg(qapp)
+    d.select_type("command")
+    assert d.result_action() is None
+    d.command_edit.setText("  firefox  ")
+    assert d.result_action() == CommandAction("firefox")
+    assert dlg(qapp, CommandAction("x -y")).result_action() == CommandAction("x -y")

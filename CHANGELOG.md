@@ -2,6 +2,19 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [Unreleased]
+
+### Added
+- Buttons can type a text: "Type text" in the assignment dialog. It follows the keyboard layout
+  of your desktop, including AltGr characters and accents.
+- Buttons can run a command: "Run a command". The program keeps running when the RazerTux
+  service restarts. When you import a profile that contains commands, RazerTux shows them and
+  asks before it keeps them.
+- Mouse lighting off while the screen is locked (tray menu, off by default). Tested with a
+  simulated mouse only.
+- Keyboards (experimental): the effects breathing, spectrum, wave, reactive and off, where
+  OpenRazer's data has them for the model. Not yet tested on a real keyboard.
+
 ## [0.19.0] - 2026-12-28
 
 ### Added

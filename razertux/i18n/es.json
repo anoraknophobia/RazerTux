@@ -41,7 +41,15 @@
     "Modifiers:": "Modificadores:",
     "Special keys": "Teclas especiales",
     "Mouse wheel": "Rueda del ratón",
-    "Direction:": "Dirección:"
+    "Direction:": "Dirección:",
+    "Type text": "Escribir texto",
+    "Run a command": "Ejecutar un comando",
+    "Text:": "Texto:",
+    "Command:": "Comando:",
+    "Runs like a line in a terminal, with your user's rights.": "Se ejecuta como una línea en un terminal, con los permisos de tu usuario.",
+    "At most %1 characters.": "Como máximo %1 caracteres.",
+    "Your keyboard layout cannot type these characters, they are left out: %1": "Tu distribución de teclado no puede escribir estos caracteres, se omiten: %1",
+    "The text is saved unencrypted: no passwords.": "El texto se guarda sin cifrar: nada de contraseñas."
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Asignación sin verificar: si un botón no coincide, aprende el botón",
@@ -203,7 +211,9 @@
     "From mouse": "Del ratón",
     "The mouse could not be read:": "No se pudo leer el ratón:",
     "RazerTux has no action for what these buttons do. The mouse goes on doing it: %1": "RazerTux no tiene ninguna acción para lo que hacen estos botones. El ratón lo sigue haciendo: %1",
-    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux no puede distinguir estos botones de otros, por eso no se pueden reasignar aquí: %1"
+    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux no puede distinguir estos botones de otros, por eso no se pueden reasignar aquí: %1",
+    "Commands in the profile": "Comandos en el perfil",
+    "Buttons of this profile run commands on your computer. Keep them only if you trust where the profile comes from. With No, these buttons do nothing.": "Algunos botones de este perfil ejecutan comandos en tu ordenador. Consérvalos solo si confías en el origen del perfil. Con No, esos botones no hacen nada."
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, en pasos de %3",
@@ -299,7 +309,8 @@
     "Record device…": "Grabar dispositivo…",
     "Battery icon": "Icono de batería",
     "Check for updates": "Buscar actualizaciones",
-    "Update available: %1": "Actualización disponible: %1"
+    "Update available: %1": "Actualización disponible: %1",
+    "Mouse lighting off while the screen is locked": "Iluminación del ratón apagada mientras la pantalla está bloqueada"
   },
   "app": {
     "Configuration for the Razer Naga V2 Pro": "Configuración del Razer Naga V2 Pro",
@@ -409,7 +420,9 @@
     "Learned button %1": "Botón aprendido %1",
     "Scroll wheel stage up": "Nivel de rueda arriba",
     "Scroll wheel stage down": "Nivel de rueda abajo",
-    "Scroll wheel stage cycle": "Recorrer niveles de rueda"
+    "Scroll wheel stage cycle": "Recorrer niveles de rueda",
+    "Text: %1": "Texto: %1",
+    "Command: %1": "Comando: %1"
   },
   "store": {
     "Profile {profile} not readable: {error}": "No se puede leer el perfil {profile}: {error}",
@@ -612,12 +625,12 @@
     "60 %": "60 %",
     "75 %": "75 %",
     "Keyboard (untested)": "Teclado (sin probar)",
-    "RazerTux can set one color and the brightness of this keyboard; it has not been tested with keyboards yet and never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux puede ajustar un color y el brillo de este teclado; aún no se ha probado con teclados y nunca lee lo que escribes. La imagen muestra un teclado típico de este tamaño, no el modelo exacto. Grabar el teclado ayuda a darle mejor soporte: el grabador recoge sus teclas y datos del dispositivo y abre un informe prerrellenado en GitHub.",
     "Record this keyboard …": "Grabar este teclado …",
     "USB ID %1 · probably %2": "ID USB %1 · probablemente %2",
     "full size": "tamaño completo",
     "tenkeyless": "sin teclado numérico (TKL)",
-    "Lighting": "Iluminación"
+    "Lighting": "Iluminación",
+    "RazerTux can set a lighting effect and the brightness of this keyboard; most models have not been tested yet, and it never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux puede ajustar un efecto de iluminación y el brillo de este teclado; la mayoría de los modelos aún no se han probado, y nunca lee lo que escribes. La imagen muestra un teclado típico de este tamaño, no el modelo exacto. Grabar el teclado ayuda a darle mejor soporte: el grabador recoge sus teclas y datos del dispositivo y abre un informe prerrellenado en GitHub."
   },
   "KeyboardLighting": {
     "Brightness": "Brillo",
@@ -629,7 +642,14 @@
     "No access to the lighting interface of this keyboard. Update RazerTux (the update brings the access rule), then unplug the keyboard and plug it in again.": "Sin acceso a la interfaz de iluminación de este teclado. Actualiza RazerTux (la actualización trae la regla de acceso) y luego desconecta el teclado y vuelve a conectarlo.",
     "RazerTux knows no lighting commands for this keyboard.": "RazerTux no conoce comandos de iluminación para este teclado.",
     "The RazerTux service is not running.": "El servicio de RazerTux no se está ejecutando.",
-    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "No se encontró la interfaz de iluminación de este teclado. Desconecta el teclado y vuelve a conectarlo."
+    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "No se encontró la interfaz de iluminación de este teclado. Desconecta el teclado y vuelve a conectarlo.",
+    "Static": "Estático",
+    "Breathing": "Respiración",
+    "Spectrum Cycling": "Ciclo de espectro",
+    "Wave": "Onda",
+    "Reactive": "Reactivo",
+    "Off": "Apagado",
+    "Effect": "Efecto"
   },
   "BatteryIcon": {
     "charging": "cargando"

@@ -5,8 +5,9 @@ from evdev import ecodes as E
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeyEvent
 
-from razertux.gui import keynames
-from razertux.gui.keynames import combo_label, key_label, keycode_from_qt, system_layout
+from razertux.gui.keynames import combo_label, key_label, keycode_from_qt
+from razertux.hw import keymap
+from razertux.hw.keymap import system_layout
 
 
 def fake_key_event(native_scan_code):
@@ -69,14 +70,14 @@ def desktop(monkeypatch):
                 raise outputs[cmd[0]]
             return subprocess.CompletedProcess(cmd, 0, stdout=outputs[cmd[0]], stderr="")
 
-        monkeypatch.setattr(keynames.subprocess, "run", run)
+        monkeypatch.setattr(keymap.subprocess, "run", run)
         return calls
 
     for var in ("NAGA_XKB_LAYOUT", "XKB_DEFAULT_LAYOUT"):
         monkeypatch.delenv(var, raising=False)
-    keynames._desktop_layout.cache_clear()
+    keymap._desktop_keymap.cache_clear()
     yield setup
-    keynames._desktop_layout.cache_clear()
+    keymap._desktop_keymap.cache_clear()
 
 
 def test_system_layout_x11_uses_active_layout(desktop):

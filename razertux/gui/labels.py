@@ -5,7 +5,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
 from razertux.config.model import (
     Action, ComboAction, DefaultAction, DisabledAction, DpiStageAction, ScrollStageAction,
-    HypershiftAction, KeyAction, Macro, MacroAction, WheelAction,
+    CommandAction, HypershiftAction, KeyAction, Macro, MacroAction, TextAction, WheelAction,
 )
 from razertux.gui.keynames import combo_label, key_label
 from razertux.hw.buttons import ButtonId
@@ -70,6 +70,12 @@ def wheel_label(direction: str) -> str:
     return _tr(_WHEEL_NAMES[direction]) if direction in _WHEEL_NAMES else "?"
 
 
+def _short(text: str, limit: int = 24) -> str:
+    """One line that fits a button label."""
+    line = " ".join(text.split())
+    return line if len(line) <= limit else line[:limit - 1].rstrip() + "…"
+
+
 def action_label(action: Action, button: ButtonId, macros: dict[str, Macro],
                  layout: str | None = None) -> str:
     match action:
@@ -98,6 +104,10 @@ def action_label(action: Action, button: ButtonId, macros: dict[str, Macro],
             return _tr("DPI up") if direction == "up" else _tr("DPI down")
         case WheelAction(direction):
             return wheel_label(direction)
+        case TextAction(text):
+            return _tr("Text: %1").replace("%1", _short(text))
+        case CommandAction(command):
+            return _tr("Command: %1").replace("%1", _short(command))
         case ScrollStageAction(direction):
             if direction == "cycle":
                 return _tr("Scroll wheel stage cycle")

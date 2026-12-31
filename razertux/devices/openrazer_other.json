@@ -67,6 +67,19 @@
      ],
      "storage_index": 0,
      "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5,
+      0
+     ],
+     "fn": "razer_chroma_standard_set_led_state",
+     "steps": [
+      "razer_chroma_standard_set_led_state"
+     ],
+     "storage_index": 0,
+     "txn": 255
     }
    },
    "verified": false,
@@ -225,6 +238,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -234,6 +298,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -309,6 +386,47 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -316,6 +434,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -391,6 +520,47 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -398,6 +568,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -473,6 +654,47 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -480,6 +702,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -555,6 +788,47 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -562,6 +836,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 63
@@ -637,6 +922,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -646,6 +982,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -721,6 +1070,52 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -730,6 +1125,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -801,6 +1209,31 @@
      "fn": "razer_chroma_extended_matrix_brightness",
      "steps": [
       "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
      ],
      "storage_index": 0,
      "txn": 63
@@ -1309,6 +1742,38 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -1316,6 +1781,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -1391,6 +1867,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1400,6 +1927,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -1473,6 +2013,57 @@
       "storage_index": 0,
       "txn": 31
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1482,6 +2073,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 31
@@ -1531,6 +2135,57 @@
       "storage_index": 0,
       "txn": 159
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1540,6 +2195,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 159
@@ -1640,6 +2308,57 @@
       "storage_index": 0,
       "txn": 63
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1649,6 +2368,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 63
@@ -1698,6 +2430,57 @@
       "storage_index": 0,
       "txn": 159
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -1707,6 +2490,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 159
@@ -1808,6 +2604,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1817,6 +2664,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -1893,6 +2753,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1902,6 +2813,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -1978,6 +2902,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -1987,6 +2962,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -2060,6 +3048,57 @@
       "storage_index": 0,
       "txn": 31
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -2069,6 +3108,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 31
@@ -2118,6 +3170,57 @@
       "storage_index": 0,
       "txn": 159
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -2127,6 +3230,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 159
@@ -2229,6 +3345,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -2238,6 +3405,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -2312,6 +3492,57 @@
       "storage_index": 0,
       "txn": 159
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -2321,6 +3552,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 159
@@ -2370,6 +3614,57 @@
       "storage_index": 0,
       "txn": 31
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -2379,6 +3674,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 31
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 31
@@ -2480,6 +3788,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -2492,6 +3851,19 @@
      ],
      "storage_index": 0,
      "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
+     ],
+     "storage_index": 0,
+     "txn": 31
     }
    },
    "verified": false,
@@ -2564,6 +3936,47 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2571,6 +3984,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -2646,6 +4070,47 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2653,6 +4118,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -2728,6 +4204,38 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2735,6 +4243,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -2802,6 +4321,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2809,6 +4369,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -2859,6 +4430,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2866,6 +4478,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -2916,6 +4539,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2923,6 +4587,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -2973,6 +4648,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -2980,6 +4696,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3030,6 +4757,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3037,6 +4805,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3087,6 +4866,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3094,6 +4914,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3144,6 +4975,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3151,6 +5023,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3201,6 +5084,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3208,6 +5132,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3258,6 +5193,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3265,6 +5241,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3315,6 +5302,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3322,6 +5350,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3372,6 +5411,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3379,6 +5459,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3429,6 +5520,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3436,6 +5568,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3486,6 +5629,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3493,6 +5677,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3543,6 +5738,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3550,6 +5786,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3600,6 +5847,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3607,6 +5895,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3657,6 +5956,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3664,6 +6004,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3714,6 +6065,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3721,6 +6113,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3771,6 +6174,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3778,6 +6222,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3828,6 +6283,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3835,6 +6331,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3885,6 +6392,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3892,6 +6440,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3942,6 +6501,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -3949,6 +6549,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -3995,6 +6606,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -4056,6 +6708,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4063,6 +6756,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4113,6 +6817,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4120,6 +6865,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4166,6 +6922,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -4227,6 +7024,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4234,6 +7072,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4284,6 +7133,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4291,6 +7181,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4337,6 +7238,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -4398,6 +7340,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4454,6 +7437,54 @@
      ],
      "storage_index": null,
      "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
     },
     "set_effect:matrix:static": {
      "args": [
@@ -4514,6 +7545,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4521,6 +7593,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4567,6 +7650,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -4628,6 +7752,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4635,6 +7800,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4685,6 +7861,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4692,6 +7909,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4742,6 +7970,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4749,6 +8018,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4799,6 +8079,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4806,6 +8127,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4856,6 +8188,36 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4863,6 +8225,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4913,6 +8286,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4920,6 +8334,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -4970,6 +8395,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -4977,6 +8443,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -5027,6 +8504,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5034,6 +8552,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -5084,6 +8613,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5091,6 +8661,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -5137,6 +8718,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -5198,6 +8820,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5255,6 +8918,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5262,6 +8966,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -5312,6 +9027,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5319,6 +9075,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -5365,6 +9132,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -5426,6 +9234,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5483,6 +9332,47 @@
      "storage_index": null,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -5490,6 +9380,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -5536,6 +9437,47 @@
      "fn": "razer_chroma_standard_get_firmware_version",
      "steps": [
       "razer_chroma_standard_get_firmware_version"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_reactive"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
      ],
      "storage_index": null,
      "txn": 255
@@ -5886,6 +9828,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -5895,6 +9888,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -5970,6 +9976,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -5979,6 +10036,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -6050,6 +10120,43 @@
      "fn": "razer_chroma_extended_matrix_brightness",
      "steps": [
       "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
      ],
      "storage_index": 0,
      "txn": 63
@@ -6138,6 +10245,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -6147,6 +10305,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -6222,6 +10393,35 @@
      "storage_index": 0,
      "txn": 255
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_breathing_single"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:none": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_none",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_none"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [],
+     "fn": "razer_chroma_standard_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_spectrum"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
     "set_effect:matrix:static": {
      "args": [
       "*"
@@ -6229,6 +10429,17 @@
      "fn": "razer_chroma_standard_matrix_effect_static",
      "steps": [
       "razer_chroma_standard_matrix_effect_static"
+     ],
+     "storage_index": null,
+     "txn": 255
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*"
+     ],
+     "fn": "razer_chroma_standard_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_standard_matrix_effect_wave"
      ],
      "storage_index": null,
      "txn": 255
@@ -6472,6 +10683,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -6481,6 +10743,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -6554,6 +10829,57 @@
       "storage_index": 0,
       "txn": 159
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -6563,6 +10889,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 159
@@ -6612,6 +10951,57 @@
       "storage_index": 0,
       "txn": 63
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -6621,6 +11011,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 63
@@ -6720,6 +11123,57 @@
       "storage_index": 0,
       "txn": 159
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -6729,6 +11183,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 159
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 159
@@ -6778,6 +11245,57 @@
       "storage_index": 0,
       "txn": 63
      },
+     "set_effect:matrix:breath": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_breathing_single"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:none": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_none",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_none"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:reactive": {
+      "args": [
+       1,
+       5,
+       "*",
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_reactive",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_reactive"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:spectrum": {
+      "args": [
+       1,
+       5
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_spectrum",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_spectrum"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
      "set_effect:matrix:static": {
       "args": [
        1,
@@ -6787,6 +11305,19 @@
       "fn": "razer_chroma_extended_matrix_effect_static",
       "steps": [
        "razer_chroma_extended_matrix_effect_static"
+      ],
+      "storage_index": 0,
+      "txn": 63
+     },
+     "set_effect:matrix:wave": {
+      "args": [
+       1,
+       5,
+       "*"
+      ],
+      "fn": "razer_chroma_extended_matrix_effect_wave",
+      "steps": [
+       "razer_chroma_extended_matrix_effect_wave"
       ],
       "storage_index": 0,
       "txn": 63
@@ -7196,6 +11727,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7205,6 +11787,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -7280,6 +11875,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7289,6 +11935,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -7364,6 +12023,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7373,6 +12083,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -7448,6 +12171,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7457,6 +12231,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -7532,6 +12319,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7541,6 +12379,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -7616,6 +12467,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7625,6 +12527,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -7701,6 +12616,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7710,6 +12676,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -7785,6 +12764,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7794,6 +12824,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -7870,6 +12913,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7879,6 +12973,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -7954,6 +13061,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -7963,6 +13121,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -8038,6 +13209,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      "*",
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      "*",
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      "*",
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      "*",
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       "*",
@@ -8047,6 +13269,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      "*",
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -8122,6 +13357,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -8131,6 +13417,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -8194,6 +13493,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -8203,6 +13553,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -8298,6 +13661,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -8307,6 +13721,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -9131,6 +14558,45 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -9140,6 +14606,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -9215,6 +14694,57 @@
      "storage_index": 0,
      "txn": 63
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -9224,6 +14754,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 63
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 63
@@ -9299,6 +14842,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -9308,6 +14902,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -9384,6 +14991,43 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -9393,6 +15037,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -9468,6 +15125,57 @@
      "storage_index": 0,
      "txn": 31
     },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:reactive": {
+     "args": [
+      1,
+      5,
+      "*",
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_reactive",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_reactive"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
     "set_effect:matrix:static": {
      "args": [
       1,
@@ -9477,6 +15185,19 @@
      "fn": "razer_chroma_extended_matrix_effect_static",
      "steps": [
       "razer_chroma_extended_matrix_effect_static"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:wave": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_wave",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_wave"
      ],
      "storage_index": 0,
      "txn": 31
@@ -9549,6 +15270,43 @@
      "fn": "razer_chroma_extended_matrix_brightness",
      "steps": [
       "razer_chroma_extended_matrix_brightness"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:breath": {
+     "args": [
+      1,
+      5,
+      "*"
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_breathing_single",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_breathing_single"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:none": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_none",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_none"
+     ],
+     "storage_index": 0,
+     "txn": 31
+    },
+    "set_effect:matrix:spectrum": {
+     "args": [
+      1,
+      5
+     ],
+     "fn": "razer_chroma_extended_matrix_effect_spectrum",
+     "steps": [
+      "razer_chroma_extended_matrix_effect_spectrum"
      ],
      "storage_index": 0,
      "txn": 31

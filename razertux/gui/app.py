@@ -91,6 +91,16 @@ def main(argv: list[str] | None = None) -> int:
         tray.set_battery_icon_checked(on)
 
     tray.batteryIconRequested.connect(set_battery_icon)
+    tray.set_lights_off_checked(store.load_settings().lights_off_locked)
+
+    def set_lights_off(on: bool) -> None:
+        s = store.load_settings()
+        s.lights_off_locked = on
+        store.save_settings(s)
+        tray.set_lights_off_checked(on)
+        client.reload()
+
+    tray.lightsOffRequested.connect(set_lights_off)
     updates = UpdateChecker(store)
     tray.set_update_check_checked(updates.enabled)
     update_dialog: list[UpdateDialog] = []  # the open one, kept alive

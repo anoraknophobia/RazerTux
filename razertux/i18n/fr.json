@@ -41,7 +41,15 @@
     "Modifiers:": "Modificateurs :",
     "Special keys": "Touches spéciales",
     "Mouse wheel": "Molette de la souris",
-    "Direction:": "Direction :"
+    "Direction:": "Direction :",
+    "Type text": "Saisir un texte",
+    "Run a command": "Exécuter une commande",
+    "Text:": "Texte :",
+    "Command:": "Commande :",
+    "Runs like a line in a terminal, with your user's rights.": "S'exécute comme une ligne dans un terminal, avec les droits de votre utilisateur.",
+    "At most %1 characters.": "%1 caractères au maximum.",
+    "Your keyboard layout cannot type these characters, they are left out: %1": "Votre disposition de clavier ne peut pas saisir ces caractères, ils sont omis : %1",
+    "The text is saved unencrypted: no passwords.": "Le texte est enregistré sans chiffrement : pas de mots de passe."
   },
   "ButtonsTab": {
     "Assignment unverified – if a button is wrong: learn the button": "Attribution non vérifiée : si un bouton ne correspond pas, apprenez le bouton",
@@ -203,7 +211,9 @@
     "From mouse": "De la souris",
     "The mouse could not be read:": "La souris n’a pas pu être lue :",
     "RazerTux has no action for what these buttons do. The mouse goes on doing it: %1": "RazerTux n’a pas d’action pour ce que font ces boutons. La souris continue de le faire : %1",
-    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux ne peut pas distinguer ces boutons des autres, ils ne peuvent donc pas être réaffectés ici : %1"
+    "RazerTux cannot tell these buttons apart from others, so they cannot be reassigned here: %1": "RazerTux ne peut pas distinguer ces boutons des autres, ils ne peuvent donc pas être réaffectés ici : %1",
+    "Commands in the profile": "Commandes dans le profil",
+    "Buttons of this profile run commands on your computer. Keep them only if you trust where the profile comes from. With No, these buttons do nothing.": "Des boutons de ce profil exécutent des commandes sur votre ordinateur. Ne les gardez que si vous faites confiance à l'origine du profil. Avec Non, ces boutons ne font rien."
   },
   "PerformanceTab": {
     "%1 – %2, steps of %3": "%1 – %2, par pas de %3",
@@ -299,7 +309,8 @@
     "Record device…": "Enregistrer un appareil…",
     "Battery icon": "Icône de batterie",
     "Check for updates": "Rechercher des mises à jour",
-    "Update available: %1": "Mise à jour disponible : %1"
+    "Update available: %1": "Mise à jour disponible : %1",
+    "Mouse lighting off while the screen is locked": "Éclairage de la souris éteint quand l'écran est verrouillé"
   },
   "app": {
     "Configuration for the Razer Naga V2 Pro": "Configuration de la Razer Naga V2 Pro",
@@ -409,7 +420,9 @@
     "Learned button %1": "Bouton appris %1",
     "Scroll wheel stage up": "Niveau de molette suivant",
     "Scroll wheel stage down": "Niveau de molette précédent",
-    "Scroll wheel stage cycle": "Faire défiler les niveaux de molette"
+    "Scroll wheel stage cycle": "Faire défiler les niveaux de molette",
+    "Text: %1": "Texte : %1",
+    "Command: %1": "Commande : %1"
   },
   "store": {
     "Profile {profile} not readable: {error}": "Profil {profile} illisible : {error}",
@@ -612,12 +625,12 @@
     "60 %": "60 %",
     "75 %": "75 %",
     "Keyboard (untested)": "Clavier (non testé)",
-    "RazerTux can set one color and the brightness of this keyboard; it has not been tested with keyboards yet and never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux peut régler une couleur et la luminosité de ce clavier ; il n’a pas encore été testé avec des claviers et ne lit jamais ce que vous tapez. L’image montre un clavier typique de cette taille, pas le modèle exact. Enregistrer le clavier aide à mieux le prendre en charge : l’enregistreur collecte ses touches et les données de l’appareil et ouvre un rapport prérempli sur GitHub.",
     "Record this keyboard …": "Enregistrer ce clavier …",
     "USB ID %1 · probably %2": "ID USB %1 · probablement %2",
     "full size": "pleine taille",
     "tenkeyless": "sans pavé numérique (TKL)",
-    "Lighting": "Éclairage"
+    "Lighting": "Éclairage",
+    "RazerTux can set a lighting effect and the brightness of this keyboard; most models have not been tested yet, and it never reads what you type. The picture shows a typical keyboard of this size, not the exact model. Recording the keyboard helps to support it better: the recorder collects its keys and device data and opens a prefilled report on GitHub.": "RazerTux peut régler un effet d’éclairage et la luminosité de ce clavier ; la plupart des modèles n’ont pas encore été testés, et il ne lit jamais ce que vous tapez. L’image montre un clavier typique de cette taille, pas le modèle exact. Enregistrer le clavier aide à mieux le prendre en charge : l’enregistreur collecte ses touches et les données de l’appareil et ouvre un rapport prérempli sur GitHub."
   },
   "KeyboardLighting": {
     "Brightness": "Luminosité",
@@ -629,7 +642,14 @@
     "No access to the lighting interface of this keyboard. Update RazerTux (the update brings the access rule), then unplug the keyboard and plug it in again.": "Pas d’accès à l’interface d’éclairage de ce clavier. Mettez RazerTux à jour (la mise à jour apporte la règle d’accès), puis débranchez et rebranchez le clavier.",
     "RazerTux knows no lighting commands for this keyboard.": "RazerTux ne connaît aucune commande d’éclairage pour ce clavier.",
     "The RazerTux service is not running.": "Le service RazerTux ne fonctionne pas.",
-    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "L’interface d’éclairage de ce clavier est introuvable. Débranchez et rebranchez le clavier."
+    "The lighting interface of this keyboard was not found. Unplug the keyboard and plug it in again.": "L’interface d’éclairage de ce clavier est introuvable. Débranchez et rebranchez le clavier.",
+    "Static": "Statique",
+    "Breathing": "Respiration",
+    "Spectrum Cycling": "Cycle spectral",
+    "Wave": "Vague",
+    "Reactive": "Réactif",
+    "Off": "Désactivé",
+    "Effect": "Effet"
   },
   "BatteryIcon": {
     "charging": "en charge"

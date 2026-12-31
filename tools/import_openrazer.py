@@ -644,6 +644,13 @@ OTHER_COMMANDS = (
     ("set_effect:matrix:static", "razer_attr_write_matrix_effect_static", "matrix_effect_static"),
     ("set_brightness:matrix", "razer_attr_write_matrix_brightness", "matrix_brightness"),
 )
+# keyboard effects besides static; breathing has builders for 1, 2 and random colours in one
+# handler: only the one-colour builder is looked at
+KEYBOARD_EFFECTS = tuple(
+    (f"set_effect:matrix:{effect}", f"razer_attr_write_matrix_effect_{effect}", f"matrix_effect_{effect}")
+    for effect in ("none", "spectrum", "wave", "reactive", "breath"))
+BREATH_BUILDERS = {"razer_chroma_extended_matrix_effect_breathing_single",
+                   "razer_chroma_standard_matrix_effect_breathing_single"}
 OTHER_FEATURES = {**FILE_FEATURES, "matrix_brightness": "brightness", "matrix_effect_static": "static_effect"}
 
 
@@ -691,11 +698,13 @@ def build_other_db(clone: Path, stderr=sys.stderr) -> dict:
             pid_feats = {p: {OTHER_FEATURES[f] for f in pid_files[p] if f in OTHER_FEATURES} for p in pids}
             per_pid: dict[int, dict[str, Command]] = {p: {} for p in pids}
             if dname in PROBES:
-                for key, func, fname in OTHER_COMMANDS:
+                effects = KEYBOARD_EFFECTS if ci.kind == "keyboard" and dname == "razerkbd_driver" else ()
+                for key, func, fname in (*OTHER_COMMANDS, *effects):
+                    known = BREATH_BUILDERS if key.endswith(":breath") else builders
                     for variant in (True, False):  # is_blade_laptop() branch taken
                         if (dname, func, variant) not in cmds:
                             vsrc = resolve_blade(src, variant) if dname == "razerkbd_driver" else src
-                            cmds[(dname, func, variant)] = parse_switch(vsrc, func, header, builders, consts=consts)
+                            cmds[(dname, func, variant)] = parse_switch(vsrc, func, header, known, consts=consts)
                     for p in pids:
                         if fname not in pid_files[p] or (key == "get_serial" and p in blades):
                             continue

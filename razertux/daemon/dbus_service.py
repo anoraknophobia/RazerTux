@@ -307,12 +307,15 @@ class Daemon1Service(ServiceInterface):
             raise DBusError(_ERR + "KeyboardLight", str(e)) from None
         return {"access": Variant("s", st["access"]), "colour": Variant("b", st["colour"]),
                 "brightness": Variant("b", st["brightness"]), "level": Variant("i", st["level"]),
-                "rgb": Variant("ai", list(st["rgb"])), "reason": Variant("s", st["reason"])}
+                "rgb": Variant("ai", list(st["rgb"])), "reason": Variant("s", st["reason"]),
+                "effects": Variant("as", list(st["effects"])), "effect": Variant("s", st["effect"])}
 
-    async def set_keyboard_light(self, pid: int, rgb: list[int], level: int) -> None:
+    async def set_keyboard_light(self, pid: int, rgb: list[int], level: int,
+                                 effect: str | None = None) -> None:
         """Empty ``rgb`` keeps the colour, ``level`` -1 keeps the brightness."""
         try:
-            await self.keyboard_lights.set(pid, list(rgb) or None, None if level == -1 else level)
+            await self.keyboard_lights.set(pid, list(rgb) or None, None if level == -1 else level,
+                                           effect)
         except ValueError as e:
             raise DBusError(_ERR + "InvalidArgs", str(e)) from None
         except KeyboardLightError as e:
@@ -383,6 +386,10 @@ class Daemon1Service(ServiceInterface):
     @method()
     async def SetKeyboardLight(self, pid: 'i', rgb: 'ai', level: 'i'):
         await self.set_keyboard_light(pid, rgb, level)
+
+    @method()
+    async def SetKeyboardEffect(self, pid: 'i', effect: 's', rgb: 'ai'):
+        await self.set_keyboard_light(pid, rgb, -1, effect)
 
     @method()
     async def PauseDevice(self, model: 's'):

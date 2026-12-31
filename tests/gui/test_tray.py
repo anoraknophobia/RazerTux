@@ -27,7 +27,8 @@ def test_menu_when_up(tray):
     assert texts[-3:] == ["Open window", "Restore original state", "Quit"]
     radios = {a.text(): a.isChecked() for a in tr.menu.actions()
               if a.isCheckable() and a.text() not in ("Use system colors", "On-screen display",
-                                                               "Battery icon", "Check for updates")}
+                                                               "Battery icon", "Mouse lighting off while the screen is locked",
+                                                               "Check for updates")}
     assert radios == {"Standard": False, "Zwei": True}
 
 
@@ -312,3 +313,16 @@ def test_update_entry_and_switch(tray):
     assert switched == [False]
     tr.set_update_check_checked(False)
     assert not next(a for a in tr.menu.actions() if a.text() == "Check for updates").isChecked()
+
+
+def test_lights_off_toggle_in_menu(tray):
+    tr, _ = tray
+    seen = []
+    tr.lightsOffRequested.connect(seen.append)
+    def entry():
+        return next(a for a in tr.menu.actions() if a.text() == "Mouse lighting off while the screen is locked")
+    assert entry().isCheckable() and not entry().isChecked()
+    entry().trigger()
+    assert seen == [True]
+    tr.set_lights_off_checked(True)
+    assert entry().isChecked()

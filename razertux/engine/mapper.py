@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from collections.abc import Awaitable, Callable, Mapping
 
 from evdev import ecodes as E
@@ -10,6 +11,7 @@ from evdev import ecodes as E
 from razertux.config.model import (
     Action,
     ComboAction,
+    CommandAction,
     DefaultAction,
     DisabledAction,
     DpiStageAction,
@@ -20,11 +22,13 @@ from razertux.config.model import (
     MacroMode,
     Profile,
     ScrollStageAction,
+    TextAction,
     TOP_BUTTON_DEFAULTS,
     WheelAction,
 )
 from razertux.engine.macro import MacroPlayer
 from razertux.engine.output import Output, scroll
+from razertux.engine.typing_steps import text_steps
 from razertux.hw.buttons import ButtonId
 
 logger = logging.getLogger(__name__)
@@ -48,6 +52,9 @@ DEFAULT_OUTPUT: dict[ButtonId, int | tuple[int, int, int]] = {
 _WHEEL = {ButtonId.WHEEL_UP, ButtonId.WHEEL_DOWN, ButtonId.WHEEL_LEFT, ButtonId.WHEEL_RIGHT}
 # A held tilt scrolls one notch every 20 ms, like the Naga firmware in normal mode.
 TILT_REPEAT = 0.02
+# A wheel that runs a command starts it at most this often (seconds): a free-spinning wheel
+# would start hundreds.
+WHEEL_COMMAND_GAP = 0.2
 # Naga V2 Pro only: what its top buttons do when left at DefaultAction (front = next
 # scroll wheel stage, back = next DPI stage). Other mice pass default_actions={}.
 NAGA_DEFAULT_ACTIONS: Mapping[ButtonId, Action] = TOP_BUTTON_DEFAULTS
@@ -58,7 +65,9 @@ class Mapper:
                  on_dpi_stage: Callable[[str], None] = lambda d: None,
                  on_scroll_stage: Callable[[str], None] = lambda d: None,
                  sleep: Callable[[float], Awaitable[None]] = asyncio.sleep, *,
-                 default_actions: Mapping[ButtonId, Action] = NAGA_DEFAULT_ACTIONS) -> None:
+                 default_actions: Mapping[ButtonId, Action] = NAGA_DEFAULT_ACTIONS,
+                 on_command: Callable[[str], object] = lambda c: None,
+                 clock: Callable[[], float] = time.monotonic) -> None:
         """default_actions: what buttons left at DefaultAction do instead of their key
         (the Naga's top buttons: scroll wheel stage / DPI stage)."""
         self._profile = profile
@@ -68,6 +77,9 @@ class Mapper:
         self._out = out
         self._on_dpi = on_dpi_stage
         self._on_scroll = on_scroll_stage
+        self._on_command = on_command
+        self._clock = clock
+        self._wheel_command_at: dict[ButtonId, float] = {}  # last start per wheel direction
         self._player = MacroPlayer(out, sleep)
         self._active: dict[ButtonId, Action] = {}  # action chosen at press time
         self._held: list[int] = []                 # output codes currently down, press order
@@ -187,6 +199,10 @@ class Mapper:
             self._start_macro(button, action, action.mode)
         elif isinstance(action, WheelAction):
             scroll(self._out, action.direction)
+        elif isinstance(action, TextAction):
+            self._type(button, action)
+        elif isinstance(action, CommandAction):
+            self._on_command(action.command)
         else:
             self._key_batch(self._codes(button, action), 1)
 
@@ -232,6 +248,15 @@ class Mapper:
         if isinstance(action, WheelAction):
             scroll(self._out, action.direction, notches)
             return
+        if isinstance(action, TextAction):
+            self._type(button, action)
+            return
+        if isinstance(action, CommandAction):
+            now = self._clock()
+            if now - self._wheel_command_at.get(button, float("-inf")) >= WHEEL_COMMAND_GAP:
+                self._wheel_command_at[button] = now
+                self._on_command(action.command)
+            return
         for _ in range(notches):
             if isinstance(action, (KeyAction, ComboAction)):
                 codes = self._codes(button, action)
@@ -248,6 +273,14 @@ class Mapper:
             elif isinstance(action, MacroAction):
                 self._start_macro(button, action,
                                   "toggle" if action.mode == "toggle" else "once")
+
+    def _type(self, button: ButtonId, action: TextAction) -> None:
+        """Type the text once; pressing again while it is typed does nothing."""
+        steps, missing = text_steps(action.text)
+        if missing:
+            logger.warning("Text of %s: %d characters are not on the keyboard layout",
+                           button, len(missing))
+        self._player.start(Macro("", "text", steps), "once", 1, button)
 
     def _start_macro(self, button: ButtonId, action: MacroAction, mode: MacroMode) -> None:
         macro = self._macros.get(action.macro_id)

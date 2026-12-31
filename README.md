@@ -104,14 +104,14 @@ After updating some other way, restart the service:
 | Razer Naga X | confirmed by a user: reading side buttons, DPI and polling rate |
 | 85 other Razer mice (OpenRazer database) | experimental: untested, no guarantee |
 | Razer Huntsman (keyboard) | confirmed by a user: color and brightness |
-| 106 other Razer keyboards (OpenRazer database) | experimental: color, brightness (most models) |
+| 106 other Razer keyboards (OpenRazer database) | experimental: effects, brightness (most models) |
 | Other Razer devices (headsets, mats, docks …) | recognised by the recorder only |
 
-On experimental mice RazerTux first only reads and backs up the device state before
-anything is written; which settings are available depends on the model. Keyboards appear
-with a picture of their size, a color and a brightness slider. Keyboard lighting goes through
-OpenRazer when it runs, otherwise through the keyboard's mouse interface only; RazerTux never
-reads what you type. The keyboard keeps the setting itself.
+On experimental mice RazerTux first only reads and backs up the device state before anything is
+written; which settings are available depends on the model. Keyboards appear with a picture of
+their size, a lighting effect and a brightness slider. Keyboard lighting goes through OpenRazer
+when it runs, otherwise through the keyboard's mouse interface only; RazerTux never reads what
+you type. The keyboard keeps the setting itself.
 
 ## Your mouse or keyboard is missing?
 
@@ -151,6 +151,7 @@ for the device database.
 ## Features
 
 - **Buttons:** assignments, key combinations, macros, Hypershift, several profiles per model.
+  A button can also type a text or run a command (`firefox`, a script …).
   The Naga's top buttons are freely assignable (default: scroll stage and DPI stage).
 - **Learn button:** teach RazerTux a button it does not recognise by pressing it.
 - **Performance:** DPI, DPI stages and polling rate.
@@ -158,7 +159,10 @@ for the device database.
   the Custom stage.
 - **Scroll wheel** (Naga V3 Pro): notched, free-spinning or precision, acceleration and Smart
   Reel, per profile; the stage button switches between the three modes.
-- **Lighting** for logo and thumb pad; idle time.
+- **Lighting** for logo and thumb pad; idle time. Tray menu → *Mouse lighting off while the
+  screen is locked* (KDE, GNOME, Cinnamon, MATE, Xfce).
+- **Keyboard lighting** (experimental): static, breathing, spectrum, wave, reactive or off, and
+  the brightness.
 - **Battery icon** in the tray with the level (tooltip names the device), on-screen warnings
   at 20, 15, 10 and 5 %.
 - **Several mice at once**, each with its own profiles.
@@ -201,6 +205,8 @@ RazerTux needs no kernel module and does not need
 ## Known limits
 
 - Bluetooth: normal input only, no configuration. Use the wireless dongle or USB.
+- Typed text uses the first keyboard layout of your desktop; characters it does not have are
+  left out (the dialog names them).
 - Scroll wheel: only the "Custom" stage can be changed; stages 1–5 are fixed in the mouse.
 - `kill -9` on the service skips the cleanup; until systemd restarts it, the Naga's top
   buttons do not react (replugging the mouse helps).

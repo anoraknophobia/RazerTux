@@ -79,13 +79,27 @@ class WheelAction:
     direction: WheelDirection
 
 
+@dataclass(frozen=True)
+class TextAction:
+    """Type a text (on the desktop's keyboard layout)."""
+    text: str
+
+
+@dataclass(frozen=True)
+class CommandAction:
+    """Run a shell command as the logged-in user."""
+    command: str
+
+
 Action = (DefaultAction | DisabledAction | KeyAction | ComboAction
-          | MacroAction | HypershiftAction | DpiStageAction | ScrollStageAction | WheelAction)
+          | MacroAction | HypershiftAction | DpiStageAction | ScrollStageAction | WheelAction
+          | TextAction | CommandAction)
 
 _ACTION_TYPES: dict[str, type] = {
     "default": DefaultAction, "disabled": DisabledAction, "key": KeyAction,
     "combo": ComboAction, "macro": MacroAction, "hypershift": HypershiftAction,
     "dpi_stage": DpiStageAction, "scroll_stage": ScrollStageAction, "wheel": WheelAction,
+    "text": TextAction, "command": CommandAction,
 }
 _ACTION_NAMES = {cls: name for name, cls in _ACTION_TYPES.items()}
 
@@ -100,7 +114,11 @@ def action_from_dict(d: dict[str, Any]) -> Action:
     cls = _ACTION_TYPES.get(d.get("type"))  # type: ignore[arg-type]
     if cls is None:
         raise ValueError(f"Unknown action type: {d.get('type')!r}")
-    return cls(**{k: v for k, v in d.items() if k != "type"})
+    action = cls(**{k: v for k, v in d.items() if k != "type"})
+    if isinstance(action, (TextAction, CommandAction)) and not all(
+            isinstance(v, str) for v in vars(action).values()):
+        raise ValueError(f"Invalid {d['type']} action")
+    return action
 
 
 # --- macros --------------------------------------------------------------
@@ -215,6 +233,18 @@ class Profile:
             d["scroll"] = dict(self.scroll)
         return d
 
+    def commands(self) -> list[str]:
+        """Shell commands the buttons run, each once."""
+        return list(dict.fromkeys(a.command for layer in (self.standard, self.hypershift)
+                                  for a in layer.values() if isinstance(a, CommandAction)))
+
+    def drop_commands(self) -> None:
+        """Buttons that run a command do nothing instead."""
+        for layer in (self.standard, self.hypershift):
+            for button, action in layer.items():
+                if isinstance(action, CommandAction):
+                    layer[button] = DisabledAction()
+
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Profile:
         p = cls._from_dict(d)
@@ -283,6 +313,7 @@ class Settings:
     idle_time: int | None
     low_battery_threshold: int | None
     scroll_stage_names: dict[int, str]
+    lights_off_locked: bool  # mouse lighting off while the screen is locked
     language: str  # "system" | "de" | "en" | "es" | "fr" | "ru" (GUI restart needed)
     dpi_limit: int  # GUI slider maximum, one of DPI_LIMIT_CHOICES
     last_model: str  # device model the window showed last ("" = none yet)
@@ -298,7 +329,8 @@ class Settings:
                  active_profiles: dict[str, str] | None = None, last_model: str = "",
                  osd: bool = True, custom_scroll: dict[str, int] | None = None,
                  device_access: str = "razertux", battery_icon: bool = True,
-                 update_check: bool = True, update_notified: str = ""):
+                 update_check: bool = True, update_notified: str = "",
+                 lights_off_locked: bool = False):
         self.active_profiles = dict(active_profiles or {})
         if active_profile is not None:
             self.active_profiles[NAGA_MODEL] = active_profile
@@ -306,6 +338,7 @@ class Settings:
         self.battery_icon = bool(battery_icon)
         self.update_check = bool(update_check)
         self.update_notified = str(update_notified)
+        self.lights_off_locked = bool(lights_off_locked)
         self.theme = theme
         self.idle_time = idle_time
         self.low_battery_threshold = low_battery_threshold
@@ -336,6 +369,7 @@ class Settings:
                 "battery_icon": self.battery_icon,
                 "update_check": self.update_check,
                 "update_notified": self.update_notified,
+                "lights_off_locked": self.lights_off_locked,
                 "theme": self.theme,
                 "idle_time": self.idle_time,
                 "low_battery_threshold": self.low_battery_threshold,
@@ -373,7 +407,8 @@ class Settings:
                    device_access=str(d.get("device_access", "razertux")),
                    battery_icon=bool(d.get("battery_icon", True)),
                    update_check=bool(d.get("update_check", True)),
-                   update_notified=str(d.get("update_notified", "")))
+                   update_notified=str(d.get("update_notified", "")),
+                   lights_off_locked=bool(d.get("lights_off_locked", False)))
 
 
 @dataclass

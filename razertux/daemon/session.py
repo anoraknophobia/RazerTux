@@ -50,6 +50,7 @@ from razertux.razer.transport import (
 )
 
 from .battery import BatteryMonitor, WarnState
+from .commands import run_command
 from .devices import HidrawReader, InputRouter
 from .temporary_keys import TemporaryKeys
 
@@ -241,7 +242,8 @@ class DeviceSession:
                  on_learned: Callable[[InputSignal], None] | None = None,
                  notify: Callable[[str, str], None] | None = None,
                  warn_openrazer: Callable[[], None] | None = None,
-                 openrazer: OpenRazerClient | None = None) -> None:
+                 openrazer: OpenRazerClient | None = None,
+                 on_command: Callable[[str], object] = run_command) -> None:
         self.info = info
         self.model = info.model
         self.store = store
@@ -267,7 +269,7 @@ class DeviceSession:
         self.validation: list[str] = []  # problems of the active profile (macros, ...)
         self.mapper = Mapper(store.default_profile(), {}, out, on_dpi_stage=self._on_dpi_stage,
                              on_scroll_stage=self._on_scroll_stage,
-                             default_actions=self._default_actions())
+                             default_actions=self._default_actions(), on_command=on_command)
         self.router = InputRouter(self.mapper, out, grab=needs_grab(None, self.device_settings, info))
         self._temporary = TemporaryKeys()  # side buttons that are off in the mouse
         self._temporary_check: asyncio.Task | None = None
@@ -299,6 +301,10 @@ class DeviceSession:
         self._mode: int | None = None  # device mode we last set (None: unknown)
         self._state_path = store.root / "state.json" if self._is_naga_model else None
         self._scroll_stage = load_scroll_stage(self._state_path) if self._state_path else -1
+        self._locked = False  # the screen is locked (see set_locked)
+        # zones switched off for the locked screen -> their brightness before (None: only the
+        # profile's is known); an entry stays until it has been restored
+        self._dark: dict[str, int | None] = {}
         self._absent_zones: set[str] = set()  # LEDs the mouse reported no brightness for
         # DPI stepping state, in memory only (reset on connect / profile switch)
         self._stages: list[tuple[int, int]] = []
@@ -385,6 +391,9 @@ class DeviceSession:
         self._stop_reprobe()
         await self.settle()
         self._paused = False
+        if self._dark:
+            self.set_locked(False)
+            await self.settle()  # OpenRazer writes are queued
         self._write_back()
         await self._disconnect(reset_mode=True)
         await self.router.close()
@@ -670,6 +679,56 @@ class DeviceSession:
     def _apply_profile(self, profile: Profile) -> None:
         if self._writes_allowed():
             self._apply(profile)
+            self._sync_dark()
+
+    # -- lighting off while the screen is locked ---------------------------------------
+
+    def set_locked(self, locked: bool) -> None:
+        """The desktop locked or unlocked the screen (Settings.lights_off_locked)."""
+        if locked == self._locked:
+            return
+        self._locked = locked
+        if self._mouse is not None and (self._dark or self._wants_dark()) and self._writes_allowed():
+            self._sync_dark()
+
+    def _wants_dark(self) -> bool:
+        return self._locked and self._settings().lights_off_locked
+
+    def _sync_dark(self) -> None:
+        """Brightness 0 while locked, else back to what it was. Runs after every applied
+        profile too: that has just switched the lighting on again (mouse woke up, profile
+        changed) or belongs to a mouse that could not be reached before."""
+        if self._wants_dark():
+            self._darken()
+        elif self._dark:
+            self._relight()
+
+    def _darken(self) -> None:
+        mouse, target = self._mouse, self._target()
+        lit = self.profile.lighting if self.profile is not None else {}
+        readable = mouse.brightness_zones()
+        for zone in dict.fromkeys([*lit, *readable]):
+            if zone in self._absent_zones or not target.supports(f"set_brightness:{zone}"):
+                continue
+            if self._dark.get(zone) is None:
+                level = _safe(lambda z=zone: mouse.brightness(z), None) if zone in readable else None
+                if level is None and zone not in lit:
+                    continue  # could not be switched on again
+                self._dark[zone] = level
+            _guarded(f"Brightness {zone}", target.set_brightness, zone, 0)
+
+    def _relight(self) -> None:
+        target = self._target()
+        lit = self.profile.lighting if self.profile is not None else {}
+        for zone, before in list(self._dark.items()):
+            level = lit[zone].brightness if zone in lit else before
+            if level is not None:
+                try:
+                    target.set_brightness(zone, level)
+                except Exception as e:  # asleep: again with the next applied profile
+                    logger.warning("Brightness %s not restored: %s", zone, e)
+                    continue
+            del self._dark[zone]
 
     def _apply_to_mouse(self, profile: Profile) -> None:
         naga = self._naga

@@ -51,7 +51,8 @@ async def test_direct_state_reads_brightness_from_the_mouse_interface(tmp_path):
     lights, log, opened = _lights(tmp_path)
     st = await lights.get(HUNTSMAN)
     assert st == {"access": "direct", "colour": True, "brightness": True, "level": 100,
-                  "rgb": [], "reason": ""}
+                  "rgb": [], "reason": "", "effect": "",
+                  "effects": ["none", "static", "spectrum", "wave", "breath", "reactive"]}
     assert opened == ["/dev/hidraw9"] and log[-1] == "closed"
 
 
@@ -62,7 +63,8 @@ async def test_direct_set_writes_varstore_and_remembers(tmp_path):
     assert (colour.cmd_class, colour.cmd_id) == (0x0F, 0x02) and colour.args[0] == VARSTORE
     assert bytes([255, 0, 10]) in colour.args
     assert (level.cmd_class, level.cmd_id) == (0x0F, 0x04) and level.args[:3] == bytes([VARSTORE, 5, 128])
-    assert json.loads((tmp_path / "keyboard_lights.json").read_text()) == {"0227": {"rgb": [255, 0, 10], "level": 50}}
+    assert json.loads((tmp_path / "keyboard_lights.json").read_text()) == {
+        "0227": {"rgb": [255, 0, 10], "effect": "static", "level": 50}}
     assert (await lights.get(HUNTSMAN))["rgb"] == [255, 0, 10]
 
 
@@ -71,7 +73,8 @@ async def test_set_only_brightness_keeps_colour(tmp_path):
     await lights.set(HUNTSMAN, [1, 2, 3], None)
     await lights.set(HUNTSMAN, None, 0)
     assert [r.cmd_id for r in log if r != "closed"] == [0x02, 0x04]
-    assert json.loads((tmp_path / "keyboard_lights.json").read_text())["0227"] == {"rgb": [1, 2, 3], "level": 0}
+    assert json.loads((tmp_path / "keyboard_lights.json").read_text())["0227"] == {
+        "rgb": [1, 2, 3], "effect": "static", "level": 0}
 
 
 async def test_no_node_or_no_access_is_reported(tmp_path):
@@ -137,3 +140,52 @@ async def test_openrazer_mouse_is_not_a_keyboard(tmp_path):
     with pytest.raises(KeyboardLightError):
         await lights.set(0x00A7, [1, 2, 3], None)
     assert bus.writes() == []
+
+
+async def test_direct_effect_is_sent_and_remembered(tmp_path):
+    lights, log, _ = _lights(tmp_path)
+    await lights.set(HUNTSMAN, [4, 5, 6], None, "breath")
+    await lights.set(HUNTSMAN, None, None, "spectrum")
+    breath, spectrum = [r for r in log if r != "closed"]
+    assert (breath.cmd_class, breath.cmd_id, breath.args[0]) == (0x0F, 0x02, VARSTORE)
+    assert bytes([4, 5, 6]) in breath.args and bytes([4, 5, 6]) not in spectrum.args
+    st = await lights.get(HUNTSMAN)
+    assert st["effect"] == "spectrum" and st["rgb"] == [4, 5, 6]  # colour kept for the next effect
+
+
+async def test_bad_effects_send_nothing(tmp_path):
+    lights, log, _ = _lights(tmp_path)
+    for rgb, effect in ((None, "fire"), (None, "breath"), ([1, 2, 3], "")):
+        with pytest.raises(ValueError):
+            await lights.set(HUNTSMAN, rgb, None, effect)
+    assert log == []
+
+
+async def test_openrazer_effects(tmp_path):
+    methods = {**KBD_METHODS, "razer.device.lighting.chroma": {
+        "setNone", "setStatic", "setSpectrum", "setWave", "setReactive"}}
+    bus = FakeOpenRazerBus({"KBD1": FakeOrDev(HUNTSMAN, methods, {"getBrightness": 40.0})})
+    lights, log, _ = _lights(tmp_path, openrazer=OpenRazerClient(bus), up=True)
+    assert (await lights.get(HUNTSMAN))["effects"] == ["none", "static", "spectrum", "wave", "reactive"]
+    await lights.set(HUNTSMAN, None, None, "wave")
+    await lights.set(HUNTSMAN, [1, 2, 3], None, "reactive")
+    chroma = "razer.device.lighting.chroma"
+    assert bus.writes() == [(chroma, "setWave", (1,)), (chroma, "setReactive", (1, 2, 3, 2))]
+    with pytest.raises(KeyboardLightError):  # OpenRazer does not offer it: never past it
+        await lights.set(HUNTSMAN, [1, 2, 3], None, "breath")
+    assert log == []
+
+
+async def test_dbus_effect(tmp_path):
+    from dbus_fast import DBusError
+
+    from razertux.config.store import ConfigStore
+    from razertux.daemon.dbus_service import Daemon1Service
+    lights, log, _ = _lights(tmp_path)
+    svc = Daemon1Service(ConfigStore(tmp_path), lambda: {}, keyboard_lights=lights)
+    await svc.set_keyboard_light(HUNTSMAN, [], -1, "wave")
+    assert [r.cmd_id for r in log if r != "closed"] == [0x02]
+    st = await svc.keyboard_light(HUNTSMAN)
+    assert st["effect"].value == "wave" and st["effects"].signature == "as"
+    with pytest.raises(DBusError):
+        await svc.set_keyboard_light(HUNTSMAN, [], -1, "breath")  # needs a colour

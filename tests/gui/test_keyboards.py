@@ -207,3 +207,38 @@ def test_daemon_client_keyboard_light_calls():
     t.up = False
     assert client.keyboard_light(HUNTSMAN) is None
     assert client.set_keyboard_light(HUNTSMAN, [], 5) != ""
+
+
+def _effect_page(state):
+    sent = []
+    page = kv.KeyboardPage(get_light=lambda pid: state,
+                           set_light=lambda pid, rgb, level: sent.append((rgb, level)) or "",
+                           set_effect=lambda pid, effect, rgb: sent.append((effect, rgb)) or "")
+    page.set_device(found(0x0227))
+    return page.lighting, sent
+
+
+def test_effects_are_offered_and_sent(qapp):
+    from PySide6.QtGui import QColor
+    lit, sent = _effect_page({"access": "direct", "colour": True, "brightness": True, "level": 50,
+                              "rgb": [1, 2, 3], "reason": "", "effect": "breath",
+                              "effects": ["none", "static", "spectrum", "breath"]})
+    combo = lit.effect_combo
+    assert [combo.itemData(i) for i in range(combo.count())] == ["static", "breath", "spectrum", "none"]
+    assert combo.currentData() == "breath" and not lit.colour_btn.isHidden()
+    lit._pick_color = lambda cur: QColor(9, 9, 9)
+    lit.colour_btn.click()
+    combo.setCurrentIndex(combo.findData("spectrum"))
+    combo.activated.emit(combo.currentIndex())
+    assert lit.colour_btn.isHidden()
+    assert sent == [("breath", [9, 9, 9]), ("spectrum", [])]
+
+
+def test_service_from_before_the_update_still_sets_the_colour(qapp):
+    from PySide6.QtGui import QColor
+    lit, sent = _effect_page({"access": "direct", "colour": True, "brightness": True, "level": 50,
+                              "rgb": [], "reason": ""})
+    assert lit.effect_combo.isHidden() and not lit.colour_btn.isHidden()
+    lit._pick_color = lambda cur: QColor(9, 9, 9)
+    lit.colour_btn.click()
+    assert sent == [([9, 9, 9], -1)]

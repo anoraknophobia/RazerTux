@@ -1,4 +1,4 @@
-"""Keyboard lighting (experimental): one colour for the whole keyboard and its brightness.
+"""Keyboard lighting (experimental): one effect for the whole keyboard and its brightness.
 
 Two ways to the keyboard, chosen per call:
 
@@ -22,7 +22,9 @@ from typing import Any
 
 from razertux.devices.db import by_pid_any
 from razertux.openrazer.client import OpenRazerClient, OpenRazerError, OrDevice
-from razertux.razer.keyboard import RazerKeyboard, make_keyboard
+from razertux.razer.keyboard import (
+    COLOUR_EFFECTS, EFFECTS, REACTIVE_SPEED, WAVE_DIRECTION, RazerKeyboard, make_keyboard,
+)
 from razertux.razer.mouse import UnsupportedFeature
 from razertux.razer.transport import RAZER_VID, HidrawTransport, RazerError
 
@@ -31,6 +33,15 @@ logger = logging.getLogger(__name__)
 STATE_FILE = "keyboard_lights.json"
 MOUSE_PROTOCOL = "02"  # USB HID interface protocol of a mouse interface
 OR_CHROMA, OR_BRIGHTNESS = "razer.device.lighting.chroma", "razer.device.lighting.brightness"
+# effect -> OpenRazer (method, D-Bus signature, arguments for a colour)
+OR_EFFECTS: dict[str, tuple[str, str, Callable[[tuple[int, int, int]], tuple]]] = {
+    "none": ("setNone", "", lambda rgb: ()),
+    "static": ("setStatic", "yyy", lambda rgb: rgb),
+    "spectrum": ("setSpectrum", "", lambda rgb: ()),
+    "wave": ("setWave", "i", lambda rgb: (WAVE_DIRECTION,)),
+    "breath": ("setBreathSingle", "yyy", lambda rgb: rgb),
+    "reactive": ("setReactive", "yyyy", lambda rgb: (*rgb, REACTIVE_SPEED)),
+}
 
 
 class KeyboardLightError(Exception):
@@ -85,11 +96,13 @@ class KeyboardLights:
         except (OSError, ValueError):
             return {}
 
-    def _remember(self, pid: int, rgb: list[int] | None, level: int | None) -> None:
+    def _remember(self, pid: int, rgb: list[int] | None, level: int | None, effect: str) -> None:
         data = self._load()
         entry = data.get(f"{pid:04x}") if isinstance(data.get(f"{pid:04x}"), dict) else {}
         if rgb is not None:
             entry["rgb"] = list(rgb)
+        if effect:
+            entry["effect"] = effect
         if level is not None:
             entry["level"] = level
         data[f"{pid:04x}"] = entry
@@ -111,6 +124,8 @@ class KeyboardLights:
             out["rgb"] = rgb
         if type(entry.get("level")) is int and 0 <= entry["level"] <= 100:
             out["level"] = entry["level"]
+        if entry.get("effect") in EFFECTS:
+            out["effect"] = entry["effect"]
         return out
 
     # -- backends ----------------------------------------------------------------
@@ -134,15 +149,18 @@ class KeyboardLights:
     async def get(self, pid: int) -> dict[str, Any]:
         """{"access": "openrazer" | "direct" | "none", "colour": bool, "brightness": bool,
         "level": 0-100 or -1, "rgb": [r, g, b] or [], "reason": "" | "not_found" |
-        "no_access" | "unsupported"}."""
+        "no_access" | "unsupported", "effects": names that can be set, "effect": the last one
+        set here or ""}."""
         self._keyboard(pid, None)  # only keyboards, whoever manages them
         mem = self._remembered(pid)
         out: dict[str, Any] = {"access": "none", "colour": False, "brightness": False,
                                "level": mem.get("level", -1), "rgb": mem.get("rgb", []),
-                               "reason": ""}
+                               "reason": "", "effects": [], "effect": mem.get("effect", "")}
         remote = await self._remote(pid)
         if remote is not None:
             out.update(access="openrazer", colour=remote.has(OR_CHROMA, "setStatic"),
+                       effects=[e for e, (member, _sig, _args) in OR_EFFECTS.items()
+                                if remote.has(OR_CHROMA, member)],
                        brightness=remote.has(OR_BRIGHTNESS, "setBrightness"))
             if remote.has(OR_BRIGHTNESS, "getBrightness"):
                 try:
@@ -152,7 +170,7 @@ class KeyboardLights:
                     logger.info("keyboard lighting: OpenRazer brightness unreadable: %s", e)
         else:
             kbd = self._keyboard(pid, None)
-            out.update(colour=kbd.can_colour, brightness=kbd.can_brightness)
+            out.update(colour=kbd.can_colour, brightness=kbd.can_brightness, effects=list(kbd.effects))
             node = self._find_node(pid)
             if node is None:
                 out["reason"] = "not_found"
@@ -170,8 +188,16 @@ class KeyboardLights:
             out["reason"] = out["reason"] or "unsupported"
         return out
 
-    async def set(self, pid: int, rgb: list[int] | None, level: int | None) -> None:
-        """Colour (None: keep) and brightness 0-100 (None: keep)."""
+    async def set(self, pid: int, rgb: list[int] | None, level: int | None,
+                  effect: str | None = None) -> None:
+        """Effect with its colour and brightness 0-100, each None: keep. A colour alone is the
+        static effect."""
+        if effect is None and rgb is not None:
+            effect = "static"
+        if effect is not None and effect not in EFFECTS:
+            raise ValueError(f"unknown effect {effect!r}")
+        if effect in COLOUR_EFFECTS and rgb is None:
+            raise ValueError(f"effect {effect!r} needs a colour")
         if rgb is not None and (len(rgb) != 3 or not all(type(v) is int and 0 <= v <= 255 for v in rgb)):
             raise ValueError(f"invalid colour {rgb!r}")
         if level is not None and (type(level) is not int or not 0 <= level <= 100):
@@ -181,8 +207,11 @@ class KeyboardLights:
         try:
             if remote is not None:
                 bus = self._openrazer.bus
-                if rgb is not None:
-                    await bus.call(remote.path, OR_CHROMA, "setStatic", "yyy", tuple(rgb))
+                if effect is not None:
+                    member, signature, args = OR_EFFECTS[effect]
+                    if not remote.has(OR_CHROMA, member):
+                        raise UnsupportedFeature(f"OpenRazer: {member}")
+                    await bus.call(remote.path, OR_CHROMA, member, signature, tuple(args(tuple(rgb or ()))))
                 if level is not None:
                     await bus.call(remote.path, OR_BRIGHTNESS, "setBrightness", "d", (float(level),))
             else:
@@ -191,10 +220,10 @@ class KeyboardLights:
                     raise KeyboardLightError(f"keyboard {pid:04x} not connected")
                 with self._open(node) as t:
                     kbd = self._keyboard(pid, t)
-                    if rgb is not None:
-                        kbd.set_colour(tuple(rgb))
+                    if effect is not None:
+                        kbd.set_effect(effect, tuple(rgb or (0, 0, 0)))
                     if level is not None:
                         kbd.set_brightness(_raw(level))
         except (OSError, RazerError, OpenRazerError, UnsupportedFeature) as e:
             raise KeyboardLightError(str(e)) from e
-        self._remember(pid, rgb, level)
+        self._remember(pid, rgb, level, effect or "")

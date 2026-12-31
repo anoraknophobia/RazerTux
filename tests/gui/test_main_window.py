@@ -501,3 +501,19 @@ def test_device_name_comes_from_the_status(env):
     w, *_ = env
     w.client.statusChanged.emit("naga_v2_pro", {"connected": True, "name": "Razer Naga V2 Pro"})
     assert w.header.title.text() == "Naga V2 Pro"
+
+
+@pytest.mark.parametrize("keep", [True, False])
+def test_imported_commands_need_a_yes(env, tmp_path, keep):
+    from razertux.config.model import CommandAction
+    w, store, _ = env
+    asked = []
+    w._confirm = lambda title, text: asked.append(text) or keep
+    src = tmp_path / "x.json"
+    src.write_text(json.dumps(Profile(id="fremd", name="Fremd", standard={
+        ButtonId.SIDE_1: CommandAction("evil --now")}).to_dict()))
+    w.import_profile_from(src)
+    assert len(asked) == 1 and "evil --now" in asked[0]
+    want = CommandAction("evil --now") if keep else DisabledAction()
+    assert w.profile.standard[ButtonId.SIDE_1] == want
+    assert store.load_profile(w.profile.id).standard[ButtonId.SIDE_1] == want

@@ -46,6 +46,7 @@ class TrayIcon(QSystemTrayIcon):
     languageRequested = Signal(str)  # Settings.language
     osdRequested = Signal(bool)  # Settings.osd
     batteryIconRequested = Signal(bool)  # Settings.battery_icon
+    lightsOffRequested = Signal(bool)  # Settings.lights_off_locked
     updateCheckRequested = Signal(bool)  # Settings.update_check
     updateRequested = Signal()  # "Update available" clicked
     recordRequested = Signal()  # "Record device…" (the device recorder wizard)
@@ -59,6 +60,7 @@ class TrayIcon(QSystemTrayIcon):
         self._language = "system"
         self._osd = True
         self._battery_icon = True
+        self._lights_off = False
         self._update_check = True
         self._update: str | None = None  # newer version on GitHub
         self._language_menu: QMenu | None = None
@@ -96,6 +98,10 @@ class TrayIcon(QSystemTrayIcon):
 
     def set_battery_icon_checked(self, on: bool) -> None:
         self._battery_icon = on
+        self.rebuild_menu()
+
+    def set_lights_off_checked(self, on: bool) -> None:
+        self._lights_off = on
         self.rebuild_menu()
 
     def set_update_check_checked(self, on: bool) -> None:
@@ -159,6 +165,10 @@ class TrayIcon(QSystemTrayIcon):
         battery.setCheckable(True)
         battery.setChecked(self._battery_icon)
         battery.triggered.connect(lambda on: self.batteryIconRequested.emit(on))
+        lights = m.addAction(self.tr("Mouse lighting off while the screen is locked"))
+        lights.setCheckable(True)
+        lights.setChecked(self._lights_off)
+        lights.triggered.connect(lambda on: self.lightsOffRequested.emit(on))
         updates = m.addAction(self.tr("Check for updates"))
         updates.setCheckable(True)
         updates.setChecked(self._update_check)

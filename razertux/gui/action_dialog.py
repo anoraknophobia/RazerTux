@@ -9,13 +9,15 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication, Qt, Signal
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
-    QMenu, QPushButton, QSpinBox, QToolButton, QVBoxLayout, QWidget,
+    QLineEdit, QMenu, QPlainTextEdit, QPushButton, QSpinBox, QToolButton, QVBoxLayout, QWidget,
 )
 
 from razertux.config.model import (
     Action, ComboAction, DefaultAction, DisabledAction, DpiStageAction, ScrollStageAction,
-    WHEEL_DIRECTIONS, HypershiftAction, KeyAction, Macro, MacroAction, WheelAction,
+    WHEEL_DIRECTIONS, CommandAction, HypershiftAction, KeyAction, Macro, MacroAction, TextAction,
+    WheelAction,
 )
+from razertux.engine.typing_steps import MAX_TEXT, text_steps
 from razertux.gui.keynames import (
     MODIFIER_CODES, SPECIAL_KEYS, combo_label, key_label, keycode_from_qt,
 )
@@ -28,6 +30,8 @@ _TYPES = [
     ("key", QT_TRANSLATE_NOOP("ActionDialog", "Key")),
     ("combo", QT_TRANSLATE_NOOP("ActionDialog", "Key combination")),
     ("macro", QT_TRANSLATE_NOOP("ActionDialog", "Macro")),
+    ("text", QT_TRANSLATE_NOOP("ActionDialog", "Type text")),
+    ("command", QT_TRANSLATE_NOOP("ActionDialog", "Run a command")),
     ("wheel", QT_TRANSLATE_NOOP("ActionDialog", "Mouse wheel")),
     ("hypershift", QT_TRANSLATE_NOOP("ActionDialog", "Hypershift key")),
     ("dpi_up", QT_TRANSLATE_NOOP("ActionDialog", "Sensitivity stage up")),
@@ -202,6 +206,13 @@ class ActionDialog(QDialog):
         self.wheel_combo = QComboBox()
         for d in WHEEL_DIRECTIONS:
             self.wheel_combo.addItem(wheel_label(d), d)
+        self.text_edit = QPlainTextEdit()
+        self.text_edit.setTabChangesFocus(True)
+        self.text_edit.setMinimumHeight(80)
+        self.text_edit.textChanged.connect(self._update)
+        self.command_edit = QLineEdit()
+        self.command_edit.setPlaceholderText("firefox https://example.org")
+        self.command_edit.textChanged.connect(self._update)
         self.count_spin = QSpinBox()
         self.count_spin.setRange(1, 999)
         self.hint = QLabel()
@@ -216,6 +227,8 @@ class ActionDialog(QDialog):
             "mode": (QLabel(self.tr("Mode:")), self.mode_combo),
             "count": (QLabel(self.tr("Count:")), self.count_spin),
             "wheel": (QLabel(self.tr("Direction:")), self.wheel_combo),
+            "text": (QLabel(self.tr("Text:")), self.text_edit),
+            "command": (QLabel(self.tr("Command:")), self.command_edit),
         }
         for label, field in self._rows.values():
             form.addRow(label, field)
@@ -279,6 +292,12 @@ class ActionDialog(QDialog):
             case WheelAction(direction):
                 self.select_type("wheel")
                 self.select_wheel(direction)
+            case TextAction(text):
+                self.select_type("text")
+                self.text_edit.setPlainText(text)
+            case CommandAction(command):
+                self.select_type("command")
+                self.command_edit.setText(command)
             case DpiStageAction(direction):
                 self.select_type(f"dpi_{direction}")
             case ScrollStageAction(direction):
@@ -294,14 +313,29 @@ class ActionDialog(QDialog):
             self.capture.clear_codes()
         self._sync_modifier_boxes()
         show = {"capture": t in ("key", "combo"), "mods": t == "combo", "macro": t == "macro",
-                "wheel": t == "wheel",
+                "wheel": t == "wheel", "text": t == "text", "command": t == "command",
                 "mode": t == "macro", "count": t == "macro" and self.mode_combo.currentData() == "repeat_n"}
         for name, (label, field) in self._rows.items():
             label.setVisible(show[name])
             field.setVisible(show[name])
-        self.hint.setText(self.tr("No macros yet (see the “Macros” tab).")
-                          if t == "macro" and not self._macros else "")
+        self.hint.setText(self._hint(t))
         self.ok_button.setEnabled(self.result_action() is not None)
+
+    def _hint(self, t: str) -> str:
+        if t == "macro" and not self._macros:
+            return self.tr("No macros yet (see the “Macros” tab).")
+        if t == "command":
+            return self.tr("Runs like a line in a terminal, with your user's rights.")
+        if t == "text":
+            text = self.text_edit.toPlainText()
+            if len(text) > MAX_TEXT:
+                return self.tr("At most %1 characters.").replace("%1", str(MAX_TEXT))
+            missing = text_steps(text)[1]
+            if missing:
+                return self.tr("Your keyboard layout cannot type these characters, they are left "
+                               "out: %1").replace("%1", " ".join(missing))
+            return self.tr("The text is saved unencrypted: no passwords.")
+        return ""
 
     def _sync_modifier_boxes(self) -> None:
         for box, _code, group in self.mod_boxes:
@@ -327,6 +361,12 @@ class ActionDialog(QDialog):
                 return HypershiftAction()
             case "wheel":
                 return WheelAction(self.wheel_combo.currentData())
+            case "text":
+                text = self.text_edit.toPlainText()
+                return TextAction(text) if text and len(text) <= MAX_TEXT else None
+            case "command":
+                command = self.command_edit.text().strip()
+                return CommandAction(command) if command else None
             case "dpi_up":
                 return DpiStageAction("up")
             case "dpi_down":

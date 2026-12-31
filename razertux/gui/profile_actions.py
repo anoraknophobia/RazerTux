@@ -92,6 +92,13 @@ class ProfileActions:
                        self.tr("The file “%1” is not a valid profile and was not imported.")
                        .replace("%1", path.name) + f"\n\n{e}")
             return
+        commands = profile.commands()
+        if commands and not self._confirm(self.tr("Commands in the profile"), self.tr(
+                "Buttons of this profile run commands on your computer. Keep them only if you "
+                "trust where the profile comes from. With No, these buttons do nothing.")
+                + "\n\n" + "\n".join(commands)):
+            profile.drop_commands()
+            self.profiles.save_profile(profile)
         self.reload_profile_list()
         self._show_profile(profile)
         self.client.reload()

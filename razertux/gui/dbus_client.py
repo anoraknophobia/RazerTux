@@ -302,6 +302,14 @@ class DaemonClient(QObject):
             return str(e)
         return "" if res is not None else self.unavailable_text()
 
+    def set_keyboard_effect(self, pid: int, effect: str, rgb: list[int]) -> str:
+        """``rgb``: the colour of effects that have one. "" on success, else the error text."""
+        try:
+            res = self._call("SetKeyboardEffect", "isai", (int(pid), effect, [int(v) for v in rgb]))
+        except DaemonError as e:
+            return str(e)
+        return "" if res is not None else self.unavailable_text()
+
     def pause_device(self, model: str = NAGA_MODEL) -> bool:
         """Release the device's grabs so a recorder can read it raw. The daemon resumes
         by itself after 300 s or when this process leaves the bus."""

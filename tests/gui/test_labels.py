@@ -45,3 +45,10 @@ def test_every_button_has_a_human_name():
         for raw in ("forward", "back", "dpi_", "learn_", "clutch", "profile", "side_", "top_", "wheel_"):
             assert raw not in name, (b, name)
     assert button_name(ButtonId.LEARN_3) == "Learned button 3"
+
+
+def test_text_and_command_labels(qapp):
+    from razertux.config.model import CommandAction, TextAction
+    assert action_label(TextAction("Hello\nWorld"), ButtonId.SIDE_1, {}) == "Text: Hello World"
+    label = action_label(CommandAction("notify-send " + "x" * 50), ButtonId.SIDE_1, {})
+    assert label.startswith("Command: notify-send") and label.endswith("…") and len(label) < 36
