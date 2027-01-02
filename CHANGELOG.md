@@ -2,6 +2,12 @@
 
 All notable changes to RazerTux. Each version below becomes a GitHub release with these notes.
 
+## [0.20.2] - 2027-01-02
+
+### Fixed
+- Razer Pro Click V2 and Pro Click V2 Vertical Edition: tilting the scroll wheel left and right
+  can be assigned now (device report by @ggiesen in #19).
+
 ## [0.20.1] - 2026-12-31
 
 ### Fixed

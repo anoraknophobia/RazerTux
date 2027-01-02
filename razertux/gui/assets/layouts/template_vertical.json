@@ -23,11 +23,29 @@
    "side": "right",
    "anchor": [
     0.5,
-    0.5
+    0.3812
    ],
    "primary": true
   },
   "wheel_down": {
+   "view": "top",
+   "element": "wheel",
+   "side": "right",
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "wheel_left": {
+   "view": "top",
+   "element": "wheel",
+   "side": "right",
+   "anchor": [
+    0.5,
+    0.6188
+   ]
+  },
+  "wheel_right": {
    "view": "top",
    "element": "wheel",
    "side": "right",

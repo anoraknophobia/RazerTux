@@ -217,6 +217,7 @@ EXPECTED = {  # slug -> (template, view names, button set)
     "cobra": ("cobra", BASE | THUMB),
     "cobra_pro": ("cobra_pro", BASE | THUMB),
     "orochi_v2": ("template_compact", BASE | THUMB),
+    "pro_click_v2": ("template_ergo", BASE | TILT | THUMB),  # reported in #19
 }
 
 FAMILIES = {  # variant -> family layout (own drawing, no own file)
@@ -307,7 +308,8 @@ def test_all_laser_assets_follow_the_line_art_format():
                 assert el.get("stroke") and "fill" not in el.attrib, (path.name, tag)
 
 
-@pytest.mark.parametrize("slug", ["naga_pro", "naga_trinity", "naga_v2_pro", "naga_v2_hyper_speed"])
+@pytest.mark.parametrize("slug", ["naga_pro", "naga_trinity", "naga_v2_pro", "naga_v2_hyper_speed",
+                                  "pro_click_v2", "pro_click_v2_vertical_edition"])
 def test_tilt_wheel_mice_offer_wheel_left_and_right(slug):
     lay = layout_for(load_devices()[slug], None)
     names = {b.value for b in lay.buttons_on("right")}
